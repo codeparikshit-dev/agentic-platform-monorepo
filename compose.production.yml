@@ -1,5 +1,8 @@
 services:
   postgres:
+    image: agentic-private-postgres:16
+    build: {context: ., dockerfile: ops/postgres.Dockerfile}
+    pull_policy: never
     restart: unless-stopped
   ollama:
     restart: unless-stopped
