@@ -10,26 +10,61 @@ services:
   sandbox:
     restart: unless-stopped
   billing:
+    environment:
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   revenue:
+    environment:
+      DELEGATION_KEY: ${REVENUE_DELEGATION_KEY:?Set delegation key}
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   proxy:
+    environment:
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   triage:
+    environment:
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   qa:
+    environment:
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   spatial:
+    environment:
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   firewall:
+    environment:
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   replay:
+    environment:
+      DELEGATION_KEY: ${REPLAY_DELEGATION_KEY:?Set delegation key}
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   whisper:
     restart: unless-stopped
   identity:
+    profiles: !reset []
+    networks: [default, qa_internal]
+    environment:
+      REPLAY_DELEGATION_KEY: ${REPLAY_DELEGATION_KEY:?Set delegation key}
+      REVENUE_DELEGATION_KEY: ${REVENUE_DELEGATION_KEY:?Set delegation key}
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Missing issuer key}
     restart: unless-stopped
   billing-identity:
     restart: unless-stopped
   evaluation:
+    environment:
+      GATEWAY_JWT_SECRET: !reset null
+      VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped

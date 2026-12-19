@@ -114,3 +114,40 @@ def active(jti: UUID):
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         revoked = conn.execute("SELECT 1 FROM identity_plane.revoked WHERE jti=%s", (jti,)).fetchone()
     return {"active":not bool(revoked)}
+
+
+class Verify(BaseModel):
+    exchange: str | None = None
+
+
+@app.post("/verify")
+def verify_access(body: Verify, authorization: str = Header(default=""), x_delegation_key: str = Header(default="")):
+    """Private resource servers delegate verification. Never accept caller-selected scopes."""
+    secret = os.environ.get("GATEWAY_JWT_SECRET", "")
+    if len(secret) < 32:
+        raise HTTPException(503, "Verifier disabled")
+    scheme, _, token = authorization.partition(" ")
+    try:
+        if scheme.lower() != "bearer":
+            raise ValueError()
+        claims = jwt.decode(token, secret, algorithms=["HS256"], audience=AUDIENCE,
+            issuer="agentic-platform-local",
+            options={"require":["exp","sub","tenant_id","roles","iss","aud"]})
+        if not all(isinstance(claims[k], str) and claims[k] for k in ("sub","tenant_id")):
+            raise ValueError()
+        if not isinstance(claims["roles"], list) or not all(isinstance(x,str) for x in claims["roles"]):
+            raise ValueError()
+    except (jwt.PyJWTError, TypeError, ValueError):
+        raise HTTPException(401, "Invalid token") from None
+    if body.exchange is None:
+        return {key:claims[key] for key in ("sub","tenant_id","roles")}
+    if body.exchange not in ("revenue","replay") or body.exchange+":operate" not in claims["roles"]:
+        raise HTTPException(403, "Invalid delegation")
+    expected = os.getenv(body.exchange.upper()+"_DELEGATION_KEY","")
+    if len(expected)<32 or not hmac.compare_digest(expected,x_delegation_key):
+        raise HTTPException(403, "Service credential required")
+    now = int(time.time())
+    delegated = dict(sub=body.exchange+"-service",tenant_id=claims["tenant_id"],
+        roles=["billing:read","billing:issue"],iss="agentic-platform-local",aud=AUDIENCE,
+        exp=min(now+30,int(claims["exp"])),iat=now,jti=str(uuid4()))
+    return {"access_token":jwt.encode(delegated, secret, algorithm="HS256")}
