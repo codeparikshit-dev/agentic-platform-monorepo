@@ -55,6 +55,20 @@ http.createServer(async(req,res)=>{
           if(!c.roles.includes('inference:use')){res.writeHead(403).end();return;}
           const w=await engine.status(p.id);
           if(w.state!=='awaiting_review'){res.writeHead(409).end();return;}
+          const routePrompt='Suggest a billing review path for invoice '+w.invoice+', '+w.cents+' cents, reason '+w.reason+
+            '. Return a JSON object with key path set to standard or manual_review. This is advisory; a human must approve any credit.';
+          let path='manual_review';
+          try {
+            const routed=await fetch(process.env.PROXY_URL+'/v1/chat/completions',{
+              method:'POST',headers:{'content-type':'application/json',authorization:req.headers.authorization},
+              signal:AbortSignal.timeout(120000),body:JSON.stringify({model:'local',max_tokens:32,
+                response_format:{type:'json_object'},messages:[{role:'user',content:routePrompt}]})});
+            if(routed.ok){
+              const routeResponse=await routed.json();
+              const suggestion=JSON.parse(routeResponse.choices?.[0]?.message?.content??'');
+              if(suggestion.path==='standard' || suggestion.path==='manual_review') path=suggestion.path;
+            }
+          } catch {} // An unavailable or invalid suggestion defaults to manual review.
           const prompt='Draft a concise reviewer note for invoice '+w.invoice+', '+w.cents+' cents, reason '+w.reason+'. State that human approval is required.';
           const model=await fetch(process.env.PROXY_URL+'/v1/chat/completions',{
             method:'POST',headers:{'content-type':'application/json',authorization:req.headers.authorization},
@@ -64,8 +78,9 @@ http.createServer(async(req,res)=>{
           const response=await model.json();
           const text=response.choices?.[0]?.message?.content;
           if(typeof text!=='string' || !text.trim() || text.length>2000){res.writeHead(502).end();return;}
-          await db.query("UPDATE ops_workflow SET draft_text=$2 WHERE id=$1 AND state='awaiting_review'",[p.id,text]);
-          result={draft:text,model:response.model,approval_required:true};break;
+          const saved=await db.query("UPDATE ops_workflow SET draft_text=$2,draft_path=$3 WHERE id=$1 AND state='awaiting_review'",[p.id,text,path]);
+          if(saved.rowCount!==1){res.writeHead(409).end();return;}
+          result={draft:text,path,model:response.model,approval_required:true};break;
         }
         case '/start': result={id:await engine.start(c.tenant_id,p.invoice,p.cents,p.reason)};break;
         case '/tick': result=await engine.tick(p.id,c.roles.includes('billing:approve')?req.headers.authorization.slice(7):undefined);break;

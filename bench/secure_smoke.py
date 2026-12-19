@@ -38,7 +38,10 @@ job=post(8002,"/start",dict(tenant=tenant,invoice="smoke",cents=2500,reason="SLA
 preview=post(8002,"/tick",job,service)
 assert preview["state"]=="awaiting_review"
 draft=post(8002,"/draft",job,service)
-assert draft["approval_required"] and isinstance(draft["draft"],str) and draft["draft"].strip()
+assert draft["approval_required"] and draft["path"] in ("standard","manual_review")
+assert isinstance(draft["draft"],str) and draft["draft"].strip()
+checkpoint=post(8002,"/status",job,service)
+assert checkpoint["state"]=="awaiting_review" and checkpoint["draft_path"]==draft["path"]
 print("PASS local model drafted reviewer note")
 denied(403,lambda:post(8002,"/review",{**job,"digest":preview["digest"],"accept":True},service))
 other=token("other",str(uuid4()),["revenue:operate"])

@@ -35,7 +35,7 @@ Set DATABASE_URL to a PostgreSQL database for this engine and GATEWAY_URL to the
 
 Replace the sample tenant and invoice with a matching pair in the gateway database. Each tick performs at most one tool call. The status command shows the current state, due time and receipt. Supply reject in the review command to close the workflow without a mutation.
 
-The HTTP service also exposes an authenticated `/draft` step. It sends the workflow context through the private inference proxy to the local model, stores a short reviewer note, and leaves the workflow awaiting a separate human approval. The [ARM smoke test](../../bench/secure_smoke.py) exercised drafting, approval, credit issuance, replay and tenant denial end to end.
+The HTTP service also exposes an authenticated `/draft` step. It asks the private local model for an advisory `standard` or `manual_review` path and a short reviewer note. An invalid path defaults to `manual_review`. Both fields are checkpointed, and the workflow stays in `awaiting_review` until a separate human approval. The [ARM smoke test](../../bench/secure_smoke.py) exercised drafting, checkpointing, approval, credit issuance, replay and tenant denial end to end.
 
 ## Verified and Phase 2
 

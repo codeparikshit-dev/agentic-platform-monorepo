@@ -44,7 +44,7 @@ The test database uses the native binary pinned in the billing package. Compose 
 
 The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. The authenticated deployment also passed a synthetic credit, replay, tenant denial, service approval denial, inference denial, triage and spatial replay checks. [VM smoke results](artifacts/oracle-arm-smoke.txt) · [Replay script](bench/arm-smoke.sh)
 
-New ARM checks: [10 exact-word prompts](artifacts/live-inference-eval.json) (7 exact matches), [10 JSON schema prompts](artifacts/json-schema-eval.json) (10 valid and 10 exact matches, 516.04 ms p95), [local fallback after an injected outage](artifacts/local-fallback.json), [authenticated model draft into a reviewed billing workflow](bench/secure_smoke.py), [synthetic speech through local STT, CRM routing and TTS](artifacts/voice-demo.json), [public GitHub clone in a disposable QA container](artifacts/qa-public-run.json), and [two-client spatial cursor sync](artifacts/spatial-client-sync.json) (40 events). [Audio demo](artifacts/voice-demo.mp4). These are separate from the original six-suite latency table.
+New ARM checks: [10 exact-word prompts](artifacts/live-inference-eval.json) (7 exact matches), [10 JSON schema prompts](artifacts/json-schema-eval.json) (10 valid and 10 exact matches, 559.31 ms p95), [local fallback after an injected outage](artifacts/local-fallback.json), [authenticated advisory path and model draft into a reviewed billing workflow](bench/secure_smoke.py), [synthetic speech through local STT, CRM routing and TTS](artifacts/voice-demo.json), [public GitHub clone in a disposable QA container](artifacts/qa-public-run.json), and [two-client spatial cursor sync](artifacts/spatial-client-sync.json) (40 events). [Audio demo](artifacts/voice-demo.mp4). These are separate from the original six-suite latency table.
 
 The [one-command ARM replay](bench/arm_live_all.py) passed all six live checks and wrote a [timestamped summary](artifacts/arm-live-summary.json). From the private VM checkout, run `../voice-env/bin/python bench/arm_live_all.py`. It needs the local Ollama model, Docker, ffmpeg and the existing private Kokoro service. The command makes no paid API calls; infrastructure cost is unpriced.
 
@@ -98,7 +98,7 @@ LiteLLM handles provider fallback. The public profile has not been exercised wit
 
 The Oracle deployment uses docker-compose.yml, compose.production.yml and compose.voice-omni.yml. The last file attaches triage to the existing private Kokoro network. The public-portfolio directory holds the static site. On this VM the ubuntu crontab runs bench/portfolio-status.py once per minute from its deployed copy, writing the six Docker health states to the static site's status.json.
 
-Existing Compose volumes need [the triage tenant migration](infra/postgres/migrations/007_triage_tenant.sql) before deploying the new triage image. It assigns the bundled demo contact to tenant `demo` and stops if other contacts need manual tenant mapping. Fresh volumes use the tenant-scoped init schema directly.
+Existing Compose volumes need [the triage tenant migration](infra/postgres/migrations/007_triage_tenant.sql) and [the revenue draft-path migration](infra/postgres/migrations/008_revenue_draft_path.sql) before deploying these images. The triage migration assigns the bundled demo contact to tenant `demo` and stops if other contacts need manual tenant mapping. Fresh volumes use the updated init schemas directly.
 
 
 ## Authentication boundary

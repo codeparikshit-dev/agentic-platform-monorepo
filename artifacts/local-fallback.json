@@ -2,6 +2,6 @@
   "scenario": "unreachable local primary -> local Ollama fallback",
   "valid": true,
   "model": "ollama_chat/qwen2.5:0.5b",
-  "latency_ms": 202.47,
+  "latency_ms": 271.66,
   "paid_api_calls": 0
 }

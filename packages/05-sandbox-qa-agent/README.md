@@ -8,6 +8,6 @@ POST /review accepts a diff string as data, checks paths and private-key markers
 
 Run `python bench/run_all.py` from the root. The local suite checks evidence and a denied .env change. [Results](../../artifacts/portfolio-bench.json)
 
-The [repository runner](run_repo.py) accepts a local checkout or a public GitHub URL, then launches a disposable pytest container with no network, a read-only checkout, dropped capabilities, and CPU, memory and process limits. A [local fixture run](../../artifacts/qa-run.json) and [public GitHub clone run](../../artifacts/qa-public-run.json) passed on Oracle ARM. The latest replay checked out commit `f818a8e` and ran one test.
+The [repository runner](run_repo.py) accepts a local checkout or a public GitHub URL, then launches a disposable pytest container with no network, a read-only checkout, dropped capabilities, and CPU, memory and process limits. A [local fixture run](../../artifacts/qa-run.json) and [public GitHub clone run](../../artifacts/qa-public-run.json) passed on Oracle ARM. The latest replay checked out commit `0b34daf` and ran one test.
 
 **Phase 2:** a protected remote job API, repository-specific dependency installation and permission-scoped PR reporting. The container uses the host's Docker daemon through the CLI and is intended for an operator running trusted portfolio checks.

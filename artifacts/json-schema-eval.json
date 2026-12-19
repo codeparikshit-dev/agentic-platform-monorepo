@@ -1,79 +1,79 @@
 {
-  "date": "2026-12-19T13:14:59Z",
+  "date": "2026-12-19T13:20:08Z",
   "trials": [
     {
       "expected": "READY",
       "output": "{\n  \"label\": \"READY\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 468.68
+      "latency_ms": 408.17
     },
     {
       "expected": "ACCEPT",
       "output": "{\n  \"label\": \"ACCEPT\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 312.24
+      "latency_ms": 328.37
     },
     {
       "expected": "DENY",
       "output": "{\n  \"label\": \"DENY\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 339.21
+      "latency_ms": 346.3
     },
     {
       "expected": "REVIEW",
       "output": "{\n  \"label\": \"REVIEW\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 410.85
+      "latency_ms": 366.15
     },
     {
       "expected": "RETRY",
       "output": "{\n  \"label\": \"RETRY\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 391.33
+      "latency_ms": 340.59
     },
     {
       "expected": "STOP",
       "output": "{\n  \"label\": \"STOP\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 312.22
+      "latency_ms": 316.36
     },
     {
       "expected": "START",
       "output": "{\n  \"label\": \"START\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 316.16
+      "latency_ms": 317.41
     },
     {
       "expected": "APPROVED",
       "output": "{\n  \"label\": \"APPROVED\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 377.13
+      "latency_ms": 462.33
     },
     {
       "expected": "PENDING",
       "output": "{\n  \"label\": \"PENDING\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 443.16
+      "latency_ms": 559.31
     },
     {
       "expected": "DONE",
       "output": "{\n  \"label\": \"DONE\"\n}",
       "schema_valid": true,
       "exact_match": true,
-      "latency_ms": 516.04
+      "latency_ms": 293.11
     }
   ],
   "schema_valid": 10,
   "exact_matches": 10,
-  "p95_ms": 516.04,
+  "p95_ms": 559.31,
   "paid_api_calls": 0
 }
