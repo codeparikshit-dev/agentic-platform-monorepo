@@ -37,9 +37,12 @@ def collate(batch):
 quant=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type="nf4",bnb_4bit_use_double_quant=True,
                          bnb_4bit_compute_dtype=torch.float16)
 model=AutoModelForCausalLM.from_pretrained(model_id,quantization_config=quant,device_map="auto")
-model=prepare_model_for_kbit_training(model)
+# This 0.5B model fits on a T4 without activation checkpointing. In the tested
+# Colab stack, re-entrant checkpointing detached the first loss from LoRA grads.
+model=prepare_model_for_kbit_training(model,use_gradient_checkpointing=False)
 model=get_peft_model(model,LoraConfig(r=16,lora_alpha=32,lora_dropout=0.05,target_modules="all-linear",
                                      bias="none",task_type="CAUSAL_LM"))
+assert any(parameter.requires_grad for parameter in model.parameters()), "No trainable LoRA parameters"
 args=TrainingArguments(output_dir=str(root/"adapter"),per_device_train_batch_size=1,
     gradient_accumulation_steps=8,max_steps=80,learning_rate=2e-4,fp16=True,
     logging_steps=10,save_strategy="no",report_to="none",remove_unused_columns=False)
