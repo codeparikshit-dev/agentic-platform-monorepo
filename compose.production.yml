@@ -5,11 +5,25 @@ services:
     pull_policy: never
     restart: unless-stopped
   ollama:
+    healthcheck:
+      test: ["CMD", "ollama", "show", "${OLLAMA_MODEL:-qwen2.5:0.5b}"]
+      interval: 15s
+      timeout: 8s
+      start_period: 30s
+      retries: 8
     image: agentic-ollama:verified
     build: {context: ., dockerfile: ops/ollama.Dockerfile}
     pull_policy: never
     restart: unless-stopped
   litellm:
+    depends_on:
+      ollama: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness', timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      start_period: 60s
+      retries: 12
     image: agentic-litellm:verified
     build: {context: ., dockerfile: ops/litellm.Dockerfile}
     pull_policy: never
@@ -33,6 +47,10 @@ services:
       VERIFY_URL: http://identity:8000/verify
     restart: unless-stopped
   proxy:
+    depends_on:
+      litellm: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health',timeout=2); u.urlopen('http://litellm:4000/health/liveliness',timeout=2)"]
     environment:
       GATEWAY_JWT_SECRET: !reset null
       VERIFY_URL: http://identity:8000/verify

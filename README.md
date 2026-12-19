@@ -165,7 +165,7 @@ Bootstrap creates GATEWAY_JWT_SECRET. Use bench/mint_token.py with the exported 
 
 ## Security verification
 
-See the [ARM image maintenance runbook](ops/README.md#arm-candidate-checks) for the running-image scan and PostgreSQL compatibility checks. The original artifacts below predate the production image changes.
+See the [ARM image maintenance runbook](ops/README.md#arm-candidate-checks) for the running-image scan and PostgreSQL compatibility checks. The original artifacts below predate the production image changes. On 2026-12-19 the ARM scan after PR #12 covered 17 images, including 13 recent scans matched by image ID. It found zero critical findings and zero fixable highs. There were 661 high occurrences without a published fix across images, including repeated packages.
 
 | Control | Evidence |
 | --- | --- |
