@@ -1,3 +1,5 @@
+from auth_shared import authenticate, limit
+from fastapi import Request, Depends, HTTPException
 from uuid import UUID
 import os
 import psycopg
@@ -27,6 +29,12 @@ def triage(msg:Message):
 @app.websocket("/ws")
 async def stream(ws:WebSocket):
     import asyncio
+    try:
+        principal=authenticate(ws, "triage:read")
+        limit(principal,"/ws")
+    except HTTPException:
+        await ws.close(code=1008)
+        return
     await ws.accept()
     try:
         while True:
@@ -42,10 +50,34 @@ class CreditRequest(BaseModel):
     reason:str=Field(min_length=1,max_length=500)
 
 @app.post("/handoff/credit")
-async def handoff(req:CreditRequest):
+async def handoff(req:CreditRequest, request:Request):
+    principal=authenticate(request,"triage:handoff")
+    if str(req.tenant)!=principal.tenant_id: raise HTTPException(403,"Tenant mismatch")
     import httpx
     async with httpx.AsyncClient(timeout=5) as client:
-        response=await client.post(os.environ["OPS_URL"]+"/start",json=req.model_dump(mode="json"))
+        response=await client.post(os.environ["OPS_URL"]+"/start",json=req.model_dump(mode="json"),headers={"Authorization":request.headers["authorization"]})
         response.raise_for_status()
         return {"workflow_id":response.json()["id"],"next":"preview_and_human_review"}
 
+
+
+def authorized(request: Request):
+    principal=authenticate(request, "triage:read")
+    limit(principal, request.url.path)
+    return principal
+
+@app.middleware("http")
+async def security(request, call_next):
+    if request.url.path != "/health":
+        try:
+            authorized(request)
+            if request.url.path.startswith("/devices/"):
+                principal=authenticate(request, "spatial:write" if request.method=="POST" else "spatial:read")
+                device=request.url.path.split("/")[2]
+                if device != principal.tenant_id:
+                    from fastapi.responses import JSONResponse
+                    return JSONResponse({"detail":"Device scope mismatch"},status_code=403)
+        except HTTPException as exc:
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"detail":exc.detail},status_code=exc.status_code,headers=exc.headers)
+    return await call_next(request)

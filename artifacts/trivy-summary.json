@@ -1,0 +1,51 @@
+{
+  "billing": {
+    "severity": {
+      "HIGH": 56
+    },
+    "fixable": 5,
+    "image_id": "sha256:98ee4462e42ed1ddaaae2816541e8eee17dad41cde696b99c7e0328503702571"
+  },
+  "proxy": {
+    "severity": {
+      "HIGH": 56
+    },
+    "fixable": 5,
+    "image_id": "sha256:8854405d589188d6e8b1d748506ee027af2a260f23a02781eefa315220238d42"
+  },
+  "qa": {
+    "severity": {
+      "HIGH": 56
+    },
+    "fixable": 5,
+    "image_id": "sha256:38bab234a5ad2961f006a942aa8f669966c1bf48cbe4652489e29b4f5ee1b090"
+  },
+  "revenue": {
+    "severity": {
+      "HIGH": 3
+    },
+    "fixable": 3,
+    "image_id": "sha256:0fb4158b860edc78b2bdf4b09406b26812d8d3ec7a966f279c5111fab9b66024"
+  },
+  "sandbox": {
+    "severity": {
+      "HIGH": 56
+    },
+    "fixable": 5,
+    "image_id": "sha256:6e1be7739f41ac9629a87e91442294bea85c2dfd47cfee572c05fb6544abeb4c"
+  },
+  "spatial": {
+    "severity": {
+      "HIGH": 56
+    },
+    "fixable": 5,
+    "image_id": "sha256:50fcc2d1e97bd718ea5a0fac059f1af983f770aa9b80fed59219875404d81168"
+  },
+  "triage": {
+    "severity": {
+      "HIGH": 56
+    },
+    "fixable": 5,
+    "image_id": "sha256:590dfcae18f683f936b365b4efe94b4336dc0128a376432e201bdbfc4134c1a5"
+  }
+}

@@ -1,5 +1,8 @@
 """Drive the ops API through the billing adapter and sandbox on loopback sockets."""
 import os
+import time
+import jwt
+import secrets
 import socket
 import subprocess
 import sys
@@ -16,6 +19,14 @@ def test_flow():
     root=Path(__file__).resolve().parents[1]
     billing=next((root/"packages").glob("01-*"))
     revenue=next((root/"packages").glob("02-*"))
+    tenant=str(uuid4())
+    secret=secrets.token_hex(32)
+    os.environ["GATEWAY_JWT_SECRET"]=secret
+    def token(subject,roles,tenant_id=tenant):
+        return jwt.encode(dict(sub=subject,tenant_id=tenant_id,roles=roles,
+            iss="agentic-platform-local",aud="mcp-billing-gateway",exp=int(time.time())+300),secret,algorithm="HS256")
+    service=token("revenue",["billing:read","billing:issue","revenue:operate"])
+    human=token("lead",["billing:approve","revenue:operate"])
     credentials={}
     address=urlsplit(os.environ["DATABASE_URL"])
     grants=(root/"infra/postgres/init/010_roles.sh").read_text().split("<<'SQL'")[-1].split("\nSQL")[0]
@@ -59,18 +70,20 @@ def test_flow():
         provider=uvicorn("sandbox",{"DATABASE_URL":credentials["sandbox"]})
         endpoint=uvicorn("app",{"SANDBOX_URL":provider,"DATABASE_URL":credentials["billing"]})
         p=port()
-        ops=start(["node","server.mjs"],revenue,p,{"DATABASE_URL":credentials["revenue"],"PORT":p,"BIND_HOST":"127.0.0.1","GATEWAY_URL":endpoint+"/mcp"})
+        ops=start(["node","server.mjs"],revenue,p,{"DATABASE_URL":credentials["revenue"],"PORT":p,"BIND_HOST":"127.0.0.1","GATEWAY_URL":endpoint+"/mcp","GATEWAY_JWT_SECRET":secret})
         with httpx.Client(base_url=ops) as client:
             def post(path,data):
-                r=client.post(path,json=data)
+                r=client.post(path,json=data,headers={"Authorization":"Bearer "+service})
                 r.raise_for_status()
                 return r.json()
-            w=post("/start",{"tenant":str(uuid4()),"invoice":"inv-local","cents":2500,"reason":"SLA"})
+            w=post("/start",{"tenant":tenant,"invoice":"inv-local","cents":2500,"reason":"SLA"})
             state=post("/tick",w)
             assert state["state"]=="awaiting_review"
-            assert client.post("/review",json={**w,"digest":"changed","reviewer":"fixture","accept":True}).status_code==400
-            post("/review",{**w,"digest":state["digest"],"reviewer":"fixture","accept":True})
-            assert post("/tick",w)["state"]=="issue"
+            assert client.post("/review",json={**w,"digest":"changed","accept":True},headers={"Authorization":"Bearer "+service}).status_code==403
+            assert client.post("/status",json=w,headers={"Authorization":"Bearer "+token("other",["revenue:operate"],str(uuid4()))}).status_code==403
+            review=client.post("/review",json={**w,"digest":state["digest"],"accept":True},headers={"Authorization":"Bearer "+human})
+            review.raise_for_status()
+            assert post("/status",w)["state"]=="issue"
             receipt=post("/tick",w)
             assert receipt["state"]=="done" and receipt["credit_id"]
             assert post("/tick",w)["credit_id"]==receipt["credit_id"]

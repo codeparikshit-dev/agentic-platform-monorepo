@@ -75,6 +75,7 @@ services:
     depends_on: {sandbox: {condition: service_healthy}}
     environment:
       DATABASE_URL: postgresql://billing:${BILLING_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       SANDBOX_URL: http://sandbox:8000
   revenue:
     build: ./packages/02-revenue-ops-engine
@@ -87,12 +88,14 @@ services:
     depends_on: {billing: {condition: service_healthy}}
     environment:
       DATABASE_URL: postgresql://revenue:${REVENUE_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       GATEWAY_URL: http://billing:8000/mcp
   proxy:
     <<: *api
     build: {context: ., args: {PACKAGE: 03-llm-eval-proxy}}
     ports: ["127.0.0.1:8003:8000"]
     environment:
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Run python bootstrap.py}
       LITELLM_URL: http://litellm:4000
       ENABLE_PUBLIC_INFERENCE: ${ENABLE_PUBLIC_INFERENCE:-false}
@@ -103,12 +106,15 @@ services:
     ports: ["127.0.0.1:8004:8000"]
     depends_on: {postgres: {condition: service_healthy}}
     environment:
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       OPS_URL: http://revenue:8000
       DATABASE_URL: postgresql://triage:${TRIAGE_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
   qa:
     <<: *api
     build: {context: ., args: {PACKAGE: 05-sandbox-qa-agent}}
     ports: ["127.0.0.1:8005:8000"]
+    environment:
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
     networks: [qa_internal]
     mem_limit: 192m
     pids_limit: 32
@@ -119,6 +125,7 @@ services:
     ports: ["127.0.0.1:8006:8000"]
     depends_on: {postgres: {condition: service_healthy}}
     environment:
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       DATABASE_URL: postgresql://spatial:${SPATIAL_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
 networks:
   qa_internal:

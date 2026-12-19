@@ -3,7 +3,8 @@ import os
 from uuid import UUID
 import httpx
 import psycopg
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from auth import authenticate, limit
 from psycopg.types.json import Jsonb
 
 app = FastAPI()
@@ -17,15 +18,24 @@ def health():
     return {"database": sql("select 1")}
 
 @app.post("/mcp")
-def tool(body: dict):
+def tool(body: dict, request: Request):
     rid = body.get("id")
+    roles = {"billing.preview_credit":"billing:read", "billing.approve_credit":"billing:approve",
+             "billing.issue_credit":"billing:issue"}
+    name = (body.get("params") or {}).get("name")
+    if name not in roles:
+        raise HTTPException(400, "Unknown tool")
+    principal = authenticate(request, roles[name])
+    limit(principal, name)
     try:
         if body.get("method") != "tools/call":
             raise ValueError("expected tools/call")
         params = body["params"]
         args = params["arguments"]
         name = params["name"]
-        tenant = UUID(args["tenant_id"])
+        if args.get("tenant_id", principal.tenant_id) != principal.tenant_id:
+            raise HTTPException(403, "Tenant mismatch")
+        tenant = UUID(principal.tenant_id)
         if name in ("billing.preview_credit", "billing.approve_credit"):
             fields = (tenant, args["invoice_id"], args.get("currency","USD"), args["amount_cents"], args["reason"])
             if type(fields[3]) is not int or fields[3] <= 0:
@@ -35,7 +45,7 @@ def tool(body: dict):
             else:
                 approval = UUID(args["approval_id"])
                 key = sql("select billing.approve(%s,%s,%s,%s,%s,%s,%s,%s)",
-                          (tenant, approval, *fields[1:], bytes.fromhex(args["preview_hash"]), args["approved_by"]))
+                          (tenant, approval, *fields[1:], bytes.fromhex(args["preview_hash"]), principal.sub))
                 result = {"idempotency_key": key}
         elif name == "billing.issue_credit":
             result = issue(tenant, args)

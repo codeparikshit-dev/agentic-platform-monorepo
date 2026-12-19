@@ -11,6 +11,7 @@ import httpx
 from fastapi.testclient import TestClient
 
 root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root))
 def module(prefix,file="app"):
     folder=next((root/"packages").glob(prefix+"-*"))
     if str(folder) not in sys.path: sys.path.insert(0,str(folder))
@@ -33,8 +34,13 @@ def main():
     triage=TestClient(module("04").app)
     qa=TestClient(module("05").app)
     spatial=TestClient(module("06").app)
+    import jwt, secrets
+    secret=secrets.token_hex(32)
+    os.environ["GATEWAY_JWT_SECRET"]=secret
     def rpc(name,args):
-        return api.post("/mcp",json={"id":1,"method":"tools/call","params":{"name":"billing."+name,"arguments":args}}).json()["result"]["content"][0]["json"]
+        token=jwt.encode(dict(sub="fixture",tenant_id=args["tenant_id"],roles=["billing:read","billing:approve","billing:issue"],
+            iss="agentic-platform-local",aud="mcp-billing-gateway",exp=int(time.time())+300),secret,algorithm="HS256")
+        return api.post("/mcp",headers={"Authorization":"Bearer "+token},json={"id":1,"method":"tools/call","params":{"name":"billing."+name,"arguments":args}}).json()["result"]["content"][0]["json"]
     base={"tenant_id":str(uuid4()),"invoice_id":"inv-test","amount_cents":2500,"reason":"SLA"}
     digest=rpc("preview_credit",base)["preview_hash"]
     approval=str(uuid4())
@@ -44,6 +50,12 @@ def main():
     with patch.object(billing.httpx,"Client",return_value=sandbox):
         credit=rpc("issue_credit",args)
     assert rpc("issue_credit",args)=={"credit_id":credit["credit_id"],"replay":True}
+    scope=["inference:use","triage:read","triage:handoff","qa:run","spatial:read","spatial:write"]
+    device=str(uuid4())
+    access=jwt.encode(dict(sub="fixture",tenant_id=device,roles=scope,iss="agentic-platform-local",
+        aud="mcp-billing-gateway",exp=int(time.time())+300),secret,algorithm="HS256")
+    for client in (proxy,triage,qa,spatial):
+        client.headers["Authorization"]="Bearer "+access
     def eval_proxy():
         model=module_proxy.redact("email a@example.org or +1 555 123 4567")
         assert model=="email [EMAIL] or [PHONE]"
@@ -71,7 +83,11 @@ def main():
         assert evidence["passed"] and len(evidence["suite_sha256"])==64
         assert qa.post("/review",json={"diff":"+++ b/.env"}).json()["passed"] is False
     def eval_spatial():
-        route=f"/devices/{uuid4()}/events"
+        device=str(uuid4())
+        scoped=jwt.encode(dict(sub="fixture",tenant_id=device,roles=["spatial:read","spatial:write"],
+            iss="agentic-platform-local",aud="mcp-billing-gateway",exp=int(time.time())+300),secret,algorithm="HS256")
+        spatial.headers["Authorization"]="Bearer "+scoped
+        route=f"/devices/{device}/events"
         event={"event_id":str(uuid4()),"text":"door opened","position":[1,2,3]}
         first=spatial.post(route,json=event).json()
         assert spatial.post(route,json=event).json()==first

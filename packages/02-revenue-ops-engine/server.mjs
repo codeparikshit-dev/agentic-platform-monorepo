@@ -1,20 +1,62 @@
 import http from 'node:http';
 import pg from 'pg';
+import {createHmac,timingSafeEqual} from 'node:crypto';
 import {Workflow,gateway} from './engine.mjs';
 const db=new pg.Pool({connectionString:process.env.DATABASE_URL,options:'-c search_path=revenue_ops'});
 const engine=new Workflow(db,gateway(process.env.GATEWAY_URL));
+function principal(req, role) {
+  const secret=process.env.GATEWAY_JWT_SECRET??'';
+  if(secret.length<32) throw Error('Auth not configured');
+  const token=(req.headers.authorization??'').match(/^Bearer ([A-Za-z0-9_.-]+)$/i)?.[1];
+  if(!token) return {status:401};
+  try {
+    const [header,payload,signature,...extra]=token.split('.');
+    if(extra.length) throw Error();
+    const h=JSON.parse(Buffer.from(header,'base64url'));
+    if(h.alg!=='HS256') throw Error();
+    const expected=createHmac('sha256',secret).update(header+'.'+payload).digest();
+    const actual=Buffer.from(signature,'base64url');
+    if(actual.length!==expected.length || !timingSafeEqual(actual,expected)) throw Error();
+    const c=JSON.parse(Buffer.from(payload,'base64url'));
+    if(c.iss!=='agentic-platform-local' || c.aud!=='mcp-billing-gateway' ||
+      !Number.isFinite(c.exp) || c.exp<=Date.now()/1000 || (c.nbf && c.nbf>Date.now()/1000) ||
+      typeof c.sub!=='string' || !c.sub || typeof c.tenant_id!=='string' || !Array.isArray(c.roles)) throw Error();
+    return c.roles.includes(role)?c:{status:403};
+  } catch {return {status:401};}
+}
+const buckets=new Map();
+function limited(c,path){
+  const key=JSON.stringify([c.tenant_id,c.sub,path]), now=Date.now();
+  const old=buckets.get(key)??[60,now];
+  const tokens=Math.min(60,old[0]+(now-old[1])/1000);
+  buckets.delete(key);
+  buckets.set(key,[tokens>=1?tokens-1:tokens,now]);
+  if(buckets.size>10000) buckets.delete(buckets.keys().next().value);
+  return tokens<1;
+}
 http.createServer(async(req,res)=>{
   try{
     let result;
     if(req.method==='GET' && req.url==='/health') result={ok:(await db.query('select 1')).rowCount===1};
     else if(req.method==='POST'){
+      const c=principal(req,req.url==='/review'?'billing:approve':'revenue:operate');
+      if(c.status){res.writeHead(c.status).end();return;}
+      if(limited(c,req.url)){res.writeHead(429,{'Retry-After':'1'}).end();return;}
       let raw='';
       for await(const part of req){raw+=part;if(raw.length>8192)throw Error('Body too large');}
       const p=JSON.parse(raw);
+      if(p.tenant && p.tenant!==c.tenant_id){res.writeHead(403).end();return;}
+      if(req.url!=='/start'){
+        const w=await engine.status(p.id);
+        if(w.tenant!==c.tenant_id){res.writeHead(403).end();return;}
+      }
       switch(req.url){
-        case '/start': result={id:await engine.start(p.tenant,p.invoice,p.cents,p.reason)};break;
-        case '/tick': result=await engine.tick(p.id);break;
-        case '/review': await engine.review(p.id,p.digest,p.reviewer,p.accept);result={ok:true};break;
+        case '/start': result={id:await engine.start(c.tenant_id,p.invoice,p.cents,p.reason)};break;
+        case '/tick': result=await engine.tick(p.id,c.roles.includes('billing:approve')?req.headers.authorization.slice(7):undefined);break;
+        case '/review':
+          await engine.review(p.id,p.digest,c.sub,p.accept);
+          if(p.accept) await engine.tick(p.id,req.headers.authorization.slice(7));
+          result={ok:true};break;
         case '/status': result=await engine.status(p.id);break;
         default: res.writeHead(404).end();return;
       }
@@ -22,4 +64,5 @@ http.createServer(async(req,res)=>{
     res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'}).end(JSON.stringify(result));
   }catch{res.writeHead(400).end('Invalid request or unavailable workflow');}
 }).listen(Number(process.env.PORT??8000),process.env.BIND_HOST??'0.0.0.0');
+
 

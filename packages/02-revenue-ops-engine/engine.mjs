@@ -1,4 +1,4 @@
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHmac} from 'node:crypto';
 
 export class Workflow {
   constructor(db, callTool) {
@@ -23,7 +23,7 @@ export class Workflow {
       [id,digest,reviewer,accept?'bind':'rejected']);
     if (!rows.length) throw Error('Stale review or digest mismatch');
   }
-  async tick(id) {
+  async tick(id, approvalToken) {
     // Reserve an attempt before network I/O. Generation fences late completions.
     const {rows}=await this.db.query(`UPDATE ops_workflow SET attempt=attempt+1,generation=generation+1,
       due_at=now()+interval '30 seconds' WHERE id=$1 AND due_at<=now() AND attempt<3
@@ -43,7 +43,7 @@ export class Workflow {
     const [name,input,field,next]=steps[w.state];
     let value;
     try {
-      const output=await this.callTool(name,input);
+      const output=await this.callTool(name,input,w.state==='bind'?approvalToken:undefined);
       value=output?.[field];
       if (typeof value!=='string' || !value.trim()) throw Error('Missing tool output');
     } catch {
@@ -58,10 +58,20 @@ export class Workflow {
   }
 }
 
+function serviceToken(tenant) {
+  const secret=process.env.GATEWAY_JWT_SECRET;
+  if (!secret || secret.length<32) throw Error('Missing signing key');
+  const encode=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
+  const data=encode({alg:'HS256',typ:'JWT'})+'.'+encode({sub:'revenue-service',tenant_id:tenant,
+    roles:['billing:read','billing:issue'],iss:'agentic-platform-local',aud:'mcp-billing-gateway',
+    exp:Math.floor(Date.now()/1000)+300});
+  return data+'.'+createHmac('sha256',secret).update(data).digest('base64url');
+}
+
 export function gateway(url) {
-  return async(name,args)=>{
+  return async(name,args,approvalToken)=>{
     const id=randomUUID();
-    const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+    const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(approvalToken??serviceToken(args.tenant_id))},
       signal:AbortSignal.timeout(5000),body:JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',
         params:{name,arguments:args}})});
     if (!response.ok) throw Error('Gateway HTTP '+response.status);

@@ -39,9 +39,9 @@ All six suites made zero paid API calls. The proxy row uses a fixture response. 
 
 ## Verified on Oracle ARM and Phase 2 scope
 
-The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The six APIs are trusted local demos. Tenant IDs and reviewer names require authenticated identities before remote deployment. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
+The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The APIs bind to private interfaces. JWT scopes protect the six APIs, with device IDs bound to the spatial token's tenant_id. The shared signing secret grants minting authority to every holder. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
 
-The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. [VM smoke results](artifacts/oracle-arm-smoke.txt) · [Replay script](bench/arm-smoke.sh)
+The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. The authenticated deployment also passed a synthetic credit, replay, tenant denial, service approval denial, inference denial, triage and spatial replay checks. [VM smoke results](artifacts/oracle-arm-smoke.txt) · [Replay script](bench/arm-smoke.sh)
 
 Provider failover, model latency, Qdrant retrieval, microphone audio/STT/TTS, arbitrary-repository execution, signed PR posting and Unreal device integration need separate verification. The QA endpoint only executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. Checkout execution and a Docker daemon socket are deliberately absent. No VM provisioning, cloud deployment or paid calls are part of the test runner.
 
@@ -92,3 +92,26 @@ LiteLLM handles provider fallback. The public profile has not been exercised wit
 [Open the public portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) for all six project pages and timestamped health reports. The public route serves static files through Caddy. The six service APIs stay on the VM's private interfaces.
 
 The Oracle deployment uses docker-compose.yml together with compose.production.yml, which enables the unless-stopped restart policy. The public-portfolio directory holds the static site. On this VM the ubuntu crontab runs bench/portfolio-status.py once per minute from its deployed copy, writing the six Docker health states to the static site's status.json.
+
+
+## Local authentication changes
+
+The billing tool adapter and revenue HTTP server now require HS256 bearer tokens. The billing boundary checks issuer, audience, expiry, tenant and tool scope. Approval identity comes from the signed subject. Revenue review forwards the human's token for the approval step. Other billing calls use short-lived service tokens minted with billing:read and billing:issue. Rate limits are per principal and route within each process.
+
+These changes are verified by `python bench/auth_checks.py` for billing authorization. The deployed Oracle stack still runs the previous version. Full authenticated cross-service integration, token rotation and image scanning remain pending. The service token must match the workflow tenant and have billing:read and billing:issue. A service token cannot approve. If a worker loses its approval token before binding, a reviewer must authenticate again. Shared HS256 signing keys permit any holder to mint tokens. Use an independent issuer and asymmetric verification for production.
+
+Bootstrap creates GATEWAY_JWT_SECRET. Use bench/mint_token.py with the exported secret to issue local test tokens for a tenant and the required scopes. The revenue engine mints short-lived, scoped service tokens for billing calls. The triage, spatial, inference and QA APIs use the same verification module. Spatial device IDs must match the token tenant_id. The shared signing key grants token-minting authority to its holders. Use an independent issuer and asymmetric verification for production.
+
+
+## Security verification
+
+| Control | Evidence |
+| --- | --- |
+| Billing JWT and reviewer binding | Passed [auth checks](bench/auth_checks.py) |
+| Revenue and billing authorization | Passed [authenticated ARM smoke](bench/secure_smoke.py) |
+| Triage, spatial, inference and QA scopes | Shared guard installed; triage, spatial and inference exercised on ARM |
+| Rate limits | Passed local token-bucket test, including 429 |
+| Dependency audit | pip-audit and npm audit reported no known vulnerabilities after updating PyJWT |
+| Container vulnerability scan | [Trivy results](artifacts/trivy-summary.json) contain HIGH findings. Rebuilt application images have zero reported CRITICAL findings. |
+
+The scan covers the seven custom application images. Third-party infrastructure images require separate scanning. Some HIGH findings have fixes available. Review the summary and rebuild when patched base images or dependencies become available. The shared HS256 secret and per-process limits suit this local deployment. Production multi-tenant use needs an independent issuer, key rotation, resource-level authorization and a shared rate limiter.

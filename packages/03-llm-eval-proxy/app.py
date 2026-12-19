@@ -1,3 +1,5 @@
+from auth_shared import authenticate, limit
+from fastapi import Request, Depends, HTTPException
 import os
 import re
 import httpx
@@ -36,3 +38,25 @@ async def completions(req:Request):
             return r.json()
         except httpx.HTTPError:
             raise HTTPException(503,"Inference unavailable")
+
+
+def authorized(request: Request):
+    principal=authenticate(request, "inference:use")
+    limit(principal, request.url.path)
+    return principal
+
+@app.middleware("http")
+async def security(request, call_next):
+    if request.url.path != "/health":
+        try:
+            authorized(request)
+            if request.url.path.startswith("/devices/"):
+                principal=authenticate(request, "spatial:write" if request.method=="POST" else "spatial:read")
+                device=request.url.path.split("/")[2]
+                if device != principal.tenant_id:
+                    from fastapi.responses import JSONResponse
+                    return JSONResponse({"detail":"Device scope mismatch"},status_code=403)
+        except HTTPException as exc:
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"detail":exc.detail},status_code=exc.status_code,headers=exc.headers)
+    return await call_next(request)
