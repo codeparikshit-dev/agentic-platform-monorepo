@@ -51,7 +51,7 @@ def main():
         credit=rpc("issue_credit",args)
     assert rpc("issue_credit",args)=={"credit_id":credit["credit_id"],"replay":True}
     scope=["inference:use","triage:read","triage:handoff","qa:run","spatial:read","spatial:write"]
-    device=str(uuid4())
+    device="demo"
     access=jwt.encode(dict(sub="fixture",tenant_id=device,roles=scope,iss="agentic-platform-local",
         aud="mcp-billing-gateway",exp=int(time.time())+300),secret,algorithm="HS256")
     for client in (proxy,triage,qa,spatial):
@@ -65,11 +65,12 @@ def main():
             payload=json.loads(request.content)
             assert payload["messages"][0]["content"]=="hello [EMAIL]"
             assert payload["model"]=="local" and payload["max_tokens"]==16
+            assert payload["response_format"]=={"type":"json_object"}
             return httpx.Response(200,json={"choices":[{"message":{"role":"assistant","content":"fixture"}}]})
         transport=httpx.MockTransport(upstream)
         client=httpx.AsyncClient(transport=transport)
         with patch.object(module_proxy.httpx,"AsyncClient",return_value=client):
-            reply=proxy.post("/v1/chat/completions",json={"messages":[{"role":"user","content":"hello a@example.org"}],"max_tokens":16})
+            reply=proxy.post("/v1/chat/completions",json={"messages":[{"role":"user","content":"hello a@example.org"}],"max_tokens":16,"response_format":{"type":"json_object"}})
             assert reply.json()["choices"][0]["message"]["content"]=="fixture"
     os.environ["ENABLE_PUBLIC_INFERENCE"]="false"
     os.environ["LITELLM_MASTER_KEY"]="sk-test-fixture"

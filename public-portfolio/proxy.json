@@ -1,7 +1,7 @@
 {
   "samples": 12,
-  "p50_ms": 22.113499930128455,
-  "p95_ms": 27.82590000424534,
+  "p50_ms": 27.64680003747344,
+  "p95_ms": 32.707200036384165,
   "unexpected_error_rate": 0,
   "duplicate_rate": null,
   "tokens": 0,

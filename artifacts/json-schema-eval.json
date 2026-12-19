@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-19T11:42:12Z",
+  "trials": [
+    {
+      "expected": "READY",
+      "output": "{\n  \"label\": \"READY\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 473.1
+    },
+    {
+      "expected": "ACCEPT",
+      "output": "{\n  \"label\": \"ACCEPT\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 378.02
+    },
+    {
+      "expected": "DENY",
+      "output": "{\n  \"label\": \"DENY\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 372.79
+    },
+    {
+      "expected": "REVIEW",
+      "output": "{\n  \"label\": \"REVIEW\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 591.64
+    },
+    {
+      "expected": "RETRY",
+      "output": "{\n  \"label\": \"RETRY\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 329.62
+    },
+    {
+      "expected": "STOP",
+      "output": "{\n  \"label\": \"STOP\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 325.96
+    },
+    {
+      "expected": "START",
+      "output": "{\n  \"label\": \"START\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 385.78
+    },
+    {
+      "expected": "APPROVED",
+      "output": "{\n  \"label\": \"APPROVED\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 484.62
+    },
+    {
+      "expected": "PENDING",
+      "output": "{\n  \"label\": \"PENDING\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 370.24
+    },
+    {
+      "expected": "DONE",
+      "output": "{\n  \"label\": \"DONE\"\n}",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 314.24
+    }
+  ],
+  "schema_valid": 10,
+  "exact_matches": 10,
+  "p95_ms": 591.64,
+  "paid_api_calls": 0
+}

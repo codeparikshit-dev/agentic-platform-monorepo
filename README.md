@@ -29,22 +29,22 @@ flowchart LR
 
 | Project | Local suite | Trials | p50 | p95 | LLM cost | Boundary exercised |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| [Billing Action Gateway](packages/01-mcp-billing-gateway/README.md) | Passed | 100 | 10.2 ms | 1038.5 ms | $0 | Lease fencing and provider-key replay |
-| [Revenue & Ops Engine](packages/02-revenue-ops-engine/README.md) | Passed | 30 | 21.9 ms | 35.3 ms | $0 | Reviewed digest and bounded attempts |
-| [LLM Eval Proxy](packages/03-llm-eval-proxy/README.md) | Passed | 12 | 22.1 ms | 27.8 ms | $0 | Local routing and redaction fixture |
-| [Voice & Messaging Triage](packages/04-voice-triage-copilot/README.md) | Passed | 12 | 97.8 ms | 226.8 ms | $0 | CRM lookup and WebSocket handoff |
-| [Sandboxed QA Agent](packages/05-sandbox-qa-agent/README.md) | Passed | 12 | 378.5 ms | 403.2 ms | $0 | Fixed suite and denied diff |
-| [Spatial Cloud Brain](packages/06-spatial-cloud-brain/README.md) | Passed | 12 | 502.6 ms | 603.5 ms | $0 | Per-device deduplication and cursor sync |
+| [Billing Action Gateway](packages/01-mcp-billing-gateway/README.md) | Passed | 100 | 10.8 ms | 1039.2 ms | $0 | Lease fencing and provider-key replay |
+| [Revenue & Ops Engine](packages/02-revenue-ops-engine/README.md) | Passed | 30 | 18.2 ms | 35.9 ms | $0 | Reviewed digest and bounded attempts |
+| [LLM Eval Proxy](packages/03-llm-eval-proxy/README.md) | Passed | 12 | 27.6 ms | 32.7 ms | $0 | Local routing and redaction fixture |
+| [Voice & Messaging Triage](packages/04-voice-triage-copilot/README.md) | Passed | 12 | 94.2 ms | 113.2 ms | $0 | CRM lookup and WebSocket handoff |
+| [Sandboxed QA Agent](packages/05-sandbox-qa-agent/README.md) | Passed | 12 | 359.7 ms | 393.9 ms | $0 | Fixed suite and denied diff |
+| [Spatial Cloud Brain](packages/06-spatial-cloud-brain/README.md) | Passed | 12 | 521.9 ms | 612.9 ms | $0 | Per-device deduplication and cursor sync |
 
 All six suites made zero paid API calls. This table describes the original local suites: the proxy row uses a fixture response. The ARM results below exercise live local inference, audio, repository execution and concurrent client sync. Hosting cost is unpriced.
 
 ## Verified on Oracle ARM and Phase 2 scope
 
-The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The APIs bind to private interfaces. JWT scopes protect the six APIs, with device IDs bound to the spatial token's tenant_id. The shared signing secret grants minting authority to every holder. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
+The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The APIs bind to private interfaces. JWT scopes protect the six APIs, with CRM lookup bound to the triage token's tenant and device IDs bound to the spatial token's tenant_id. The shared signing secret grants minting authority to every holder. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
 
 The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. The authenticated deployment also passed a synthetic credit, replay, tenant denial, service approval denial, inference denial, triage and spatial replay checks. [VM smoke results](artifacts/oracle-arm-smoke.txt) · [Replay script](bench/arm-smoke.sh)
 
-New ARM checks: [10 live local-model prompts](artifacts/live-inference-eval.json) (10 schema-valid, 7 exact matches, 2,279.8 ms p95); [local fallback after an injected outage](artifacts/local-fallback.json); [authenticated model draft into a reviewed billing workflow](bench/secure_smoke.py); [synthetic speech through local STT, CRM routing and TTS](artifacts/voice-demo.json); [public GitHub clone in a disposable QA container](artifacts/qa-public-run.json); and [two-client spatial cursor sync](artifacts/spatial-client-sync.json) (40 events). [Audio demo](artifacts/voice-demo.mp4). These are separate from the original six-suite latency table.
+New ARM checks: [10 exact-word prompts](artifacts/live-inference-eval.json) (7 exact matches), [10 JSON schema prompts](artifacts/json-schema-eval.json) (10 valid and 10 exact matches, 591.64 ms p95), [local fallback after an injected outage](artifacts/local-fallback.json), [authenticated model draft into a reviewed billing workflow](bench/secure_smoke.py), [synthetic speech through local STT, CRM routing and TTS](artifacts/voice-demo.json), [public GitHub clone in a disposable QA container](artifacts/qa-public-run.json), and [two-client spatial cursor sync](artifacts/spatial-client-sync.json) (40 events). [Audio demo](artifacts/voice-demo.mp4). These are separate from the original six-suite latency table.
 
 Cloud-provider failover, Qdrant retrieval, real microphone/telephony, arbitrary project dependency installation, signed PR posting and Unreal device integration remain unverified. The QA HTTP endpoint still executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. The separate operator CLI runner accepts a local checkout or public GitHub URL and executes pytest in a network-isolated container using the host Docker daemon.
 
@@ -96,6 +96,8 @@ LiteLLM handles provider fallback. The public profile has not been exercised wit
 
 The Oracle deployment uses docker-compose.yml, compose.production.yml and compose.voice-omni.yml. The last file attaches triage to the existing private Kokoro network. The public-portfolio directory holds the static site. On this VM the ubuntu crontab runs bench/portfolio-status.py once per minute from its deployed copy, writing the six Docker health states to the static site's status.json.
 
+Existing Compose volumes need [the triage tenant migration](infra/postgres/migrations/007_triage_tenant.sql) before deploying the new triage image. It assigns the bundled demo contact to tenant `demo` and stops if other contacts need manual tenant mapping. Fresh volumes use the tenant-scoped init schema directly.
+
 
 ## Authentication boundary
 
@@ -112,7 +114,7 @@ Bootstrap creates GATEWAY_JWT_SECRET. Use bench/mint_token.py with the exported 
 | --- | --- |
 | Billing JWT and reviewer binding | Passed [auth checks](bench/auth_checks.py) |
 | Revenue and billing authorization | Passed [authenticated ARM smoke](bench/secure_smoke.py) |
-| Triage, spatial, inference and QA scopes | Shared guard installed; triage, spatial and inference exercised on ARM |
+| Triage, spatial, inference and QA scopes | Shared guard installed; triage tenant isolation, spatial and inference exercised on ARM |
 | Rate limits | Passed local token-bucket test, including 429 |
 | Dependency audit | pip-audit and npm audit reported no known vulnerabilities after updating PyJWT |
 | Container vulnerability scan | [Trivy results](artifacts/trivy-summary.json) contain HIGH findings. Rebuilt application images have zero reported CRITICAL findings. |

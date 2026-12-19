@@ -49,7 +49,11 @@ assert receipt["state"]=="done"
 assert post(8002,"/tick",job,service)["credit_id"]==receipt["credit_id"]
 denied(401,lambda:post(8003,"/v1/chat/completions",{"messages":[{"role":"user","content":"test"}]}))
 triage=token("triage",tenant,["triage:read"])
-assert post(8004,"/triage",{"contact":"demo-contact","transcript":"refund"},triage)["route"]=="human_review"
+cross_tenant=post(8004,"/triage",{"contact":"demo-contact","transcript":"refund"},triage)
+assert cross_tenant=={"crm_id":None,"route":"human_review"}
+demo=token("triage-demo","demo",["triage:read"])
+assert post(8004,"/triage",{"contact":"demo-contact","transcript":"refund"},demo)["crm_id"]=="crm-demo"
+print("PASS triage CRM tenant isolation")
 spatial=token("device",device,["spatial:read","spatial:write"])
 event={"event_id":str(uuid4()),"text":"smoke","position":[0,1,2]}
 assert post(8006,"/devices/"+device+"/events",event,spatial)==post(8006,"/devices/"+device+"/events",event,spatial)

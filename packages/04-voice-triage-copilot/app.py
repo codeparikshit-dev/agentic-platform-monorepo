@@ -21,11 +21,16 @@ def classify(transcript):
 @app.get("/health")
 def health(): return {"ok":True}
 
-@app.post("/triage")
-def triage(msg:Message):
+def lookup_triage(msg:Message, tenant_id:str):
     with psycopg.connect(os.environ["DATABASE_URL"]) as db:
-        row=db.execute("select crm_id from triage_copilot.contacts where contact=%s",(msg.contact,)).fetchone()
+        row=db.execute("select crm_id from triage_copilot.contacts where tenant_id=%s and contact=%s",
+                       (tenant_id,msg.contact)).fetchone()
     return {"crm_id":row[0] if row else None,"route":classify(msg.transcript) if row else "human_review"}
+
+@app.post("/triage")
+def triage(msg:Message, request:Request):
+    principal=authenticate(request,"triage:read")
+    return lookup_triage(msg,principal.tenant_id)
 
 @app.websocket("/ws")
 async def stream(ws:WebSocket):
@@ -40,7 +45,7 @@ async def stream(ws:WebSocket):
     try:
         while True:
             msg=Message.model_validate(await ws.receive_json())
-            await ws.send_json(await asyncio.to_thread(triage,msg))
+            await ws.send_json(await asyncio.to_thread(lookup_triage,msg,principal.tenant_id))
     except WebSocketDisconnect:
         return
 
@@ -68,7 +73,7 @@ async def audio_stream(ws:WebSocket):
                 stt=await client.post(os.environ["WHISPER_URL"],files={"file":("speech.wav",wav,"audio/wav")})
                 stt.raise_for_status()
                 transcript=stt.json()["text"].strip()
-                triaged=triage(Message(contact=contact,transcript=transcript))
+                triaged=lookup_triage(Message(contact=contact,transcript=transcript),principal.tenant_id)
                 reply="A human will review your request." if triaged["route"]=="human_review" else "Your request is in the support queue."
                 tts=await client.post(os.environ["KOKORO_URL"],json={"model":"kokoro","input":reply,
                     "voice":"af_heart","response_format":"wav"})

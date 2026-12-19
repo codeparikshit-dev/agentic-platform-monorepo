@@ -11,10 +11,13 @@ app=FastAPI()
 class Message(BaseModel):
     role:Literal["user","system","assistant"]
     content:str=Field(max_length=8000)
+class ResponseFormat(BaseModel):
+    type:Literal["json_object"]
 class Request(BaseModel):
     messages:list[Message]=Field(min_length=1,max_length=8)
     model:Literal["local","fallback-demo","public-free"]="local"
     max_tokens:int=Field(default=128,ge=1,le=512)
+    response_format:ResponseFormat|None=None
 
 def redact(text):
     text=re.sub(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}", "[EMAIL]", text)
@@ -31,9 +34,12 @@ async def completions(req:Request):
     messages=[{"role":m.role,"content":redact(m.content)} for m in req.messages]
     async with httpx.AsyncClient(timeout=60) as client:
         try:
+            payload={"model":req.model,"messages":messages,"max_tokens":req.max_tokens}
+            if req.response_format is not None:
+                payload["response_format"]=req.response_format.model_dump()
             r=await client.post(os.environ["LITELLM_URL"]+"/v1/chat/completions",
               headers={"Authorization":"Bearer "+os.environ["LITELLM_MASTER_KEY"]},
-              json={"model":req.model,"messages":messages,"max_tokens":req.max_tokens})
+              json=payload)
             r.raise_for_status()
             return r.json()
         except httpx.HTTPError:

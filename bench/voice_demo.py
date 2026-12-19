@@ -12,7 +12,7 @@ from websockets.sync.client import connect
 root = Path(__file__).resolve().parents[1]
 values = dict(line.split("=", 1) for line in (root / ".env").read_text().splitlines()
               if "=" in line and not line.startswith("#"))
-tenant = str(uuid4())
+tenant = "demo"
 
 
 def encode(value):
