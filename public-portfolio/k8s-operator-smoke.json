@@ -1,0 +1,20 @@
+{
+  "environment": "Oracle ARM disposable kind v0.33.0 cluster; Kubernetes v1.37.0",
+  "controller": "Go client-go v0.36.4",
+  "namespace": "agentlab",
+  "cross_tenant_rejected_and_workload_removed": true,
+  "replica_quota_enforced_by_crd": true,
+  "deployment_drift_repair_ms": 1043.04,
+  "deleted_deployment_recovery_ms": 1337.68,
+  "tenant_rejection_ms": 438.76,
+  "tenant_restore_ms": 1935.33,
+  "reconcile_trials": 12,
+  "reconcile_p50_ms": 1006.63,
+  "reconcile_p95_ms": 1020.41,
+  "stable_billing_http_before_after": [
+    200,
+    200
+  ],
+  "billing_mutations_in_test": 0,
+  "claim": "private cluster lab; no production Kubernetes claim"
+}

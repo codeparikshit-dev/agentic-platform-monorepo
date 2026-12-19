@@ -1,0 +1,26 @@
+{
+  "environment": "Oracle ARM PostgreSQL 16 disposable schema",
+  "data_classification": "deterministic synthetic rows; no client data",
+  "raw_events": 1000000,
+  "partitions": 4,
+  "late_labels": 10000,
+  "late_label_metric_delta": 1000,
+  "metric_versions": [
+    1,
+    2
+  ],
+  "derived_vs_raw_mismatches": 0,
+  "tenant_delete_remaining_rows": 0,
+  "partition_pruning_scans": [
+    "events_d0"
+  ],
+  "partition_storage_bytes": 58916864,
+  "load_ms": 4407.34,
+  "initial_rollup_ms": 863.93,
+  "recompute_ms": 900.91,
+  "slice_psql_roundtrip_p50_ms": 139.7,
+  "slice_psql_roundtrip_p95_ms": 148.67,
+  "slice_psql_roundtrip_trials": 30,
+  "model_api_calls": 0,
+  "cleanup": "disposable schema dropped after run"
+}

@@ -79,6 +79,16 @@ The `docker run` command reads `.env` and writes a local artifact, so it uses ro
 
 For the existing ARM PostgreSQL volume, run `python3 bench/install_trace.py --project portfolio-smoke-y2jmzv` and `python3 bench/install_canary.py --project portfolio-smoke-y2jmzv`, then rebuild the private `evaluation` service and run `bench/trace_smoke.py` with the root Python requirements. The SRE CLI uses `packages/15-sre-control-plane/canary.compose.yml` to start candidates on loopback ports 8016 and 8017, enforce latency/error gates, and stop failed candidates. It tests billing previews only, so it creates no credits. The billing canary's database role can compute a preview hash but cannot claim a credit. The trace API stores status, duration, revision and a hashed synthetic input, without raw prompts. `packages/17-customer-outcomes/measure.py` runs offline and makes no paid API calls.
 
+## Kubernetes, GPU and million-row evaluation labs
+
+| Project | Measured proof | Boundary |
+| --- | --- | --- |
+| [Kubernetes Agent Operator](packages/18-k8s-agent-operator/README.md) | [Oracle ARM kind drill](artifacts/k8s-operator-smoke.json): wrong-tenant workload removed, invalid replica count rejected, deleted Deployment restored in 1.34 s; 12 reconciles p95 1.02 s | Disposable one-namespace cluster; Compose billing stayed healthy and received zero mutations |
+| [GPU Inference Capacity Lab](packages/19-gpu-inference-capacity/README.md) | [Observed free T4 summary](artifacts/gpu-capacity-summary.json): at batch 8, Transformers 77.67 output tok/s vs vLLM 53.82, with 356.76 vs 1061.03 ms p95 batch completion | Same tiny model and 32 synthetic prompts; offline batches, no HTTP or first-token measurement; trial JSON not archived |
+| [Evaluation Correctness at Scale](packages/20-eval-correctness-scale/README.md) | [Oracle ARM million-row drill](artifacts/eval-scale.json): 10,000 late labels, two metric versions, zero derived/raw mismatches, tenant deletion left zero rows, one of four partitions scanned | Disposable synthetic Postgres schema; 148.67 ms p95 includes CLI round trip |
+
+These are runnable labs, not additional live public APIs. The Kubernetes test used a private kind cluster which can be deleted after verification. The GPU notebook ran on a free Colab T4, outside the Oracle ARM VM. The evaluation scale drill runs against the existing ARM PostgreSQL container and drops its temporary schema. Paid model API spend was $0; compute and hosting costs are unpriced.
+
 ## Verified on Oracle ARM and Phase 2 scope
 
 The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The APIs bind to private interfaces. JWT scopes protect the six APIs, with CRM lookup bound to the triage token's tenant and device IDs bound to the spatial token's tenant_id. The shared signing secret grants minting authority to every holder. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
