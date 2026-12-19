@@ -28,6 +28,8 @@ def health(): return {"ok":True}
 
 @app.post("/v1/chat/completions")
 async def completions(req:Request):
+    if os.getenv("SRE_FAULT_MODE") == "inference-503":
+        raise HTTPException(503,"Canary inference fault")
     public=req.model=="public-free"
     if public and os.getenv("ENABLE_PUBLIC_INFERENCE")!="true":
         raise HTTPException(403,"Public inference disabled")

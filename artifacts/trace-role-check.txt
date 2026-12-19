@@ -1,0 +1,3 @@
+Oracle ARM Compose, evaluation role, PostgreSQL 16
+Command: docker compose -p portfolio-smoke-y2jmzv --profile evaluation exec -T evaluation python - < bench/trace_permissions.py
+PASS: evaluation role can read traces and cannot read billing ledger

@@ -1,0 +1,9 @@
+# Agent Trace & Evaluation Data Platform
+
+This project extends the [review and canary evaluation API](../13-feedback-eval/app.py) with tenant-scoped, idempotent request traces. A trace stores only a UUID, service, revision, route name, status, duration, input hash, and server timestamp. `POST /traces` requires `eval:ingest`; tenant-scoped `GET /traces/{id}` and `GET /trends` require `eval:read`; deletion and retention require `eval:delete`. Reusing a trace ID with changed content returns 409. Cases may be attached after a trace arrives, and a trace drill-down reports the count and agreement of late reviewer labels. A deletion records the actor and count in an audit table. Retention defaults to dry-run.
+
+Run `python3 bench/install_trace.py --project <compose-project>` on an existing PostgreSQL volume, rebuild the `evaluation` service, and run `bench/trace_smoke.py` with the root Python requirements. The [ARM smoke artifact](../../artifacts/trace-platform-smoke.json) verifies replay, tamper rejection, cross-tenant denial, late labels, trend query, and deletion. The [SRE canary artifact](../../artifacts/sre-canary.json) shows actual billing/inference probes ingested into the trace store.
+
+The dedicated database role also passed a [least-privilege check](../../artifacts/trace-role-check.txt): it can read traces and cannot read the billing ledger. The test script is `bench/trace_permissions.py` and runs inside the evaluation container.
+
+This is a compact client-observed trace ledger, not an OTLP or OpenTelemetry backend. It does not store raw prompts or contact details. Hashes can still be linkable to source data, so approved real datasets need a privacy review. Real human labels, high-volume ingestion, partitioning, retention on aged data, and a production reviewer UI remain pending. The service uses one private PostgreSQL instance and a per-process rate limiter.

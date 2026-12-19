@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-for role in billing sandbox revenue triage spatial firewall replay identity evaluation; do
+for role in billing billing_canary sandbox revenue triage spatial firewall replay identity evaluation; do
   upper=$(printf '%s' "$role" | tr '[:lower:]' '[:upper:]')
   secret=$(printenv "${upper}_PASSWORD")
   psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v role="$role" -v pw="$secret" <<'SQL'
@@ -10,6 +10,9 @@ done
 psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" <<'SQL'
 GRANT USAGE ON SCHEMA billing TO billing;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA billing TO billing;
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA billing FROM PUBLIC;
+GRANT USAGE ON SCHEMA billing TO billing_canary;
+GRANT EXECUTE ON FUNCTION billing.payload_hash(uuid,text,text,bigint,text) TO billing_canary;
 GRANT SELECT (tenant_id,approval_id,payload_sha256,amount_cents) ON billing.approvals TO billing;
 GRANT USAGE ON SCHEMA billing_gateway TO sandbox;
 GRANT SELECT,INSERT ON billing_gateway.sandbox TO sandbox;

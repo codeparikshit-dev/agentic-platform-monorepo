@@ -1,0 +1,319 @@
+{
+  "environment": "Oracle ARM private Compose canary",
+  "tenant": "ephemeral synthetic",
+  "policy": {
+    "max_error_percent": 0,
+    "billing_max_p95_ms": 200,
+    "inference_max_p95_ms": 5000
+  },
+  "stable": {
+    "requests": 10,
+    "errors": 0,
+    "error_percent": 0.0,
+    "p95_ms": 11.491,
+    "passed": true,
+    "samples": [
+      {
+        "status": 200,
+        "duration_ms": 39.162
+      },
+      {
+        "status": 200,
+        "duration_ms": 11.215
+      },
+      {
+        "status": 200,
+        "duration_ms": 11.175
+      },
+      {
+        "status": 200,
+        "duration_ms": 11.158
+      },
+      {
+        "status": 200,
+        "duration_ms": 11.491
+      },
+      {
+        "status": 200,
+        "duration_ms": 11.311
+      },
+      {
+        "status": 200,
+        "duration_ms": 11.437
+      },
+      {
+        "status": 200,
+        "duration_ms": 10.783
+      },
+      {
+        "status": 200,
+        "duration_ms": 10.5
+      },
+      {
+        "status": 200,
+        "duration_ms": 10.92
+      }
+    ]
+  },
+  "scenarios": {
+    "preview-503": {
+      "requests": 10,
+      "errors": 10,
+      "error_percent": 100.0,
+      "p95_ms": 3.164,
+      "passed": false,
+      "samples": [
+        {
+          "status": 503,
+          "duration_ms": 3.811
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.674
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.324
+        },
+        {
+          "status": 503,
+          "duration_ms": 3.164
+        },
+        {
+          "status": 503,
+          "duration_ms": 3.046
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.397
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.372
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.451
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.323
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.311
+        }
+      ],
+      "rollback_stop_ms": 571.41
+    },
+    "preview-slow": {
+      "requests": 10,
+      "errors": 0,
+      "error_percent": 0.0,
+      "p95_ms": 262.306,
+      "passed": false,
+      "samples": [
+        {
+          "status": 200,
+          "duration_ms": 263.545
+        },
+        {
+          "status": 200,
+          "duration_ms": 262.306
+        },
+        {
+          "status": 200,
+          "duration_ms": 262.019
+        },
+        {
+          "status": 200,
+          "duration_ms": 262.109
+        },
+        {
+          "status": 200,
+          "duration_ms": 262.0
+        },
+        {
+          "status": 200,
+          "duration_ms": 262.012
+        },
+        {
+          "status": 200,
+          "duration_ms": 261.892
+        },
+        {
+          "status": 200,
+          "duration_ms": 262.128
+        },
+        {
+          "status": 200,
+          "duration_ms": 262.131
+        },
+        {
+          "status": 200,
+          "duration_ms": 261.585
+        }
+      ],
+      "rollback_stop_ms": 575.06
+    },
+    "off": {
+      "requests": 10,
+      "errors": 0,
+      "error_percent": 0.0,
+      "p95_ms": 12.272,
+      "passed": true,
+      "samples": [
+        {
+          "status": 200,
+          "duration_ms": 13.603
+        },
+        {
+          "status": 200,
+          "duration_ms": 11.957
+        },
+        {
+          "status": 200,
+          "duration_ms": 11.094
+        },
+        {
+          "status": 200,
+          "duration_ms": 11.07
+        },
+        {
+          "status": 200,
+          "duration_ms": 11.058
+        },
+        {
+          "status": 200,
+          "duration_ms": 11.125
+        },
+        {
+          "status": 200,
+          "duration_ms": 12.272
+        },
+        {
+          "status": 200,
+          "duration_ms": 11.163
+        },
+        {
+          "status": 200,
+          "duration_ms": 10.394
+        },
+        {
+          "status": 200,
+          "duration_ms": 10.593
+        }
+      ]
+    }
+  },
+  "inference_stable": {
+    "requests": 3,
+    "errors": 0,
+    "error_percent": 0.0,
+    "p95_ms": 85.643,
+    "passed": true,
+    "samples": [
+      {
+        "status": 200,
+        "duration_ms": 85.643
+      },
+      {
+        "status": 200,
+        "duration_ms": 90.331
+      },
+      {
+        "status": 200,
+        "duration_ms": 78.038
+      }
+    ]
+  },
+  "inference_scenarios": {
+    "inference-503": {
+      "requests": 3,
+      "errors": 3,
+      "error_percent": 100.0,
+      "p95_ms": 2.795,
+      "passed": false,
+      "samples": [
+        {
+          "status": 503,
+          "duration_ms": 3.952
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.795
+        },
+        {
+          "status": 503,
+          "duration_ms": 2.57
+        }
+      ],
+      "rollback_stop_ms": 603.42
+    },
+    "off": {
+      "requests": 3,
+      "errors": 0,
+      "error_percent": 0.0,
+      "p95_ms": 150.222,
+      "passed": true,
+      "samples": [
+        {
+          "status": 200,
+          "duration_ms": 174.09
+        },
+        {
+          "status": 200,
+          "duration_ms": 95.012
+        },
+        {
+          "status": 200,
+          "duration_ms": 150.222
+        }
+      ]
+    }
+  },
+  "trace_trends": [
+    {
+      "revision": "candidate-error",
+      "requests": 10,
+      "error_percent": 100.0,
+      "p95_ms": 3.52
+    },
+    {
+      "revision": "candidate-healthy",
+      "requests": 10,
+      "error_percent": 0.0,
+      "p95_ms": 13.0
+    },
+    {
+      "revision": "candidate-slow",
+      "requests": 10,
+      "error_percent": 0.0,
+      "p95_ms": 262.99
+    },
+    {
+      "revision": "inference-candidate-error",
+      "requests": 3,
+      "error_percent": 100.0,
+      "p95_ms": 3.84
+    },
+    {
+      "revision": "inference-candidate-healthy",
+      "requests": 3,
+      "error_percent": 0.0,
+      "p95_ms": 171.7
+    },
+    {
+      "revision": "inference-stable",
+      "requests": 3,
+      "error_percent": 0.0,
+      "p95_ms": 89.86
+    },
+    {
+      "revision": "stable",
+      "requests": 10,
+      "error_percent": 0.0,
+      "p95_ms": 26.71
+    }
+  ]
+}

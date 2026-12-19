@@ -24,8 +24,10 @@
     <li>Built a private Ed25519 issuer and billing verifier on Oracle ARM; tested signed credit and replay, tenant and scope denial, key rotation, revocation and expiry.</li>
     <li>Built a tenant-scoped evaluation gate with independent reviewer identities; 20 synthetic cases and 40 fixture labels blocked a 90% candidate against a 100% baseline.</li>
     <li>Ran an isolated HTTP incident drill with provider and slow-database faults, plus a disposable PostgreSQL restore with 20 matching rows and fingerprints.</li>
+    <li>Built an Oracle ARM canary runner for authenticated billing previews and local inference; blocked faulted candidates, stopped them automatically and kept stable services available.</li>
+    <li>Extended the evaluation API with tenant-scoped trace ingestion, late labels, revision trends, retention dry-runs and audited deletion.</li>
   </ul>
-  <p><a href="advanced.html">Source and evidence for eight advanced systems</a></p>
+  <p><a href="advanced.html">Source and evidence for eleven advanced systems</a>. The customer outcomes report there uses synthetic data and makes no client impact claim.</p>
 </section>
 <section><h2>Stack</h2><p>PostgreSQL, FastAPI, Node.js, Docker Compose, LiteLLM and Oracle Cloud ARM.</p></section>
 </main>
