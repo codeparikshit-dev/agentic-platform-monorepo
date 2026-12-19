@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+for role in billing sandbox revenue triage spatial; do
+  upper=$(printf '%s' "$role" | tr '[:lower:]' '[:upper:]')
+  secret=$(printenv "${upper}_PASSWORD")
+  psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v role="$role" -v pw="$secret" <<'SQL'
+CREATE ROLE :"role" LOGIN PASSWORD :'pw';
+SQL
+done
+psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" <<'SQL'
+GRANT USAGE ON SCHEMA billing TO billing;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA billing TO billing;
+GRANT SELECT (tenant_id,approval_id,payload_sha256,amount_cents) ON billing.approvals TO billing;
+GRANT USAGE ON SCHEMA billing_gateway TO sandbox;
+GRANT SELECT,INSERT ON billing_gateway.sandbox TO sandbox;
+GRANT USAGE ON SCHEMA revenue_ops TO revenue;
+GRANT SELECT,UPDATE,INSERT ON revenue_ops.ops_workflow TO revenue;
+GRANT USAGE ON SCHEMA triage_copilot TO triage;
+GRANT SELECT ON triage_copilot.contacts TO triage;
+GRANT USAGE ON SCHEMA spatial_brain TO spatial;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA spatial_brain TO spatial;
+GRANT SELECT,INSERT ON spatial_brain.events TO spatial;
+SQL

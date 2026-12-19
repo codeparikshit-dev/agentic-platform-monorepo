@@ -1,0 +1,23 @@
+services:
+  postgres:
+    restart: unless-stopped
+  ollama:
+    restart: unless-stopped
+  litellm:
+    restart: unless-stopped
+  qdrant:
+    restart: unless-stopped
+  sandbox:
+    restart: unless-stopped
+  billing:
+    restart: unless-stopped
+  revenue:
+    restart: unless-stopped
+  proxy:
+    restart: unless-stopped
+  triage:
+    restart: unless-stopped
+  qa:
+    restart: unless-stopped
+  spatial:
+    restart: unless-stopped

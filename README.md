@@ -1,0 +1,88 @@
+# Agentic platform monorepo
+
+[Project index](index.html) · [Oracle ARM smoke checklist](ARM-SMOKE.md)
+
+## What happens when a billing action succeeds but its receipt disappears?
+
+The gateway binds the approved payload to one provider key. The ops engine checkpoints before calling it. A worker can resume an uncertain action with that key. The billing harness injects an actual socket reset and tests lease expiry with 32 PostgreSQL sessions. A separate loopback HTTP test drives the revenue API through the billing adapter to a durable sandbox receipt.
+
+```mermaid
+flowchart LR
+    T[Triage] -->|credit handoff| R[Revenue ops]
+    R -->|reviewed action| B[Billing tool endpoint]
+    B --> S[Billing sandbox]
+    R --> PG[(PostgreSQL)]
+    B --> PG
+    S --> PG
+    T --> PG
+    M[Spatial sync] --> PG
+    P[Inference policy API] --> L[LiteLLM]
+    L --> O[Local Ollama]
+    L -. explicit opt-in .-> C[Cloud providers]
+    Q[QA service] --> X[Fixed regression suite]
+```
+
+[90-second billing trace](packages/01-mcp-billing-gateway/artifacts/walkthrough.mp4) · [Original recording's measurements](packages/01-mcp-billing-gateway/artifacts/recorded-walkthrough-bench.json) · [Latest six-suite results](artifacts/portfolio-bench.json)
+
+## Local Compose startup
+
+Run the following in the extracted project root on a machine with Docker Compose v2, Python 3 and sufficient disk space for the images and model. Bootstrap generates distinct credentials in a new local .env file. Initialize against a fresh Compose volume. The PostgreSQL image runs init scripts only when it creates a database cluster.
+
+```sh
+python bootstrap.py
+docker compose config --quiet
+docker compose up -d --wait
+docker compose exec ollama ollama pull qwen2.5:0.5b
+```
+
+The services use loopback host ports 8001 through 8006 in package order. GET /health checks each API. The inference service additionally needs a pulled model for completions. To conserve local memory, start a subset, for example `docker compose up -d --wait revenue`. This also starts its billing and database dependencies. Qdrant is available inside Compose for future semantic retrieval.
+
+The default LiteLLM config contains only Ollama. For a deliberate public-data run, select LITELLM_CONFIG=public.yaml and ENABLE_PUBLIC_INFERENCE=true in .env, supply provider credentials, and recreate the proxy services. Only explicit model=public-free requests enter the Groq, OpenRouter, Gemini, local fallback chain. Model=local uses Ollama. Confirm the providers' current quotas and account billing settings first. This configuration cannot guarantee an external account's spending limit. Keep sensitive inputs local. Redaction covers common email and phone patterns.
+
+## Replay all six suites without Docker
+
+Use Python 3.13+ in an activated virtual environment, Node 22+, and npm. Run as a regular user so the disposable native PostgreSQL server can initialize. The benchmark command reads no cloud API keys and launches no real model.
+
+```sh
+python -m pip install -r requirements.txt
+npm ci --prefix packages/01-mcp-billing-gateway
+npm ci --prefix packages/02-revenue-ops-engine
+python bench/run_all.py
+```
+
+The billing benchmark waits through an actual 30-second lease. The runner then tests revenue checkpoints with PGlite, starts a separate native database, exercises three services over TCP, and evaluates routes for the remaining packages. Metrics are wall-clock times per scenario. They include different work and should be interpreted within each row. An expected rejection is a passing assertion. A null duplicate rate means that suite has no duplicate-rate measurement. No infrastructure price was supplied.
+
+## Local benchmark snapshot
+
+| Project | Local suite | Trials | p50 | p95 | LLM cost | Boundary exercised |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [Billing Action Gateway](packages/01-mcp-billing-gateway/README.md) | Passed | 100 | 9.8 ms | 1053.8 ms | $0 | Lease fencing and provider-key replay |
+| [Revenue & Ops Engine](packages/02-revenue-ops-engine/README.md) | Passed | 30 | 11.0 ms | 28.4 ms | $0 | Reviewed digest and bounded attempts |
+| [LLM Eval Proxy](packages/03-llm-eval-proxy/README.md) | Passed | 12 | 13.1 ms | 16.1 ms | $0 | Local routing and redaction fixture |
+| [Voice & Messaging Triage](packages/04-voice-triage-copilot/README.md) | Passed | 12 | 65.9 ms | 73.3 ms | $0 | CRM lookup and WebSocket handoff |
+| [Sandboxed QA Agent](packages/05-sandbox-qa-agent/README.md) | Passed | 12 | 245.4 ms | 251.7 ms | $0 | Fixed suite and denied diff |
+| [Spatial Cloud Brain](packages/06-spatial-cloud-brain/README.md) | Passed | 12 | 482.6 ms | 683.8 ms | $0 | Per-device deduplication and cursor sync |
+
+All six suites made zero paid API calls. The proxy row uses a fixture response. The cost of hosting these services is unpriced.
+
+## Upstream runtimes and portfolio code
+
+| Project | Upstream runtime | Portfolio implementation |
+| --- | --- | --- |
+| Billing | PostgreSQL, FastAPI | Approval-bound SQL state machine, HTTP tool adapter, sandbox and contention harness |
+| Revenue ops | Node, PostgreSQL, PGlite | Durable steps, human decision, lease fencing and bounded recovery |
+| Eval proxy | LiteLLM, Ollama | OpenAI-style text request validation, redaction, output cap and local/public routing policy |
+| Triage | FastAPI WebSockets, PostgreSQL | Transcript routing, contact lookup and credit-review handoff |
+| QA | Python, Docker | Fixed-suite execution, diff screening and digest-linked evidence |
+| Spatial | FastAPI, PostgreSQL | Per-device event ordering, same-ID conflict detection and cursor sync |
+
+LiteLLM handles provider fallback. The public profile has not been exercised with provider credentials. Optional Compose profiles expose n8n (`workflow-ui`), LiveKit Server (`voice`) and an OpenTelemetry collector (`observability`). These are integration points. The revenue workflow runs in Node, the WebSocket service receives text transcripts, and the APIs have no automatic OTLP instrumentation. Upstream images retain their own licenses. In particular, n8n's community distribution uses its Sustainable Use License. [LiteLLM fallback configuration](https://docs.litellm.ai/docs/proxy/reliability) · [LiveKit Server](https://github.com/livekit/livekit) · [n8n license](https://docs.n8n.io/sustainable-use-license/)
+
+## Verification and deployment scope
+
+The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The six APIs are trusted local demos. Tenant IDs and reviewer names require authenticated identities before remote deployment. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
+
+The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. [VM smoke results](artifacts/oracle-arm-smoke.txt) · [Replay script](bench/arm-smoke.sh)
+
+Provider failover, model latency, Qdrant retrieval, microphone audio/STT/TTS, arbitrary-repository execution, signed PR posting and Unreal device integration need separate verification. The QA endpoint only executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. Checkout execution and a Docker daemon socket are deliberately absent. No VM provisioning, cloud deployment or paid calls are part of the test runner.
+

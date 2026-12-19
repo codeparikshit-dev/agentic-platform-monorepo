@@ -1,0 +1,11 @@
+{
+  "runtime": "v22.23.5",
+  "backend": "PGlite / in-process tool fixture",
+  "serialWorkflows": 30,
+  "p50Ms": 10.973899999999958,
+  "p95Ms": 28.36290000000008,
+  "tokenBudget": 0,
+  "tokensUsed": 0,
+  "llmUsdPerWorkflow": 0,
+  "infraUsdPerWorkflow": null
+}

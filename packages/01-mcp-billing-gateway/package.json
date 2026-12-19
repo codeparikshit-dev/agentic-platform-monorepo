@@ -1,0 +1,1 @@
+{"name":"billing-gateway-replay","version":"1.0.0","private":true,"type":"module","scripts":{"bench":"node bench.mjs"},"dependencies":{"embedded-postgres":"19.0.0-beta.20","pg":"8.23.1"}}

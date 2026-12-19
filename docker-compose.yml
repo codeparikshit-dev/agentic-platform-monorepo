@@ -1,0 +1,132 @@
+name: agentic-platform
+x-api: &api
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  tmpfs: [/tmp]
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+    interval: 10s
+    timeout: 5s
+    retries: 12
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: platform
+      SANDBOX_PASSWORD: ${SANDBOX_PASSWORD}
+      BILLING_PASSWORD: ${BILLING_PASSWORD}
+      REVENUE_PASSWORD: ${REVENUE_PASSWORD}
+      TRIAGE_PASSWORD: ${TRIAGE_PASSWORD}
+      SPATIAL_PASSWORD: ${SPATIAL_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d platform']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [models:/root/.ollama]
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    command: [--config, /etc/litellm/config.yaml, --port, "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Run python bootstrap.py}
+      OLLAMA_LITELLM_MODEL: ollama_chat/${OLLAMA_MODEL:-qwen2.5:0.5b}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_LITELLM_MODEL: ${GEMINI_LITELLM_MODEL:-gemini/gemini-2.5-flash}
+    volumes: ["./infra/litellm/${LITELLM_CONFIG:-config.yaml}:/etc/litellm/config.yaml:ro"]
+    depends_on: [ollama]
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes: [vectors:/qdrant/storage]
+  n8n:
+    profiles: [workflow-ui]
+    image: docker.n8n.io/n8nio/n8n:latest
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: [n8ndata:/home/node/.n8n]
+  otel:
+    profiles: [observability]
+    image: otel/opentelemetry-collector:latest
+    command: [--config=/etc/otel/config.yaml]
+    volumes: [./infra/otel/collector.yaml:/etc/otel/config.yaml:ro]
+  livekit:
+    profiles: [voice]
+    image: livekit/livekit-server:latest
+    command: [--dev, --bind, "0.0.0.0"]
+    ports: ["127.0.0.1:7880:7880","127.0.0.1:7881:7881","127.0.0.1:7882:7882/udp"]
+  sandbox:
+    <<: *api
+    build: {context: ., args: {PACKAGE: 01-mcp-billing-gateway}}
+    command: [uvicorn,sandbox:app,--host,"0.0.0.0",--port,"8000"]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://sandbox:${SANDBOX_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+  billing:
+    <<: *api
+    build: {context: ., args: {PACKAGE: 01-mcp-billing-gateway}}
+    ports: ["127.0.0.1:8001:8000"]
+    depends_on: {sandbox: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://billing:${BILLING_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+      SANDBOX_URL: http://sandbox:8000
+  revenue:
+    build: ./packages/02-revenue-ops-engine
+    healthcheck:
+      test: [CMD,node,-e,"fetch('http://localhost:8000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    ports: ["127.0.0.1:8002:8000"]
+    depends_on: {billing: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://revenue:${REVENUE_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+      GATEWAY_URL: http://billing:8000/mcp
+  proxy:
+    <<: *api
+    build: {context: ., args: {PACKAGE: 03-llm-eval-proxy}}
+    ports: ["127.0.0.1:8003:8000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Run python bootstrap.py}
+      LITELLM_URL: http://litellm:4000
+      ENABLE_PUBLIC_INFERENCE: ${ENABLE_PUBLIC_INFERENCE:-false}
+    depends_on: [litellm]
+  triage:
+    <<: *api
+    build: {context: ., args: {PACKAGE: 04-voice-triage-copilot}}
+    ports: ["127.0.0.1:8004:8000"]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      OPS_URL: http://revenue:8000
+      DATABASE_URL: postgresql://triage:${TRIAGE_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+  qa:
+    <<: *api
+    build: {context: ., args: {PACKAGE: 05-sandbox-qa-agent}}
+    ports: ["127.0.0.1:8005:8000"]
+    networks: [qa_internal]
+    mem_limit: 192m
+    pids_limit: 32
+    cpus: 0.5
+  spatial:
+    <<: *api
+    build: {context: ., args: {PACKAGE: 06-spatial-cloud-brain}}
+    ports: ["127.0.0.1:8006:8000"]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://spatial:${SPATIAL_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+networks:
+  qa_internal:
+    internal: true
+volumes:
+  pgdata:
+  vectors:
+  models:
+  n8ndata:
+
+

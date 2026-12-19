@@ -1,0 +1,29 @@
+Sat Dec 19 09:20:52 UTC 2026
+aarch64
+Docker Compose version v5.7.1
+DO
+         server_version          
+---------------------------------
+ 16.16 (Debian 16.16-1.pgdg13+1)
+(1 row)
+
+LiteLLM liveness 200
+PASS d5de3acf-e09b-44fa-9fd1-7d16ff8918d0 4f9f1314-0869-4365-9548-56d2b79db67f approval | ledger | provider = 1|1|1
+PASS proxy blocks public inference
+PASS triage human handoff
+PASS QA fixed suite
+PASS spatial replay and cursor
+CONTAINER                           REPOSITORY                     TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+portfolio-smoke-y2jmzv-billing-1    <none>                         <none>              unknown             ccca1df40231        0B                  N/A
+portfolio-smoke-y2jmzv-litellm-1    ghcr.io/berriai/litellm        main-stable         linux/arm64         bbd6a4219737        3.75GB              7 hours ago
+portfolio-smoke-y2jmzv-ollama-1     ollama/ollama                  latest              linux/arm64         910d0d8107b5        7.21GB              5 weeks ago
+portfolio-smoke-y2jmzv-postgres-1   postgres                       16                  linux/arm64/v8      46c592b0bb6e        686MB               7 hours ago
+portfolio-smoke-y2jmzv-proxy-1      portfolio-smoke-y2jmzv-proxy   latest              linux/arm64         22f1a36f243f        265MB               35 seconds ago
+portfolio-smoke-y2jmzv-qa-1         <none>                         <none>              unknown             6d9d1296c6f9        0B                  N/A
+portfolio-smoke-y2jmzv-qdrant-1     qdrant/qdrant                  latest              linux/arm64         82ffd84c4e2f        301MB               3 days ago
+portfolio-smoke-y2jmzv-revenue-1    <none>                         <none>              unknown             4e6dd69eba20        0B                  N/A
+portfolio-smoke-y2jmzv-sandbox-1    <none>                         <none>              unknown             a938e4ce0a01        0B                  N/A
+portfolio-smoke-y2jmzv-spatial-1    <none>                         <none>              unknown             33391004a9d5        0B                  N/A
+portfolio-smoke-y2jmzv-triage-1     <none>                         <none>              unknown             8a6bb838af35        0B                  N/A
+NAME                STATUS              CONFIG FILES
+omni-stack          running(6)          /opt/omni-stack/docker-compose.yml

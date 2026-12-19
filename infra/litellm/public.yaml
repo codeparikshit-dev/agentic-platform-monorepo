@@ -1,0 +1,23 @@
+model_list:
+  - model_name: local
+    litellm_params:
+      model: os.environ/OLLAMA_LITELLM_MODEL
+      api_base: http://ollama:11434
+  - model_name: public-free
+    litellm_params:
+      model: groq/llama-3.3-70b-versatile
+      api_key: os.environ/GROQ_API_KEY
+  - model_name: openrouter-free
+    litellm_params:
+      model: openrouter/openrouter/free
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: gemini-flash
+    litellm_params:
+      model: os.environ/GEMINI_LITELLM_MODEL
+      api_key: os.environ/GEMINI_API_KEY
+router_settings:
+  num_retries: 0
+  fallbacks:
+    - public-free: [openrouter-free, gemini-flash, local]
+litellm_settings:
+  drop_params: true

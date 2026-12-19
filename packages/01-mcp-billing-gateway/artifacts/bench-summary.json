@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-19T08:54:51.355Z",
+  "postgres": "19.0",
+  "node": "v22.23.5",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i5-6200U CPU @ 2.30GHz",
+  "schemaSha256": "d577bbc0c858ecd1683fd12a76e472412697035184434b0bc3598afb08dd3bab",
+  "workflows": 100,
+  "benchmarkConcurrency": 1,
+  "faults": 20,
+  "duplicateCredits": 0,
+  "contention": {
+    "sessions": 32,
+    "valid": 25,
+    "altered": 7,
+    "providerPosts": 1,
+    "providerLookups": 1,
+    "dbLockWaitLowerBoundMs": {
+      "p50": 121.418,
+      "p95": 183.448,
+      "p99": 197.346
+    }
+  },
+  "workflowMs": {
+    "p50": 9.812599999997474,
+    "p95": 1053.8162000000011,
+    "p99": 1064.945599999999
+  },
+  "recoveryIncludingBackoffMs": {
+    "p50": 1037.0188000000053,
+    "p95": 1050.0172999999995,
+    "p99": 1078.7912999999971
+  },
+  "wallSeconds": 21.796198799999992,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "llmUsdPerWorkflow": 0,
+  "infraUsdPerHour": null,
+  "infraUsdPerWorkflow": null
+}

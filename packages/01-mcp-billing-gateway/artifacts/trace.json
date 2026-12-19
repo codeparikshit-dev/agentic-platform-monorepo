@@ -1,0 +1,7 @@
+[
+  "32 concurrent sessions | 25 valid claims, 1 POST claim, 24 WAIT",
+  "7 altered previews | 2500 -> 2501 cents | all rejected with SQLSTATE 22023",
+  "POST /credits | provider committed cr_501 | TCP connection reset",
+  "30-second lease expired | attempt 2 claimed LOOKUP | stale attempt 1 fenced",
+  "GET /credits -> cr_501 | replay cr_501 | 1 approval, 1 provider credit, 1 ledger row"
+]
