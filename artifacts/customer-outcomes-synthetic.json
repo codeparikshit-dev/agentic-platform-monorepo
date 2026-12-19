@@ -1,0 +1,43 @@
+{
+  "data_classification": "synthetic fixture; no client outcome claim",
+  "design": "observational before/after; channel-standardized to baseline mix; no causal attribution",
+  "validation": {
+    "raw_rows": 605,
+    "duplicate_rows": 5,
+    "excluded_no_consent": 33
+  },
+  "cohorts": {
+    "before": {
+      "leads": 288,
+      "qualified_rate": 0.5035,
+      "booking_rate": 0.0833,
+      "response_p50_minutes": 120,
+      "response_p95_minutes": 479,
+      "handling_hours_per_100_leads": 30.09,
+      "opt_out_rate": 0.0417
+    },
+    "after": {
+      "leads": 279,
+      "qualified_rate": 0.509,
+      "booking_rate": 0.1398,
+      "response_p50_minutes": 30,
+      "response_p95_minutes": 132,
+      "handling_hours_per_100_leads": 18.17,
+      "opt_out_rate": 0.0358
+    }
+  },
+  "baseline_channel_weights": {
+    "website": 0.5764,
+    "whatsapp": 0.2569,
+    "ad": 0.1667
+  },
+  "channel_standardized_booking_delta_percentage_points": 3.73,
+  "bootstrap_95_percent_interval_pp": [
+    -1.31,
+    8.8
+  ],
+  "paid_api_spend_usd": 0,
+  "infrastructure_cost_usd": null,
+  "revenue_impact_usd": null,
+  "next_evidence": "approved anonymized client data and contemporaneous control cohort"
+}

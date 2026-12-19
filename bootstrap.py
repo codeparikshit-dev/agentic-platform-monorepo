@@ -8,6 +8,6 @@ with (root/".env").open("x") as out:
     out.write("\nLITELLM_MASTER_KEY=sk-"+secrets.token_hex(32))
     out.write('\nGATEWAY_JWT_SECRET='+secrets.token_hex(32))
     out.write('\nIDENTITY_ADMIN_SECRET='+secrets.token_hex(32))
-    for role in ("billing","sandbox","revenue","triage","spatial","firewall","replay","identity","evaluation"):
+    for role in ("billing","billing_canary","sandbox","revenue","triage","spatial","firewall","replay","identity","evaluation"):
         out.write(f"\n{role.upper()}_PASSWORD={secrets.token_hex(24)}")
     out.write("\n")

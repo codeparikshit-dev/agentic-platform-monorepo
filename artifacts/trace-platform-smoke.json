@@ -1,0 +1,11 @@
+{
+  "environment": "Oracle ARM loopback evaluation API",
+  "synthetic": true,
+  "idempotent_replay": true,
+  "tampered_replay_denied": true,
+  "cross_tenant_read_and_delete_denied": true,
+  "late_labels_attached": 2,
+  "trend_drilldown": true,
+  "retention_dry_run": true,
+  "delete_verified": true
+}

@@ -69,6 +69,16 @@ python3 packages/12-reliability-lab/restore.py --project portfolio-smoke-y2jmzv
 
 The `docker run` command reads `.env` and writes a local artifact, so it uses root inside a short-lived test container. Run it only from a trusted checkout. The API services themselves run as the unprivileged image user.
 
+## Deployment, trace data and outcome measurement
+
+| Project | Observed proof | Boundary |
+| --- | --- | --- |
+| [Deployment & SRE canary](packages/15-sre-control-plane/README.md) | [ARM run](artifacts/sre-canary.json): billing 503 and slow candidates blocked; healthy billing candidate passed. Inference 503 candidate blocked; healthy local-inference candidate passed. Faulted candidates stopped; stable services remained available. [Preview-only DB role](artifacts/canary-role-check.txt) denied billing claims. | Private Compose candidates and client-observed traces; no production traffic switch, Kubernetes or Terraform claim |
+| [Agent trace & evaluation data](packages/16-agent-trace-platform/README.md) | [ARM API smoke](artifacts/trace-platform-smoke.json): idempotent ingest, altered ID conflict, tenant denial, late labels, trend drill-down and deletion; SRE run ingested real preview/inference probes; [DB role blocked from billing](artifacts/trace-role-check.txt) | Synthetic tenant and labels; custom trace ingestion, not OTLP |
+| [Customer automation outcomes study](packages/17-customer-outcomes/README.md) | [Synthetic report](artifacts/customer-outcomes-synthetic.json): 288 before / 279 after eligible leads, channel-standardized booking difference +3.73 percentage points with 95% bootstrap interval -1.31 to +8.80 | Fictional leads only; no client outcome or causal impact claim |
+
+For the existing ARM PostgreSQL volume, run `python3 bench/install_trace.py --project portfolio-smoke-y2jmzv` and `python3 bench/install_canary.py --project portfolio-smoke-y2jmzv`, then rebuild the private `evaluation` service and run `bench/trace_smoke.py` with the root Python requirements. The SRE CLI uses `packages/15-sre-control-plane/canary.compose.yml` to start candidates on loopback ports 8016 and 8017, enforce latency/error gates, and stop failed candidates. It tests billing previews only, so it creates no credits. The billing canary's database role can compute a preview hash but cannot claim a credit. The trace API stores status, duration, revision and a hashed synthetic input, without raw prompts. `packages/17-customer-outcomes/measure.py` runs offline and makes no paid API calls.
+
 ## Verified on Oracle ARM and Phase 2 scope
 
 The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The APIs bind to private interfaces. JWT scopes protect the six APIs, with CRM lookup bound to the triage token's tenant and device IDs bound to the spatial token's tenant_id. The shared signing secret grants minting authority to every holder. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.

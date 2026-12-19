@@ -1,0 +1,4 @@
+Oracle ARM Compose, billing_canary role, PostgreSQL 16
+Command: docker compose -p portfolio-smoke-y2jmzv -f docker-compose.yml -f packages/15-sre-control-plane/canary.compose.yml exec -T billing-canary python - < bench/canary_permissions.py
+PASS: canary can compute preview hash and cannot claim a billing credit
+Authenticated credit and replay through the regular billing identity path passed after this grant change.
