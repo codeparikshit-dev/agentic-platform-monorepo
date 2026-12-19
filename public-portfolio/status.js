@@ -1,0 +1,1 @@
+async function refresh(){let s;try{s=await(await fetch('status.json',{cache:'no-store'})).json()}catch{}for(const el of document.querySelectorAll('[data-service]')){const fresh=s && Math.abs(Date.now()-Date.parse(s.checked_at))<180000;el.textContent=fresh?(s.services[el.dataset.service]+' · '+s.checked_at):'Current health unavailable'}}refresh();setInterval(refresh,60000);

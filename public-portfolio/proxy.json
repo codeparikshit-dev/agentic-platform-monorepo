@@ -1,0 +1,9 @@
+{
+  "samples": 12,
+  "p50_ms": 13.11349996831268,
+  "p95_ms": 16.131300013512373,
+  "unexpected_error_rate": 0,
+  "duplicate_rate": null,
+  "tokens": 0,
+  "api_usd": 0
+}

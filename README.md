@@ -86,3 +86,9 @@ The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. [
 
 Provider failover, model latency, Qdrant retrieval, microphone audio/STT/TTS, arbitrary-repository execution, signed PR posting and Unreal device integration need separate verification. The QA endpoint only executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. Checkout execution and a Docker daemon socket are deliberately absent. No VM provisioning, cloud deployment or paid calls are part of the test runner.
 
+
+## Live deployment
+
+[Open the public portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) for all six project pages and timestamped health reports. The public route serves static files through Caddy. The six service APIs stay on the VM's private interfaces.
+
+The Oracle deployment uses docker-compose.yml together with compose.production.yml, which enables the unless-stopped restart policy. The public-portfolio directory holds the static site. On this VM the ubuntu crontab runs bench/portfolio-status.py once per minute from its deployed copy, writing the six Docker health states to the static site's status.json.
