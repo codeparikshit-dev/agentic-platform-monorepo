@@ -1,14 +1,14 @@
 [
   {
-    "device": "dc945875-2f37-40dd-ac9b-0c94aa848ace",
+    "device": "6ce0f4a3-6bea-418f-9351-12ed798d7352",
     "events": 20,
-    "cursor": 41,
+    "cursor": 147,
     "replay_count": 20
   },
   {
-    "device": "7197fb89-9bb0-4ed0-bf70-5ab5fe9e2899",
+    "device": "529457f6-d24e-4bef-9263-34318d317ee4",
     "events": 20,
-    "cursor": 57,
+    "cursor": 136,
     "replay_count": 20
   }
 ]

@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-19T13:15:10Z",
+  "environment": "Oracle ARM private Compose deployment",
+  "checks": {
+    "authenticated_workflow": {
+      "passed": true,
+      "elapsed_ms": 2107.44,
+      "artifact": null,
+      "output_tail": "PASS local model drafted reviewer note\nPASS triage CRM tenant isolation\nPASS authenticated billing/revenue, tenant denial, inference denial, triage and spatial replay\n"
+    },
+    "json_schema": {
+      "passed": true,
+      "elapsed_ms": 3953.19,
+      "artifact": "json-schema-eval.json",
+      "output_tail": "{\"date\": \"2026-12-19T13:14:59Z\", \"schema_valid\": 10, \"exact_matches\": 10, \"p95_ms\": 516.04, \"paid_api_calls\": 0}\n"
+    },
+    "local_fallback": {
+      "passed": true,
+      "elapsed_ms": 266.65,
+      "artifact": "local-fallback.json",
+      "output_tail": "{\"scenario\": \"unreachable local primary -> local Ollama fallback\", \"valid\": true, \"model\": \"ollama_chat/qwen2.5:0.5b\", \"latency_ms\": 202.47, \"paid_api_calls\": 0}\n"
+    },
+    "spatial_clients": {
+      "passed": true,
+      "elapsed_ms": 903.9,
+      "artifact": "spatial-client-sync.json",
+      "output_tail": "PASS two devices synchronized 40 events with repeat and conflict checks\n"
+    },
+    "public_repo_qa": {
+      "passed": true,
+      "elapsed_ms": 4202.39,
+      "artifact": "qa-public-run.json",
+      "output_tail": "{\n  \"passed\": true,\n  \"exit_code\": 0,\n  \"stdout\": \".                                                                        [100%]\\n1 passed in 0.02s\\n\",\n  \"stderr\": \"\",\n  \"source\": \"https://github.com/codeparikshit-dev/agentic-platform-monorepo\",\n  \"commit\": \"f818a8e62c3863b4c41d9c09076e880d11bb5c5a\",\n  \"policy\": {\n    \"network\": \"none\",\n    \"read_only\": true,\n    \"memory_mb\": 512,\n    \"cpus\": 1\n  },\n  \"image\": \"agentic-qa-pytest:local\"\n}\n\n"
+    },
+    "audio_triage": {
+      "passed": true,
+      "elapsed_ms": 5572.53,
+      "artifact": "voice-demo.json",
+      "output_tail": "{\n  \"transcript\": \"I need a refund for an invoice.\",\n  \"route\": \"human_review\",\n  \"crm_id\": \"crm-demo\",\n  \"input_audio_bytes\": 65856,\n  \"reply_audio_bytes\": 100046,\n  \"source\": \"synthetic Kokoro voice\",\n  \"stt\": \"whisper.cpp tiny.en\",\n  \"tts\": \"Kokoro\"\n}\n"
+    }
+  },
+  "passed": 6,
+  "total": 6
+}
