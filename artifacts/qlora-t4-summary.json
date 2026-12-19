@@ -1,0 +1,23 @@
+{
+  "source": "Google Colab free T4 session, observed notebook output",
+  "code_ref": "b70bd6c",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "hardware": "Tesla T4",
+  "train_samples": 200,
+  "held_out_samples": 50,
+  "training_steps": 80,
+  "base": {
+    "schema_valid_rate": 0.0,
+    "tool_arg_accuracy": 0.0,
+    "tokens_per_second": 24.23,
+    "peak_gpu_memory_mb": 456.1
+  },
+  "qlora": {
+    "schema_valid_rate": 1.0,
+    "tool_arg_accuracy": 1.0,
+    "tokens_per_second": 11.49,
+    "peak_gpu_memory_mb": 489.7
+  },
+  "api_usd": 0,
+  "evidence_boundary": "Summary captured from the completed Colab notebook output. The trial-level JSON remained in the ephemeral Colab runtime and was not transferred to this repository. No frontier API comparison was run."
+}
