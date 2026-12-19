@@ -1,0 +1,11 @@
+{
+  "environment": "network-isolated disposable postgres:16 container",
+  "schema": "feedback_eval",
+  "source_cases": 20,
+  "restored_cases": 20,
+  "source_fingerprint": "dafecbde544fb4f498ebaa6d23c25428",
+  "restored_fingerprint": "dafecbde544fb4f498ebaa6d23c25428",
+  "restore_verified": true,
+  "elapsed_ms": 1893.12,
+  "scope": "synthetic evaluation schema only"
+}

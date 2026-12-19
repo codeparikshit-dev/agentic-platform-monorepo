@@ -23,7 +23,7 @@
   <ul>
     <li>Built a private Ed25519 issuer and billing verifier on Oracle ARM; tested signed credit and replay, tenant and scope denial, key rotation, revocation and expiry.</li>
     <li>Built a tenant-scoped evaluation gate with independent reviewer identities; 20 synthetic cases and 40 fixture labels blocked a 90% candidate against a 100% baseline.</li>
-    <li>Ran an isolated loopback HTTP incident drill with provider and slow-database faults; detected each after two violating probes and recovered on the next.</li>
+    <li>Ran an isolated HTTP incident drill with provider and slow-database faults, plus a disposable PostgreSQL restore with 20 matching rows and fingerprints.</li>
   </ul>
   <p><a href="advanced.html">Source and evidence for eight advanced systems</a></p>
 </section>

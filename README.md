@@ -54,7 +54,7 @@ The optional `advanced` Compose profile starts the firewall and replay APIs on l
 
 | Project | Executable proof | Verification boundary |
 | --- | --- | --- |
-| [Reliability incident lab](packages/12-reliability-lab/README.md) | [ARM loopback HTTP drill](artifacts/reliability-drill.json): provider fault caused 2 failed requests; both faults alerted after the second violating probe and recovered on the next probe | Isolated fault server; no live alert or restore claim |
+| [Reliability incident lab](packages/12-reliability-lab/README.md) | [ARM loopback HTTP drill](artifacts/reliability-drill.json): provider fault caused 2 failed requests; both faults alerted after the second violating probe and recovered on the next probe. [Disposable restore](artifacts/restore-drill.json): 20 rows and fingerprint matched in 1.89 s | Isolated fault server and synthetic schema; no live alert or production RTO claim |
 | [Human-reviewed evaluation platform](packages/13-feedback-eval/README.md) | [ARM Compose API smoke](artifacts/depth-smoke.json): 20 cases, 40 labels, 90% candidate blocked vs. 100% baseline | Synthetic fixture identities; human review pending |
 | [Agent-tool identity plane](packages/14-identity-plane/README.md) | [ARM Compose API smoke](artifacts/depth-smoke.json): signed credit and replay, tenant/scope/revocation/expiry denial, key overlap | Private Ed25519 issuer lab; not full OAuth/OIDC |
 
@@ -64,6 +64,7 @@ For an existing Compose volume, run `python bench/install_depth.py --project <co
 docker compose -p portfolio-smoke-y2jmzv --profile identity-lab --profile evaluation up -d --build --wait identity billing-identity evaluation
 docker run --rm --network host --user 0:0 -v "$PWD:/work" -w /work portfolio-smoke-y2jmzv-identity python bench/depth_smoke.py
 python3 packages/12-reliability-lab/run.py
+python3 packages/12-reliability-lab/restore.py --project portfolio-smoke-y2jmzv
 ```
 
 The `docker run` command reads `.env` and writes a local artifact, so it uses root inside a short-lived test container. Run it only from a trusted checkout. The API services themselves run as the unprivileged image user.
