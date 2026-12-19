@@ -5,10 +5,16 @@ services:
     pull_policy: never
     restart: unless-stopped
   ollama:
+    image: agentic-ollama:patched
+    build: {context: ., dockerfile: ops/ollama.Dockerfile}
+    pull_policy: never
     restart: unless-stopped
   litellm:
     restart: unless-stopped
   qdrant:
+    image: agentic-qdrant:api
+    build: {context: ., dockerfile: ops/qdrant.Dockerfile}
+    pull_policy: never
     restart: unless-stopped
   sandbox:
     restart: unless-stopped

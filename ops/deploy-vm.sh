@@ -20,6 +20,7 @@ target="$(git rev-parse FETCH_HEAD)"
 git merge-base --is-ancestor "$previous" "$target" || { echo "Refusing non-forward deployment" >&2; exit 1; }
 echo "current=$previous target=$target"
 if [[ "$mode" == "--check" ]]; then
+  python3 ops/check-boundary.py
   docker compose -p "$project" -f docker-compose.yml -f compose.production.yml -f compose.voice-omni.yml config --quiet
   exit 0
 fi
@@ -38,11 +39,12 @@ trap rollback ERR
 
 if [[ "$target" != "$previous" ]]; then
   runtime_changes="$(git diff --name-only "$previous" "$target" -- . \
-    ':!README.md' ':!ops' ':!artifacts' ':!public-portfolio' \
+    ':!README.md' ':!ops/*.md' ':!artifacts' ':!public-portfolio' \
     ':!packages/18-k8s-agent-operator' ':!packages/19-gpu-inference-capacity' \
     ':!packages/20-eval-correctness-scale')"
   git merge --ff-only --quiet FETCH_HEAD
   "${compose[@]}" config --quiet
+  python3 ops/check-boundary.py
   if [[ -n "$runtime_changes" ]]; then
     bash "$root/ops/backup-db.sh"
     rollout_started=true
