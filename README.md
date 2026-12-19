@@ -1,6 +1,6 @@
 # Agentic platform monorepo
 
-[Project index](index.html) · [Oracle ARM smoke checklist](ARM-SMOKE.md)
+[Live portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) · [Current service health](https://parikshit-omni.duckdns.org/media/portfolio/status.json) · [Oracle ARM smoke checklist](ARM-SMOKE.md)
 
 ## What happens when a billing action succeeds but its receipt disappears?
 
@@ -23,6 +23,28 @@ flowchart LR
 ```
 
 [90-second billing trace](packages/01-mcp-billing-gateway/artifacts/walkthrough.mp4) · [Original recording's measurements](packages/01-mcp-billing-gateway/artifacts/recorded-walkthrough-bench.json) · [Latest six-suite results](artifacts/portfolio-bench.json)
+
+## Local benchmark snapshot
+
+| Project | Local suite | Trials | p50 | p95 | LLM cost | Boundary exercised |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [Billing Action Gateway](packages/01-mcp-billing-gateway/README.md) | Passed | 100 | 9.8 ms | 1053.8 ms | $0 | Lease fencing and provider-key replay |
+| [Revenue & Ops Engine](packages/02-revenue-ops-engine/README.md) | Passed | 30 | 11.0 ms | 28.4 ms | $0 | Reviewed digest and bounded attempts |
+| [LLM Eval Proxy](packages/03-llm-eval-proxy/README.md) | Passed | 12 | 13.1 ms | 16.1 ms | $0 | Local routing and redaction fixture |
+| [Voice & Messaging Triage](packages/04-voice-triage-copilot/README.md) | Passed | 12 | 65.9 ms | 73.3 ms | $0 | CRM lookup and WebSocket handoff |
+| [Sandboxed QA Agent](packages/05-sandbox-qa-agent/README.md) | Passed | 12 | 245.4 ms | 251.7 ms | $0 | Fixed suite and denied diff |
+| [Spatial Cloud Brain](packages/06-spatial-cloud-brain/README.md) | Passed | 12 | 482.6 ms | 683.8 ms | $0 | Per-device deduplication and cursor sync |
+
+All six suites made zero paid API calls. The proxy row uses a fixture response. The cost of hosting these services is unpriced.
+
+## Verified on Oracle ARM and Phase 2 scope
+
+The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The six APIs are trusted local demos. Tenant IDs and reviewer names require authenticated identities before remote deployment. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
+
+The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. [VM smoke results](artifacts/oracle-arm-smoke.txt) · [Replay script](bench/arm-smoke.sh)
+
+Provider failover, model latency, Qdrant retrieval, microphone audio/STT/TTS, arbitrary-repository execution, signed PR posting and Unreal device integration need separate verification. The QA endpoint only executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. Checkout execution and a Docker daemon socket are deliberately absent. No VM provisioning, cloud deployment or paid calls are part of the test runner.
+
 
 ## Local Compose startup
 
@@ -52,19 +74,6 @@ python bench/run_all.py
 
 The billing benchmark waits through an actual 30-second lease. The runner then tests revenue checkpoints with PGlite, starts a separate native database, exercises three services over TCP, and evaluates routes for the remaining packages. Metrics are wall-clock times per scenario. They include different work and should be interpreted within each row. An expected rejection is a passing assertion. A null duplicate rate means that suite has no duplicate-rate measurement. No infrastructure price was supplied.
 
-## Local benchmark snapshot
-
-| Project | Local suite | Trials | p50 | p95 | LLM cost | Boundary exercised |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| [Billing Action Gateway](packages/01-mcp-billing-gateway/README.md) | Passed | 100 | 9.8 ms | 1053.8 ms | $0 | Lease fencing and provider-key replay |
-| [Revenue & Ops Engine](packages/02-revenue-ops-engine/README.md) | Passed | 30 | 11.0 ms | 28.4 ms | $0 | Reviewed digest and bounded attempts |
-| [LLM Eval Proxy](packages/03-llm-eval-proxy/README.md) | Passed | 12 | 13.1 ms | 16.1 ms | $0 | Local routing and redaction fixture |
-| [Voice & Messaging Triage](packages/04-voice-triage-copilot/README.md) | Passed | 12 | 65.9 ms | 73.3 ms | $0 | CRM lookup and WebSocket handoff |
-| [Sandboxed QA Agent](packages/05-sandbox-qa-agent/README.md) | Passed | 12 | 245.4 ms | 251.7 ms | $0 | Fixed suite and denied diff |
-| [Spatial Cloud Brain](packages/06-spatial-cloud-brain/README.md) | Passed | 12 | 482.6 ms | 683.8 ms | $0 | Per-device deduplication and cursor sync |
-
-All six suites made zero paid API calls. The proxy row uses a fixture response. The cost of hosting these services is unpriced.
-
 ## Upstream runtimes and portfolio code
 
 | Project | Upstream runtime | Portfolio implementation |
@@ -77,15 +86,6 @@ All six suites made zero paid API calls. The proxy row uses a fixture response. 
 | Spatial | FastAPI, PostgreSQL | Per-device event ordering, same-ID conflict detection and cursor sync |
 
 LiteLLM handles provider fallback. The public profile has not been exercised with provider credentials. Optional Compose profiles expose n8n (`workflow-ui`), LiveKit Server (`voice`) and an OpenTelemetry collector (`observability`). These are integration points. The revenue workflow runs in Node, the WebSocket service receives text transcripts, and the APIs have no automatic OTLP instrumentation. Upstream images retain their own licenses. In particular, n8n's community distribution uses its Sustainable Use License. [LiteLLM fallback configuration](https://docs.litellm.ai/docs/proxy/reliability) · [LiveKit Server](https://github.com/livekit/livekit) · [n8n license](https://docs.n8n.io/sustainable-use-license/)
-
-## Verification and deployment scope
-
-The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The six APIs are trusted local demos. Tenant IDs and reviewer names require authenticated identities before remote deployment. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
-
-The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. [VM smoke results](artifacts/oracle-arm-smoke.txt) · [Replay script](bench/arm-smoke.sh)
-
-Provider failover, model latency, Qdrant retrieval, microphone audio/STT/TTS, arbitrary-repository execution, signed PR posting and Unreal device integration need separate verification. The QA endpoint only executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. Checkout execution and a Docker daemon socket are deliberately absent. No VM provisioning, cloud deployment or paid calls are part of the test runner.
-
 
 ## Live deployment
 

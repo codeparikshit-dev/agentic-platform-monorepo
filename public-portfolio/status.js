@@ -1,1 +1,16 @@
-async function refresh(){let s;try{s=await(await fetch('status.json',{cache:'no-store'})).json()}catch{}for(const el of document.querySelectorAll('[data-service]')){const fresh=s && Math.abs(Date.now()-Date.parse(s.checked_at))<180000;el.textContent=fresh?(s.services[el.dataset.service]+' · '+s.checked_at):'Current health unavailable'}}refresh();setInterval(refresh,60000);
+async function refresh() {
+  let snapshot;
+  try {
+    const response = await fetch('status.json', {cache:'no-store'});
+    if (response.ok) snapshot = await response.json();
+  } catch {}
+  const keys = ['billing','revenue','proxy','triage','qa','spatial'];
+  const fresh = snapshot?.services && Math.abs(Date.now()-Date.parse(snapshot.checked_at)) < 180000;
+  for (const label of document.querySelectorAll('[data-service]')) {
+    label.textContent = fresh ? snapshot.services[label.dataset.service]+' Â· '+snapshot.checked_at : 'Current health unavailable';
+  }
+  const badge = document.getElementById('overall');
+  if (badge) badge.textContent = fresh ? keys.filter(k=>snapshot.services[k]==='Healthy').length+' of 6 services healthy' : 'Current health unavailable';
+}
+refresh();
+setInterval(refresh,60000);
