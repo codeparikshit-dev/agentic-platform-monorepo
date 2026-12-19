@@ -1,0 +1,12 @@
+[Unit]
+Description=Pull approved agentic platform main and verify private Compose services
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/agentic-platform-release
+Environment=DEPLOY_ROOT=/home/ubuntu/agentic-platform-release
+ExecStart=/usr/bin/bash /home/ubuntu/agentic-platform-deploy.sh --deploy
+TimeoutStartSec=900

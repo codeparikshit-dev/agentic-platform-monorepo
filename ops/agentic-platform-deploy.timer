@@ -1,0 +1,11 @@
+[Unit]
+Description=Check GitHub main for approved platform releases
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=10min
+Persistent=true
+Unit=agentic-platform-deploy.service
+
+[Install]
+WantedBy=timers.target
