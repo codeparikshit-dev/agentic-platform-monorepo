@@ -25,3 +25,11 @@ services:
     restart: unless-stopped
   replay:
     restart: unless-stopped
+  whisper:
+    restart: unless-stopped
+  identity:
+    restart: unless-stopped
+  billing-identity:
+    restart: unless-stopped
+  evaluation:
+    restart: unless-stopped
