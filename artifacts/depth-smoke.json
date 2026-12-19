@@ -1,0 +1,22 @@
+{
+  "environment": "Compose loopback APIs",
+  "synthetic_reviewers": true,
+  "identity": {
+    "signed_credit_and_replay": true,
+    "cross_tenant_denied": true,
+    "service_approval_denied": true,
+    "old_key_overlap_verified": true,
+    "revoked_denied": true,
+    "expired_denied": true,
+    "credit_id": "904165a8-c1bc-4baa-85fa-4f62da953451"
+  },
+  "evaluation": {
+    "case_count": 20,
+    "synthetic_label_count": 40,
+    "candidate_accuracy": 0.9,
+    "baseline_accuracy": 1.0,
+    "decision": "block",
+    "duplicate_review_denied": true,
+    "cross_tenant_review_denied": true
+  }
+}

@@ -21,6 +21,8 @@ services:
       SPATIAL_PASSWORD: ${SPATIAL_PASSWORD}
       FIREWALL_PASSWORD: ${FIREWALL_PASSWORD}
       REPLAY_PASSWORD: ${REPLAY_PASSWORD}
+      IDENTITY_PASSWORD: ${IDENTITY_PASSWORD}
+      EVALUATION_PASSWORD: ${EVALUATION_PASSWORD}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -157,6 +159,34 @@ services:
       GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       DATABASE_URL: postgresql://replay:${REPLAY_PASSWORD:-}@postgres:5432/platform
       GATEWAY_URL: http://billing:8000/mcp
+  identity:
+    profiles: [identity-lab]
+    <<: *api
+    build: {context: ., args: {PACKAGE: 14-identity-plane}}
+    ports: ["127.0.0.1:8014:8000"]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://identity:${IDENTITY_PASSWORD:-}@postgres:5432/platform
+      IDENTITY_ADMIN_SECRET: ${IDENTITY_ADMIN_SECRET:-}
+  billing-identity:
+    profiles: [identity-lab]
+    <<: *api
+    build: {context: ., args: {PACKAGE: 01-mcp-billing-gateway}}
+    ports: ["127.0.0.1:8015:8000"]
+    depends_on: {identity: {condition: service_healthy}, sandbox: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://billing:${BILLING_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+      SANDBOX_URL: http://sandbox:8000
+      IDENTITY_URL: http://identity:8000
+  evaluation:
+    profiles: [evaluation]
+    <<: *api
+    build: {context: ., args: {PACKAGE: 13-feedback-eval}}
+    ports: ["127.0.0.1:8013:8000"]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://evaluation:${EVALUATION_PASSWORD:-}@postgres:5432/platform
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
 networks:
   qa_internal:
     internal: true

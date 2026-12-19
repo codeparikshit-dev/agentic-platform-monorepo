@@ -50,6 +50,25 @@ All six suites made zero paid API calls. This table describes the original local
 
 The optional `advanced` Compose profile starts the firewall and replay APIs on loopback ports 8008 and 8010. For an existing PostgreSQL volume, run `python bench/install_advanced.py --project <compose-project>` to install their dedicated roles and schemas. The RAG and CI benchmarks reuse private Ollama and Qdrant; they make no paid API calls. The five new projects do not change the original six-suite latency table.
 
+## Three depth projects (isolated ARM verification)
+
+| Project | Executable proof | Verification boundary |
+| --- | --- | --- |
+| [Reliability incident lab](packages/12-reliability-lab/README.md) | [ARM loopback HTTP drill](artifacts/reliability-drill.json): provider fault caused 2 failed requests; both faults alerted after the second violating probe and recovered on the next probe. [Disposable restore](artifacts/restore-drill.json): 20 rows and fingerprint matched in 1.89 s | Isolated fault server and synthetic schema; no live alert or production RTO claim |
+| [Human-reviewed evaluation platform](packages/13-feedback-eval/README.md) | [ARM Compose API smoke](artifacts/depth-smoke.json): 20 cases, 40 labels, 90% candidate blocked vs. 100% baseline | Synthetic fixture identities; human review pending |
+| [Agent-tool identity plane](packages/14-identity-plane/README.md) | [ARM Compose API smoke](artifacts/depth-smoke.json): signed credit and replay, tenant/scope/revocation/expiry denial, key overlap | Private Ed25519 issuer lab; not full OAuth/OIDC |
+
+For an existing Compose volume, run `python bench/install_depth.py --project <compose-project>` and enable the `identity-lab` and `evaluation` profiles. Run `python bench/depth_smoke.py` with the root Python requirements installed; on ARM, the smoke ran in the built identity image with the checkout mounted at `/work` and host networking. The new APIs use loopback ports 8013–8015. Identity signing keys are stored in PostgreSQL and a separate admin secret stays in `.env`. The existing billing endpoint keeps its previous authentication mode; `billing-identity` is an isolated verifier replica. The API smoke ran on Oracle ARM with PostgreSQL and the sandbox; the reliability drill ran there against an ephemeral HTTP server. None of these tests used paid APIs.
+
+```sh
+docker compose -p portfolio-smoke-y2jmzv --profile identity-lab --profile evaluation up -d --build --wait identity billing-identity evaluation
+docker run --rm --network host --user 0:0 -v "$PWD:/work" -w /work portfolio-smoke-y2jmzv-identity python bench/depth_smoke.py
+python3 packages/12-reliability-lab/run.py
+python3 packages/12-reliability-lab/restore.py --project portfolio-smoke-y2jmzv
+```
+
+The `docker run` command reads `.env` and writes a local artifact, so it uses root inside a short-lived test container. Run it only from a trusted checkout. The API services themselves run as the unprivileged image user.
+
 ## Verified on Oracle ARM and Phase 2 scope
 
 The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The APIs bind to private interfaces. JWT scopes protect the six APIs, with CRM lookup bound to the triage token's tenant and device IDs bound to the spatial token's tenant_id. The shared signing secret grants minting authority to every holder. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.

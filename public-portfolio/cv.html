@@ -1,1 +1,32 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="portfolio.css"><title>Project CV | Parikshit Banjare</title><main class="cv"><header><h1>Parikshit Banjare</h1><p class="role">AI Platform &amp; Full-Stack Automation Engineer</p><nav><a href="./">Live portfolio</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo">GitHub repository</a></nav></header><section><h2>Selected engineering work</h2><p>Built and deployed six portfolio services on Oracle ARM using PostgreSQL, Python, Node.js and Docker Compose.</p><ul><li>Tested a billing gateway with 32 concurrent database sessions. One worker claimed the credit, 24 waited, and seven altered requests failed validation.</li><li>Recovered the original provider receipt after a post-commit socket reset and fenced a stale worker after lease expiry.</li><li>Verified the revenue-to-billing workflow over HTTP with separate database roles. The ARM smoke test recorded one approval, one credit and one ledger entry.</li></ul></section><section><h2>Stack</h2><p>PostgreSQL, FastAPI, Node.js, Docker Compose, LiteLLM and Oracle Cloud ARM.</p></section></main></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="portfolio.css">
+<title>Project CV | Parikshit Banjare</title>
+<main class="cv">
+<header>
+  <h1>Parikshit Banjare</h1>
+  <p class="role">AI Platform &amp; Full-Stack Automation Engineer</p>
+  <nav><a href="./">Live portfolio</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo">GitHub repository</a></nav>
+</header>
+<section>
+  <h2>Selected engineering work</h2>
+  <p>Built and deployed six portfolio services on Oracle ARM using PostgreSQL, Python, Node.js and Docker Compose.</p>
+  <ul>
+    <li>Tested a billing gateway with 32 concurrent database sessions. One worker claimed the credit, 24 waited, and seven altered requests failed validation.</li>
+    <li>Recovered the original provider receipt after a post-commit socket reset and fenced a stale worker after lease expiry.</li>
+    <li>Verified the revenue-to-billing workflow over HTTP with separate database roles. The ARM smoke test recorded one approval, one credit and one ledger entry.</li>
+  </ul>
+</section>
+<section>
+  <h2>Additional platform systems</h2>
+  <ul>
+    <li>Built a private Ed25519 issuer and billing verifier on Oracle ARM; tested signed credit and replay, tenant and scope denial, key rotation, revocation and expiry.</li>
+    <li>Built a tenant-scoped evaluation gate with independent reviewer identities; 20 synthetic cases and 40 fixture labels blocked a 90% candidate against a 100% baseline.</li>
+    <li>Ran an isolated HTTP incident drill with provider and slow-database faults, plus a disposable PostgreSQL restore with 20 matching rows and fingerprints.</li>
+  </ul>
+  <p><a href="advanced.html">Source and evidence for eight advanced systems</a></p>
+</section>
+<section><h2>Stack</h2><p>PostgreSQL, FastAPI, Node.js, Docker Compose, LiteLLM and Oracle Cloud ARM.</p></section>
+</main>
+</html>
