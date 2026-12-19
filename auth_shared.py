@@ -17,13 +17,20 @@ class Principal:
 def authenticate(request: Request, role: str) -> Principal:
     identity_url = os.environ.get("IDENTITY_URL", "")
     secret = os.environ.get("GATEWAY_JWT_SECRET", "")
-    if not identity_url and len(secret) < 32:
+    verifier = os.getenv("VERIFY_URL")
+    if not verifier and not identity_url and len(secret) < 32:
         raise HTTPException(503, "Authentication is not configured")
     scheme, _, token = request.headers.get("authorization", "").partition(" ")
     if scheme.lower() != "bearer" or not token:
         raise HTTPException(401, "Bearer token required")
     try:
-        if identity_url:
+        if verifier:
+            response = httpx.post(verifier, json={}, headers={"Authorization":"Bearer "+token},
+                                  timeout=4, trust_env=False)
+            if response.status_code != 200:
+                raise ValueError("Verification failed")
+            claims = response.json()
+        elif identity_url:
             header = jwt.get_unverified_header(token)
             if header.get("alg") != "EdDSA" or not header.get("kid"):
                 raise ValueError("Unsupported signing header")

@@ -23,7 +23,7 @@ export class Workflow {
       [id,digest,reviewer,accept?'bind':'rejected']);
     if (!rows.length) throw Error('Stale review or digest mismatch');
   }
-  async tick(id, approvalToken) {
+  async tick(id, approvalToken, authorization) {
     // Reserve an attempt before network I/O. Generation fences late completions.
     const {rows}=await this.db.query(`UPDATE ops_workflow SET attempt=attempt+1,generation=generation+1,
       due_at=now()+interval '30 seconds' WHERE id=$1 AND due_at<=now() AND attempt<3
@@ -43,7 +43,7 @@ export class Workflow {
     const [name,input,field,next]=steps[w.state];
     let value;
     try {
-      const output=await this.callTool(name,input,w.state==='bind'?approvalToken:undefined);
+      const output=await this.callTool(name,input,w.state==='bind'?approvalToken:undefined,authorization);
       value=output?.[field];
       if (typeof value!=='string' || !value.trim()) throw Error('Missing tool output');
     } catch {
@@ -58,7 +58,14 @@ export class Workflow {
   }
 }
 
-function serviceToken(tenant) {
+async function serviceToken(tenant,authorization) {
+  if(process.env.VERIFY_URL){
+    const r=await fetch(process.env.VERIFY_URL,{method:'POST',redirect:'error',
+      headers:{authorization,'x-delegation-key':process.env.DELEGATION_KEY,'content-type':'application/json'},
+      body:JSON.stringify({exchange:'revenue'}),signal:AbortSignal.timeout(4000)});
+    if(!r.ok) throw Error('Delegation denied');
+    return (await r.json()).access_token;
+  }
   const secret=process.env.GATEWAY_JWT_SECRET;
   if (!secret || secret.length<32) throw Error('Missing signing key');
   const encode=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -69,9 +76,9 @@ function serviceToken(tenant) {
 }
 
 export function gateway(url) {
-  return async(name,args,approvalToken)=>{
+  return async(name,args,approvalToken,authorization)=>{
     const id=randomUUID();
-    const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(approvalToken??serviceToken(args.tenant_id))},
+    const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(approvalToken??await serviceToken(args.tenant_id,authorization))},
       signal:AbortSignal.timeout(5000),body:JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',
         params:{name,arguments:args}})});
     if (!response.ok) throw Error('Gateway HTTP '+response.status);

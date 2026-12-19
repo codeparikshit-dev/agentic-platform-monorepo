@@ -49,7 +49,7 @@ def step(run_id: str, request: Request):
     history = events(run_id)
     next_step = max((item["step"] for item in history if item["kind"] in ("completed","reused")),default=0)+1
     if next_step == 2: authenticate(request,"billing:approve")
-    return advance(run_id,adapter,request.headers.get("authorization","").removeprefix("Bearer ") if next_step == 2 else None)
+    return advance(run_id,BillingAdapter(request.headers["authorization"]),request.headers.get("authorization","").removeprefix("Bearer ") if next_step == 2 else None)
 
 @app.post("/runs/{run_id}/fork")
 def fork_run(run_id: str, body: Fork, request: Request):

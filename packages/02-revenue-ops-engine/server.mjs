@@ -4,12 +4,20 @@ import {createHmac,timingSafeEqual} from 'node:crypto';
 import {Workflow,gateway} from './engine.mjs';
 const db=new pg.Pool({connectionString:process.env.DATABASE_URL,options:'-c search_path=revenue_ops'});
 const engine=new Workflow(db,gateway(process.env.GATEWAY_URL));
-function principal(req, role) {
+async function principal(req, role) {
   const secret=process.env.GATEWAY_JWT_SECRET??'';
-  if(secret.length<32) throw Error('Auth not configured');
+  if(!process.env.VERIFY_URL && secret.length<32) throw Error('Auth not configured');
   const token=(req.headers.authorization??'').match(/^Bearer ([A-Za-z0-9_.-]+)$/i)?.[1];
   if(!token) return {status:401};
   try {
+    if(process.env.VERIFY_URL){
+      const response=await fetch(process.env.VERIFY_URL,{method:'POST',redirect:'error',
+        headers:{authorization:req.headers.authorization,'content-type':'application/json'},
+        body:'{}',signal:AbortSignal.timeout(4000)});
+      if(!response.ok) return {status:401};
+      const claims=await response.json();
+      return claims.roles.includes(role)?claims:{status:403};
+    }
     const [header,payload,signature,...extra]=token.split('.');
     if(extra.length) throw Error();
     const h=JSON.parse(Buffer.from(header,'base64url'));
@@ -39,7 +47,7 @@ http.createServer(async(req,res)=>{
     let result;
     if(req.method==='GET' && req.url==='/health') result={ok:(await db.query('select 1')).rowCount===1};
     else if(req.method==='POST'){
-      const c=principal(req,req.url==='/review'?'billing:approve':'revenue:operate');
+      const c=await principal(req,req.url==='/review'?'billing:approve':'revenue:operate');
       if(c.status){res.writeHead(c.status).end();return;}
       if(limited(c,req.url)){res.writeHead(429,{'Retry-After':'1'}).end();return;}
       let raw='';
@@ -83,7 +91,7 @@ http.createServer(async(req,res)=>{
           result={draft:text,path,model:response.model,approval_required:true};break;
         }
         case '/start': result={id:await engine.start(c.tenant_id,p.invoice,p.cents,p.reason)};break;
-        case '/tick': result=await engine.tick(p.id,c.roles.includes('billing:approve')?req.headers.authorization.slice(7):undefined);break;
+        case '/tick': result=await engine.tick(p.id,c.roles.includes('billing:approve')?req.headers.authorization.slice(7):undefined,req.headers.authorization);break;
         case '/review':
           await engine.review(p.id,p.digest,c.sub,p.accept);
           if(p.accept) await engine.tick(p.id,req.headers.authorization.slice(7));
