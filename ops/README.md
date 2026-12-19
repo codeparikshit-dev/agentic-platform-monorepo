@@ -1,6 +1,6 @@
 # Oracle ARM release path
 
-The public `main` branch is the release source. The VM has a separate Git checkout at `/home/ubuntu/agentic-platform-release` with a private, untracked `.env` (mode 0600). A copy of the deploy script lives outside the checkout at `/home/ubuntu/agentic-platform-deploy.sh` so Git cannot replace a script while it runs. It fetches `main`, requires a fast-forward, validates Compose, rebuilds the private services, verifies six core Docker health checks, then copies static portfolio files. A failed Compose update rolls back the checkout and tries to restore the prior images. The script never prints the environment file.
+The public `main` branch is the release source. The VM has a separate Git checkout at `/home/ubuntu/agentic-platform-release` with a private, untracked `.env` (mode 0600). A copy of the deploy script lives outside the checkout at `/home/ubuntu/agentic-platform-deploy.sh` so Git cannot replace a script while it runs. It fetches `main`, requires a fast-forward, validates Compose, rebuilds the private services when runtime files change, verifies six core Docker health checks, then copies static portfolio files. Docs and lab-only commits leave the running containers in place. A failed Compose update rolls back the checkout and tries to restore the prior images. The script never prints the environment file.
 
 ```sh
 cd /home/ubuntu/agentic-platform-release

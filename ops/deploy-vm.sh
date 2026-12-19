@@ -34,9 +34,17 @@ rollback() {
 trap rollback ERR
 
 if [[ "$target" != "$previous" ]]; then
+  runtime_changes="$(git diff --name-only "$previous" "$target" -- . \
+    ':!README.md' ':!ops' ':!artifacts' ':!public-portfolio' \
+    ':!packages/18-k8s-agent-operator' ':!packages/19-gpu-inference-capacity' \
+    ':!packages/20-eval-correctness-scale')"
   git merge --ff-only --quiet FETCH_HEAD
   "${compose[@]}" config --quiet
-  "${compose[@]}" up -d --build --wait "${services[@]}"
+  if [[ -n "$runtime_changes" ]]; then
+    "${compose[@]}" up -d --build --wait "${services[@]}"
+  else
+    echo "No Compose runtime changes; keeping healthy containers"
+  fi
 fi
 for name in billing revenue proxy triage qa spatial; do
   health="$(docker inspect --format '{{.State.Health.Status}}' "$project-$name-1")"
