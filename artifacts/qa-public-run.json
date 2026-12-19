@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+  "stderr": "",
+  "source": "https://github.com/codeparikshit-dev/agentic-platform-monorepo",
+  "commit": "b5405c4308c00dc7715b6ead97e7a704dd2afcd0",
+  "policy": {
+    "network": "none",
+    "read_only": true,
+    "memory_mb": 512,
+    "cpus": 1
+  },
+  "image": "agentic-qa-pytest:local"
+}

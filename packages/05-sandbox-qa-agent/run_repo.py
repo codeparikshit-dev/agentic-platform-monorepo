@@ -55,4 +55,3 @@ with tempfile.TemporaryDirectory(prefix="qa-checkout-") as directory:
     output.write_text(content)
     print(content)
     raise SystemExit(0 if report["passed"] else 1)
-

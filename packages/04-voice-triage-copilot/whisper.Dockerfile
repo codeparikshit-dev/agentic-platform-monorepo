@@ -13,4 +13,3 @@ COPY --from=build /src/models/ggml-tiny.en.bin /models/ggml-tiny.en.bin
 ENV LD_LIBRARY_PATH=/usr/local/bin
 USER 65532:65532
 CMD ["whisper-server", "-m", "/models/ggml-tiny.en.bin", "--host", "0.0.0.0", "--port", "8080"]
-
