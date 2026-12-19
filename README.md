@@ -2,6 +2,8 @@
 
 [Live portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) · [Advanced project index](https://parikshit-omni.duckdns.org/media/portfolio/advanced.html) · [Current service health](https://parikshit-omni.duckdns.org/media/portfolio/status.json) · [Oracle ARM smoke checklist](ARM-SMOKE.md)
 
+The [Git-backed Oracle release path](ops/README.md) pulls approved `main` commits into a private VM checkout and checks the six core containers before refreshing the static site. The additional labs below are published as runnable code and measured artifacts; they are not all continuous production services.
+
 ## What happens when a billing action succeeds but its receipt disappears?
 
 The gateway binds the approved payload to one provider key. The ops engine checkpoints before calling it. A worker can resume an uncertain action with that key. The billing harness injects an actual socket reset and tests lease expiry with 32 PostgreSQL sessions. A separate loopback HTTP test drives the revenue API through the billing adapter to a durable sandbox receipt.
