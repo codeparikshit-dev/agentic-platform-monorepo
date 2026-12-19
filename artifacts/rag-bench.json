@@ -1,0 +1,833 @@
+{
+  "corpus": "60 disclosed synthetic billing notes with legacy conflicts and OCR noise",
+  "golden_questions": 50,
+  "unsupported_case_abstained": true,
+  "index": {
+    "documents": 60,
+    "dimension": 384
+  },
+  "models": {
+    "embedding": "all-minilm"
+  },
+  "api_usd": 0,
+  "results": {
+    "dense_only": {
+      "context_recall_at_3": 0.18,
+      "answer_accuracy": 0.1,
+      "faithfulness_when_answered": 1.0,
+      "p50_ms": 12.9,
+      "p95_ms": 19.15,
+      "trials": [
+        {
+          "source_id": "BR-001",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 15.87
+        },
+        {
+          "source_id": "BR-002",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 15.18
+        },
+        {
+          "source_id": "BR-003",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.36
+        },
+        {
+          "source_id": "BR-004",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.99
+        },
+        {
+          "source_id": "BR-005",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 13.4
+        },
+        {
+          "source_id": "BR-006",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 20.95
+        },
+        {
+          "source_id": "BR-007",
+          "retrieved": true,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.9
+        },
+        {
+          "source_id": "BR-008",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 19.28
+        },
+        {
+          "source_id": "BR-009",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.67
+        },
+        {
+          "source_id": "BR-010",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.53
+        },
+        {
+          "source_id": "BR-011",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.77
+        },
+        {
+          "source_id": "BR-012",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 14.73
+        },
+        {
+          "source_id": "BR-013",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 15.44
+        },
+        {
+          "source_id": "BR-014",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 15.65
+        },
+        {
+          "source_id": "BR-015",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.8
+        },
+        {
+          "source_id": "BR-016",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.28
+        },
+        {
+          "source_id": "BR-017",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 15.87
+        },
+        {
+          "source_id": "BR-018",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.01
+        },
+        {
+          "source_id": "BR-019",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.27
+        },
+        {
+          "source_id": "BR-020",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 16.0
+        },
+        {
+          "source_id": "BR-021",
+          "retrieved": true,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.97
+        },
+        {
+          "source_id": "BR-022",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 10.51
+        },
+        {
+          "source_id": "BR-023",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 19.15
+        },
+        {
+          "source_id": "BR-024",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 16.44
+        },
+        {
+          "source_id": "BR-025",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.87
+        },
+        {
+          "source_id": "BR-026",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 13.04
+        },
+        {
+          "source_id": "BR-027",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.95
+        },
+        {
+          "source_id": "BR-028",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.08
+        },
+        {
+          "source_id": "BR-029",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.71
+        },
+        {
+          "source_id": "BR-030",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.38
+        },
+        {
+          "source_id": "BR-031",
+          "retrieved": true,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.78
+        },
+        {
+          "source_id": "BR-032",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 13.95
+        },
+        {
+          "source_id": "BR-033",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 14.69
+        },
+        {
+          "source_id": "BR-034",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.95
+        },
+        {
+          "source_id": "BR-035",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.46
+        },
+        {
+          "source_id": "BR-036",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.9
+        },
+        {
+          "source_id": "BR-037",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 13.58
+        },
+        {
+          "source_id": "BR-038",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 17.52
+        },
+        {
+          "source_id": "BR-039",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 15.71
+        },
+        {
+          "source_id": "BR-040",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 16.28
+        },
+        {
+          "source_id": "BR-041",
+          "retrieved": true,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.39
+        },
+        {
+          "source_id": "BR-042",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 12.82
+        },
+        {
+          "source_id": "BR-043",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 10.98
+        },
+        {
+          "source_id": "BR-044",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.37
+        },
+        {
+          "source_id": "BR-045",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 10.81
+        },
+        {
+          "source_id": "BR-046",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.97
+        },
+        {
+          "source_id": "BR-047",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.05
+        },
+        {
+          "source_id": "BR-048",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 13.53
+        },
+        {
+          "source_id": "BR-049",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.04
+        },
+        {
+          "source_id": "BR-050",
+          "retrieved": false,
+          "correct": false,
+          "grounded": false,
+          "abstained": true,
+          "latency_ms": 11.22
+        }
+      ]
+    },
+    "hybrid_reranked": {
+      "context_recall_at_3": 1.0,
+      "answer_accuracy": 1.0,
+      "faithfulness_when_answered": 1.0,
+      "p50_ms": 13.74,
+      "p95_ms": 20.53,
+      "trials": [
+        {
+          "source_id": "BR-001",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 10.98
+        },
+        {
+          "source_id": "BR-002",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 11.65
+        },
+        {
+          "source_id": "BR-003",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 11.54
+        },
+        {
+          "source_id": "BR-004",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 14.71
+        },
+        {
+          "source_id": "BR-005",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 15.15
+        },
+        {
+          "source_id": "BR-006",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 11.02
+        },
+        {
+          "source_id": "BR-007",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 29.08
+        },
+        {
+          "source_id": "BR-008",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 16.78
+        },
+        {
+          "source_id": "BR-009",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 11.94
+        },
+        {
+          "source_id": "BR-010",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 11.48
+        },
+        {
+          "source_id": "BR-011",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.77
+        },
+        {
+          "source_id": "BR-012",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.57
+        },
+        {
+          "source_id": "BR-013",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.0
+        },
+        {
+          "source_id": "BR-014",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 14.0
+        },
+        {
+          "source_id": "BR-015",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 14.86
+        },
+        {
+          "source_id": "BR-016",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 15.99
+        },
+        {
+          "source_id": "BR-017",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 11.86
+        },
+        {
+          "source_id": "BR-018",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 15.76
+        },
+        {
+          "source_id": "BR-019",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.71
+        },
+        {
+          "source_id": "BR-020",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.99
+        },
+        {
+          "source_id": "BR-021",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.22
+        },
+        {
+          "source_id": "BR-022",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.03
+        },
+        {
+          "source_id": "BR-023",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 20.53
+        },
+        {
+          "source_id": "BR-024",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 14.05
+        },
+        {
+          "source_id": "BR-025",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.48
+        },
+        {
+          "source_id": "BR-026",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 16.45
+        },
+        {
+          "source_id": "BR-027",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.97
+        },
+        {
+          "source_id": "BR-028",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.19
+        },
+        {
+          "source_id": "BR-029",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 17.7
+        },
+        {
+          "source_id": "BR-030",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.8
+        },
+        {
+          "source_id": "BR-031",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 11.75
+        },
+        {
+          "source_id": "BR-032",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.08
+        },
+        {
+          "source_id": "BR-033",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.03
+        },
+        {
+          "source_id": "BR-034",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.1
+        },
+        {
+          "source_id": "BR-035",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.58
+        },
+        {
+          "source_id": "BR-036",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 13.87
+        },
+        {
+          "source_id": "BR-037",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.81
+        },
+        {
+          "source_id": "BR-038",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.26
+        },
+        {
+          "source_id": "BR-039",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 16.43
+        },
+        {
+          "source_id": "BR-040",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 20.24
+        },
+        {
+          "source_id": "BR-041",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 20.49
+        },
+        {
+          "source_id": "BR-042",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.01
+        },
+        {
+          "source_id": "BR-043",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 18.26
+        },
+        {
+          "source_id": "BR-044",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 12.63
+        },
+        {
+          "source_id": "BR-045",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 28.04
+        },
+        {
+          "source_id": "BR-046",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 14.45
+        },
+        {
+          "source_id": "BR-047",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 14.51
+        },
+        {
+          "source_id": "BR-048",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 18.38
+        },
+        {
+          "source_id": "BR-049",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 15.97
+        },
+        {
+          "source_id": "BR-050",
+          "retrieved": true,
+          "correct": true,
+          "grounded": true,
+          "abstained": false,
+          "latency_ms": 14.81
+        }
+      ]
+    }
+  }
+}

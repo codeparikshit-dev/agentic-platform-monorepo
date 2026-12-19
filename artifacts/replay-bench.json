@@ -1,0 +1,111 @@
+{
+  "first_run": "b4f774fc-9809-49f5-90c1-3bad5ca68db2",
+  "fork": "f855e82c-400b-43c6-b648-52cef6d9b7cd",
+  "failure_step": 4,
+  "reused_steps": [
+    1,
+    2,
+    3
+  ],
+  "tool_calls": {
+    "1": 1,
+    "2": 1,
+    "3": 1
+  },
+  "effect_rows": 3,
+  "credit_id": "2921d6e7-5f86-419e-8c1a-b5b5e39b8fad",
+  "same_receipt": true,
+  "elapsed_ms": 246.59,
+  "events": {
+    "first": [
+      {
+        "seq": 11,
+        "step": 1,
+        "kind": "completed",
+        "payload": {
+          "preview_hash": "9755179c6de7568448bea66479b4c6c732ea1174c7706eb41978140a44d8cc69"
+        }
+      },
+      {
+        "seq": 12,
+        "step": 2,
+        "kind": "completed",
+        "payload": {
+          "idempotency_key": "idem:6059fc3c-5ee9-4a7e-998c-205bd966ed2b:credit:b4f774fc-9809-49f5-90c1-3bad5ca68db2"
+        }
+      },
+      {
+        "seq": 13,
+        "step": 3,
+        "kind": "completed",
+        "payload": {
+          "credit_id": "2921d6e7-5f86-419e-8c1a-b5b5e39b8fad"
+        }
+      },
+      {
+        "seq": 14,
+        "step": 4,
+        "kind": "failed",
+        "payload": {
+          "error": "injected failure at step 4"
+        }
+      }
+    ],
+    "fork": [
+      {
+        "seq": 15,
+        "step": 1,
+        "kind": "reused",
+        "payload": {
+          "preview_hash": "9755179c6de7568448bea66479b4c6c732ea1174c7706eb41978140a44d8cc69"
+        }
+      },
+      {
+        "seq": 16,
+        "step": 2,
+        "kind": "reused",
+        "payload": {
+          "idempotency_key": "idem:6059fc3c-5ee9-4a7e-998c-205bd966ed2b:credit:b4f774fc-9809-49f5-90c1-3bad5ca68db2"
+        }
+      },
+      {
+        "seq": 17,
+        "step": 3,
+        "kind": "reused",
+        "payload": {
+          "credit_id": "2921d6e7-5f86-419e-8c1a-b5b5e39b8fad"
+        }
+      },
+      {
+        "seq": 18,
+        "step": 4,
+        "kind": "completed",
+        "payload": {
+          "step": 4,
+          "policy": "revised_policy",
+          "status": "ok"
+        }
+      },
+      {
+        "seq": 19,
+        "step": 5,
+        "kind": "completed",
+        "payload": {
+          "step": 5,
+          "policy": "revised_policy",
+          "status": "ok"
+        }
+      },
+      {
+        "seq": 20,
+        "step": 6,
+        "kind": "completed",
+        "payload": {
+          "step": 6,
+          "policy": "revised_policy",
+          "status": "ok"
+        }
+      }
+    ]
+  }
+}

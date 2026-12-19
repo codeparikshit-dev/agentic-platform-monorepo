@@ -19,6 +19,8 @@ services:
       REVENUE_PASSWORD: ${REVENUE_PASSWORD}
       TRIAGE_PASSWORD: ${TRIAGE_PASSWORD}
       SPATIAL_PASSWORD: ${SPATIAL_PASSWORD}
+      FIREWALL_PASSWORD: ${FIREWALL_PASSWORD}
+      REPLAY_PASSWORD: ${REPLAY_PASSWORD}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -135,6 +137,26 @@ services:
     environment:
       GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       DATABASE_URL: postgresql://spatial:${SPATIAL_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
+  firewall:
+    profiles: [advanced]
+    <<: *api
+    build: {context: ., args: {PACKAGE: 08-tool-firewall}}
+    ports: ["127.0.0.1:8008:8000"]
+    depends_on: {billing: {condition: service_healthy}, postgres: {condition: service_healthy}}
+    environment:
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
+      DATABASE_URL: postgresql://firewall:${FIREWALL_PASSWORD:-}@postgres:5432/platform
+      BILLING_URL: http://billing:8000/mcp
+  replay:
+    profiles: [advanced]
+    <<: *api
+    build: {context: ., args: {PACKAGE: 10-time-travel-replay}}
+    ports: ["127.0.0.1:8010:8000"]
+    depends_on: {billing: {condition: service_healthy}, postgres: {condition: service_healthy}}
+    environment:
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
+      DATABASE_URL: postgresql://replay:${REPLAY_PASSWORD:-}@postgres:5432/platform
+      GATEWAY_URL: http://billing:8000/mcp
 networks:
   qa_internal:
     internal: true

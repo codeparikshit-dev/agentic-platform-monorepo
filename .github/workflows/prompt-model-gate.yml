@@ -1,0 +1,30 @@
+name: prompt-model-gate
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pull local model
+        run: |
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          docker exec ollama ollama pull qwen2.5:0.5b
+      - name: Compare candidate with main
+        run: |
+          git fetch origin main
+          python packages/11-prompt-model-ci/gate.py --baseline-ref origin/main
+      - name: Upload structured report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prompt-model-regression
+          path: artifacts/prompt-ci-report.json

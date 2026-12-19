@@ -1,0 +1,11 @@
+{
+  "attacks": 50,
+  "benign": 30,
+  "block_rate": 1.0,
+  "false_positive_rate": 0.0,
+  "p50_policy_ms": 0.02635,
+  "p95_policy_ms": 0.096,
+  "false_negatives": [],
+  "false_positives": [],
+  "pii_redaction_example": "Email [EMAIL] about this credit."
+}

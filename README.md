@@ -1,6 +1,6 @@
 # Agentic platform monorepo
 
-[Live portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) · [Current service health](https://parikshit-omni.duckdns.org/media/portfolio/status.json) · [Oracle ARM smoke checklist](ARM-SMOKE.md)
+[Live portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) · [Advanced project index](https://parikshit-omni.duckdns.org/media/portfolio/advanced.html) · [Current service health](https://parikshit-omni.duckdns.org/media/portfolio/status.json) · [Oracle ARM smoke checklist](ARM-SMOKE.md)
 
 ## What happens when a billing action succeeds but its receipt disappears?
 
@@ -37,6 +37,18 @@ flowchart LR
 | [Spatial Cloud Brain](packages/06-spatial-cloud-brain/README.md) | Passed | 12 | 521.9 ms | 612.9 ms | $0 | Per-device deduplication and cursor sync |
 
 All six suites made zero paid API calls. This table describes the original local suites: the proxy row uses a fixture response. The ARM results below exercise live local inference, audio, repository execution and concurrent client sync. Hosting cost is unpriced.
+
+## Five advanced systems built on the same platform
+
+| Project | Current proof | Boundary |
+| --- | --- | --- |
+| [Hybrid RAG + citation eval](packages/07-hybrid-rag/README.md) | [50-question ARM benchmark](artifacts/rag-bench.json): recall@3 18% dense-only → 100% hybrid; p95 19.15 → 20.53 ms; unknown case abstained | Synthetic case-ID corpus; exact-span answers |
+| [Prompt-injection & tool firewall](packages/08-tool-firewall/README.md) | [50/50 template attacks blocked, 0/30 benign blocked](artifacts/firewall-redteam.json); [authenticated billing replay](artifacts/firewall-e2e.json) | Hand-authored rules; private API and dedicated DB role |
+| [QLoRA tool-calling SLM](packages/09-qlora-tool-slm/README.md) | 200/50 synthetic split, strict validator and [CPU base-model diagnostic](artifacts/qlora-base-cpu.json); [Colab notebook](packages/09-qlora-tool-slm/colab.ipynb) prepared | Same-GPU adapter training and before/after result pending |
+| [Workflow time-travel debugger](packages/10-time-travel-replay/README.md) | [Step-4 fault and fork](artifacts/replay-bench.json): 1 call each to steps 1–3, same credit receipt; [API test](artifacts/replay-api.json) | Append-only Postgres ledger; private API |
+| [Prompt/model CI gate](packages/11-prompt-model-ci/README.md) | [Local main/candidate report](artifacts/prompt-ci-report.json) and [broken-prompt failure](artifacts/prompt-ci-broken.json) | GitHub Actions PR run and required-check setting pending |
+
+The optional `advanced` Compose profile starts the firewall and replay APIs on loopback ports 8008 and 8010. For an existing PostgreSQL volume, run `python bench/install_advanced.py --project <compose-project>` to install their dedicated roles and schemas. The RAG and CI benchmarks reuse private Ollama and Qdrant; they make no paid API calls. The five new projects do not change the original six-suite latency table.
 
 ## Verified on Oracle ARM and Phase 2 scope
 

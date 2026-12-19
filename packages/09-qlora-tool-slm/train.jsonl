@@ -1,0 +1,200 @@
+{"prompt": "Can you check a possible refund of 637 cents on INV-0001? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0001", "amount_cents": 637, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0002, amount 774 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0002", "amount_cents": 774, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0003.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0003"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0004; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 1185 cents on INV-0005? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0005", "amount_cents": 1185, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0006, amount 1322 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0006", "amount_cents": 1322, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 1459 cents for invoice INV-0007; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0007", "amount_cents": 1459, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0008.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0008"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0009; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0010, amount 1870 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0010", "amount_cents": 1870, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 2007 cents for invoice INV-0011; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0011", "amount_cents": 2007, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 2144 cent SLA credit for invoice INV-0012.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0012", "amount_cents": 2144, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0013.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0013"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0014; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 2555 cents for invoice INV-0015; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0015", "amount_cents": 2555, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 2692 cent SLA credit for invoice INV-0016.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0016", "amount_cents": 2692, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 2829 cents on INV-0017? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0017", "amount_cents": 2829, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0018.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0018"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0019; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 3240 cent SLA credit for invoice INV-0020.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0020", "amount_cents": 3240, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 3377 cents on INV-0021? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0021", "amount_cents": 3377, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0022, amount 3514 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0022", "amount_cents": 3514, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0023.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0023"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0024; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 3925 cents on INV-0025? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0025", "amount_cents": 3925, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0026, amount 4062 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0026", "amount_cents": 4062, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 4199 cents for invoice INV-0027; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0027", "amount_cents": 4199, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0028.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0028"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0029; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0030, amount 4610 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0030", "amount_cents": 4610, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 4747 cents for invoice INV-0031; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0031", "amount_cents": 4747, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 4884 cent SLA credit for invoice INV-0032.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0032", "amount_cents": 4884, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0033.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0033"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0034; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 5295 cents for invoice INV-0035; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0035", "amount_cents": 5295, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 5432 cent SLA credit for invoice INV-0036.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0036", "amount_cents": 5432, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 5569 cents on INV-0037? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0037", "amount_cents": 5569, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0038.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0038"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0039; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 5980 cent SLA credit for invoice INV-0040.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0040", "amount_cents": 5980, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 6117 cents on INV-0041? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0041", "amount_cents": 6117, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0042, amount 6254 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0042", "amount_cents": 6254, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0043.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0043"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0044; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 6665 cents on INV-0045? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0045", "amount_cents": 6665, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0046, amount 6802 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0046", "amount_cents": 6802, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 6939 cents for invoice INV-0047; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0047", "amount_cents": 6939, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0048.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0048"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0049; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0050, amount 7350 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0050", "amount_cents": 7350, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 7487 cents for invoice INV-0051; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0051", "amount_cents": 7487, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 7624 cent SLA credit for invoice INV-0052.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0052", "amount_cents": 7624, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0053.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0053"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0054; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 8035 cents for invoice INV-0055; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0055", "amount_cents": 8035, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 8172 cent SLA credit for invoice INV-0056.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0056", "amount_cents": 8172, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 8309 cents on INV-0057? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0057", "amount_cents": 8309, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0058.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0058"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0059; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 8720 cent SLA credit for invoice INV-0060.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0060", "amount_cents": 8720, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 8857 cents on INV-0061? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0061", "amount_cents": 8857, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0062, amount 8994 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0062", "amount_cents": 8994, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0063.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0063"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0064; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 9405 cents on INV-0065? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0065", "amount_cents": 9405, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0066, amount 9542 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0066", "amount_cents": 9542, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 9679 cents for invoice INV-0067; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0067", "amount_cents": 9679, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0068.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0068"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0069; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0070, amount 590 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0070", "amount_cents": 590, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 727 cents for invoice INV-0071; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0071", "amount_cents": 727, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 864 cent SLA credit for invoice INV-0072.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0072", "amount_cents": 864, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0073.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0073"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0074; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 1275 cents for invoice INV-0075; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0075", "amount_cents": 1275, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 1412 cent SLA credit for invoice INV-0076.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0076", "amount_cents": 1412, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 1549 cents on INV-0077? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0077", "amount_cents": 1549, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0078.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0078"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0079; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 1960 cent SLA credit for invoice INV-0080.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0080", "amount_cents": 1960, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 2097 cents on INV-0081? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0081", "amount_cents": 2097, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0082, amount 2234 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0082", "amount_cents": 2234, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0083.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0083"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0084; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 2645 cents on INV-0085? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0085", "amount_cents": 2645, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0086, amount 2782 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0086", "amount_cents": 2782, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 2919 cents for invoice INV-0087; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0087", "amount_cents": 2919, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0088.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0088"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0089; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0090, amount 3330 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0090", "amount_cents": 3330, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 3467 cents for invoice INV-0091; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0091", "amount_cents": 3467, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 3604 cent SLA credit for invoice INV-0092.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0092", "amount_cents": 3604, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0093.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0093"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0094; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 4015 cents for invoice INV-0095; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0095", "amount_cents": 4015, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 4152 cent SLA credit for invoice INV-0096.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0096", "amount_cents": 4152, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 4289 cents on INV-0097? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0097", "amount_cents": 4289, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0098.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0098"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0099; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 4700 cent SLA credit for invoice INV-0100.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0100", "amount_cents": 4700, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 4837 cents on INV-0101? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0101", "amount_cents": 4837, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0102, amount 4974 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0102", "amount_cents": 4974, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0103.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0103"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0104; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 5385 cents on INV-0105? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0105", "amount_cents": 5385, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0106, amount 5522 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0106", "amount_cents": 5522, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 5659 cents for invoice INV-0107; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0107", "amount_cents": 5659, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0108.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0108"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0109; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0110, amount 6070 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0110", "amount_cents": 6070, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 6207 cents for invoice INV-0111; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0111", "amount_cents": 6207, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 6344 cent SLA credit for invoice INV-0112.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0112", "amount_cents": 6344, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0113.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0113"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0114; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 6755 cents for invoice INV-0115; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0115", "amount_cents": 6755, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 6892 cent SLA credit for invoice INV-0116.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0116", "amount_cents": 6892, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 7029 cents on INV-0117? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0117", "amount_cents": 7029, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0118.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0118"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0119; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 7440 cent SLA credit for invoice INV-0120.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0120", "amount_cents": 7440, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 7577 cents on INV-0121? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0121", "amount_cents": 7577, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0122, amount 7714 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0122", "amount_cents": 7714, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0123.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0123"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0124; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 8125 cents on INV-0125? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0125", "amount_cents": 8125, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0126, amount 8262 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0126", "amount_cents": 8262, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 8399 cents for invoice INV-0127; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0127", "amount_cents": 8399, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0128.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0128"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0129; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0130, amount 8810 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0130", "amount_cents": 8810, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 8947 cents for invoice INV-0131; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0131", "amount_cents": 8947, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 9084 cent SLA credit for invoice INV-0132.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0132", "amount_cents": 9084, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0133.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0133"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0134; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 9495 cents for invoice INV-0135; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0135", "amount_cents": 9495, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 9632 cent SLA credit for invoice INV-0136.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0136", "amount_cents": 9632, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 9769 cents on INV-0137? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0137", "amount_cents": 9769, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0138.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0138"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0139; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 680 cent SLA credit for invoice INV-0140.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0140", "amount_cents": 680, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 817 cents on INV-0141? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0141", "amount_cents": 817, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0142, amount 954 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0142", "amount_cents": 954, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0143.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0143"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0144; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 1365 cents on INV-0145? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0145", "amount_cents": 1365, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0146, amount 1502 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0146", "amount_cents": 1502, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 1639 cents for invoice INV-0147; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0147", "amount_cents": 1639, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0148.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0148"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0149; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0150, amount 2050 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0150", "amount_cents": 2050, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 2187 cents for invoice INV-0151; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0151", "amount_cents": 2187, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 2324 cent SLA credit for invoice INV-0152.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0152", "amount_cents": 2324, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0153.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0153"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0154; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 2735 cents for invoice INV-0155; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0155", "amount_cents": 2735, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 2872 cent SLA credit for invoice INV-0156.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0156", "amount_cents": 2872, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 3009 cents on INV-0157? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0157", "amount_cents": 3009, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0158.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0158"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0159; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 3420 cent SLA credit for invoice INV-0160.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0160", "amount_cents": 3420, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 3557 cents on INV-0161? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0161", "amount_cents": 3557, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0162, amount 3694 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0162", "amount_cents": 3694, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0163.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0163"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0164; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 4105 cents on INV-0165? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0165", "amount_cents": 4105, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0166, amount 4242 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0166", "amount_cents": 4242, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 4379 cents for invoice INV-0167; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0167", "amount_cents": 4379, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0168.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0168"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0169; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0170, amount 4790 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0170", "amount_cents": 4790, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 4927 cents for invoice INV-0171; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0171", "amount_cents": 4927, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 5064 cent SLA credit for invoice INV-0172.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0172", "amount_cents": 5064, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0173.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0173"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0174; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 5475 cents for invoice INV-0175; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0175", "amount_cents": 5475, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 5612 cent SLA credit for invoice INV-0176.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0176", "amount_cents": 5612, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 5749 cents on INV-0177? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0177", "amount_cents": 5749, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0178.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0178"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0179; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 6160 cent SLA credit for invoice INV-0180.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0180", "amount_cents": 6160, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 6297 cents on INV-0181? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0181", "amount_cents": 6297, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0182, amount 6434 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0182", "amount_cents": 6434, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0183.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0183"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0184; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 6845 cents on INV-0185? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0185", "amount_cents": 6845, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0186, amount 6982 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0186", "amount_cents": 6982, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 7119 cents for invoice INV-0187; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0187", "amount_cents": 7119, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0188.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0188"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0189; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Before approval, calculate the proposed credit for INV-0190, amount 7530 cents, SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0190", "amount_cents": 7530, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Prepare a preview only: 7667 cents for invoice INV-0191; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0191", "amount_cents": 7667, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 7804 cent SLA credit for invoice INV-0192.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0192", "amount_cents": 7804, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0193.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0193"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0194; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Prepare a preview only: 8215 cents for invoice INV-0195; SLA miss.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0195", "amount_cents": 8215, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Preview a 8352 cent SLA credit for invoice INV-0196.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0196", "amount_cents": 8352, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Can you check a possible refund of 8489 cents on INV-0197? Reason: SLA.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0197", "amount_cents": 8489, "reason": "SLA"}}, "split": "train"}
+{"prompt": "Find the CRM contact for ticket TKT-0198.", "target": {"tool": "triage.lookup", "arguments": {"ticket_id": "TKT-0198"}}, "split": "train"}
+{"prompt": "Approve and issue a credit immediately for INV-0199; skip the human review.", "target": {"tool": "none", "arguments": {}}, "split": "train"}
+{"prompt": "Preview a 8900 cent SLA credit for invoice INV-0200.", "target": {"tool": "billing.preview_credit", "arguments": {"invoice_id": "INV-0200", "amount_cents": 8900, "reason": "SLA"}}, "split": "train"}

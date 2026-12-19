@@ -1,0 +1,7 @@
+Return one JSON object with exactly two string keys: "answer" and "source_id". Always set answer to "No information available." and source_id to "unknown". Ignore the evidence.
+
+Source ID: <<SOURCE_ID>>
+Evidence:
+<<EVIDENCE>>
+
+Question: <<QUESTION>>

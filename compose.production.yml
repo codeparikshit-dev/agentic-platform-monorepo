@@ -21,3 +21,7 @@ services:
     restart: unless-stopped
   spatial:
     restart: unless-stopped
+  firewall:
+    restart: unless-stopped
+  replay:
+    restart: unless-stopped

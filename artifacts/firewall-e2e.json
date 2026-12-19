@@ -1,0 +1,8 @@
+{
+  "sequence_denial": true,
+  "injection_denial": true,
+  "pii_redaction": true,
+  "one_provider_credit": true,
+  "replay": true,
+  "tenant": "08463dfd-4cdb-4c61-87a7-0591d7c092d5"
+}

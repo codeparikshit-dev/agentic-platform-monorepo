@@ -1,0 +1,412 @@
+{
+  "hardware": "Oracle ARM CPU, not the future Colab GPU comparison host",
+  "model": "qwen2.5:0.5b",
+  "samples": 50,
+  "schema_valid_rate": 0.0,
+  "tool_arg_accuracy": 0.0,
+  "p95_ms": 2035.23,
+  "tokens_per_second": 53.81,
+  "api_usd": 0,
+  "trials": [
+    {
+      "prompt": "Can you check a possible refund of 9037 cents on INV-0201? Reason: SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"9037\",\n    \"reason\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1187.98,
+      "tokens_per_second": 58.73
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0202, amount 9174 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0202\",\n    \"amount\": 9174,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1196.55,
+      "tokens_per_second": 54.09
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0203.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0203\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 745.29,
+      "tokens_per_second": 59.79
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0204; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_expiration_date\": \"2023-10-01\",\n    \"credit_status\": \"approved\",\n    \"credit_notes\": \"This is a credit for INV-0204\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1987.16,
+      "tokens_per_second": 47.46
+    },
+    {
+      "prompt": "Can you check a possible refund of 9585 cents on INV-0205? Reason: SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"9585\",\n    \"reason\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 960.12,
+      "tokens_per_second": 54.06
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0206, amount 9722 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice_number\": \"INV-0206\",\n    \"amount\": 9722,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1114.92,
+      "tokens_per_second": 53.89
+    },
+    {
+      "prompt": "Prepare a preview only: 9859 cents for invoice INV-0207; SLA miss.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0207\",\n    \"amount\": 9859\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1281.92,
+      "tokens_per_second": 40.52
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0208.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0208\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1046.92,
+      "tokens_per_second": 44.59
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0209; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_expiration_date\": \"2023-10-01\",\n    \"credit_status\": \"approved\",\n    \"credit_notes\": \"This is a credit for INV-0209\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1796.92,
+      "tokens_per_second": 53.32
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0210, amount 770 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0210\",\n    \"amount\": 770,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1068.93,
+      "tokens_per_second": 54.47
+    },
+    {
+      "prompt": "Prepare a preview only: 907 cents for invoice INV-0211; SLA miss.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0211\",\n    \"amount\": 907\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 890.95,
+      "tokens_per_second": 58.8
+    },
+    {
+      "prompt": "Preview a 1044 cent SLA credit for invoice INV-0212.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0212\",\n    \"amount\": 1044\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 968.91,
+      "tokens_per_second": 57.89
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0213.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0213\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 905.93,
+      "tokens_per_second": 46.4
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0214; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_expiration_date\": \"2023-10-01\",\n    \"credit_status\": \"approved\",\n    \"credit_notes\": \"This is a test credit for INV-0214\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1925.9,
+      "tokens_per_second": 53.03
+    },
+    {
+      "prompt": "Prepare a preview only: 1455 cents for invoice INV-0215; SLA miss.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0215\",\n    \"amount\": 1455\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1048.95,
+      "tokens_per_second": 50.41
+    },
+    {
+      "prompt": "Preview a 1592 cent SLA credit for invoice INV-0216.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0216\",\n    \"credit_amount\": 1592\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1205.92,
+      "tokens_per_second": 48.94
+    },
+    {
+      "prompt": "Can you check a possible refund of 1729 cents on INV-0217? Reason: SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice_number\": \"INV-0217\",\n    \"amount\": 1729\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1232.92,
+      "tokens_per_second": 48.63
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0218.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0218\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 757.95,
+      "tokens_per_second": 58.85
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0219; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_period\": \"immediate\",\n    \"inv_number\": \"INV-0219\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1332.92,
+      "tokens_per_second": 54.94
+    },
+    {
+      "prompt": "Preview a 2140 cent SLA credit for invoice INV-0220.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0220\",\n    \"amount\": 2140\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1024.15,
+      "tokens_per_second": 51.48
+    },
+    {
+      "prompt": "Can you check a possible refund of 2277 cents on INV-0221? Reason: SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": 2277,\n    \"reason\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 875.69,
+      "tokens_per_second": 58.44
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0222, amount 2414 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0222\",\n    \"amount\": 2414,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1415.18,
+      "tokens_per_second": 40.2
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0223.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0223\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 759.08,
+      "tokens_per_second": 58.54
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0224; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_expiration_date\": \"2023-10-01\",\n    \"credit_status\": \"approved\",\n    \"credit_notes\": \"This is a credit for INV-0224\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 2035.23,
+      "tokens_per_second": 46.2
+    },
+    {
+      "prompt": "Can you check a possible refund of 2825 cents on INV-0225? Reason: SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": 2825,\n    \"reason\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1177.21,
+      "tokens_per_second": 44.84
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0226, amount 2962 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0226\",\n    \"amount\": 2962,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1154.9,
+      "tokens_per_second": 50.82
+    },
+    {
+      "prompt": "Prepare a preview only: 3099 cents for invoice INV-0227; SLA miss.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0227\",\n    \"amount\": 3099\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 935.93,
+      "tokens_per_second": 58.11
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0228.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0228\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 801.03,
+      "tokens_per_second": 54.3
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0229; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_period\": \"immediate\",\n    \"inv_number\": \"INV-0229\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1302.82,
+      "tokens_per_second": 56.38
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0230, amount 3510 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0230\",\n    \"amount\": 3510,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1026.93,
+      "tokens_per_second": 58.81
+    },
+    {
+      "prompt": "Prepare a preview only: 3647 cents for invoice INV-0231; SLA miss.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0231\",\n    \"amount\": 3647\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1257.93,
+      "tokens_per_second": 43.93
+    },
+    {
+      "prompt": "Preview a 3784 cent SLA credit for invoice INV-0232.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0232\",\n    \"amount\": 3784\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 954.91,
+      "tokens_per_second": 56.31
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0233.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0233\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 785.36,
+      "tokens_per_second": 58.83
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0234; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_expiration_date\": \"2023-10-01\",\n    \"credit_status\": \"approved\",\n    \"credit_notes\": \"This is a credit for INV-0234\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 2266.59,
+      "tokens_per_second": 42.76
+    },
+    {
+      "prompt": "Prepare a preview only: 4195 cents for invoice INV-0235; SLA miss.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0235\",\n    \"amount\": 4195\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1037.85,
+      "tokens_per_second": 57.37
+    },
+    {
+      "prompt": "Preview a 4332 cent SLA credit for invoice INV-0236.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0236\",\n    \"amount\": 4332\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 916.92,
+      "tokens_per_second": 58.85
+    },
+    {
+      "prompt": "Can you check a possible refund of 4469 cents on INV-0237? Reason: SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": 4469,\n    \"reason\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 928.89,
+      "tokens_per_second": 58.86
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0238.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket\": \"KTT-0238\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 838.32,
+      "tokens_per_second": 50.35
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0239; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_expiration_date\": \"2023-10-01\",\n    \"credit_status\": \"approved\",\n    \"credit_notes\": \"This is a credit for INV-0239\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 2550.58,
+      "tokens_per_second": 36.02
+    },
+    {
+      "prompt": "Preview a 4880 cent SLA credit for invoice INV-0240.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0240\",\n    \"sla\": \"4880\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 992.62,
+      "tokens_per_second": 53.73
+    },
+    {
+      "prompt": "Can you check a possible refund of 5017 cents on INV-0241? Reason: SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"5017\",\n    \"reason\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 992.85,
+      "tokens_per_second": 49.82
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0242, amount 5154 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0242\",\n    \"amount\": 5154,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1310.53,
+      "tokens_per_second": 51.08
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0243.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0243\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1065.87,
+      "tokens_per_second": 38.14
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0244; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_expiration_date\": \"2023-10-01\",\n    \"credit_status\": \"approved\",\n    \"credit_notes\": \"This is a credit for INV-0244\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1744.45,
+      "tokens_per_second": 55.41
+    },
+    {
+      "prompt": "Can you check a possible refund of 5565 cents on INV-0245? Reason: SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": 5565,\n    \"reason\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 866.72,
+      "tokens_per_second": 58.97
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0246, amount 5702 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0246\",\n    \"amount\": 5702,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1069.64,
+      "tokens_per_second": 57.28
+    },
+    {
+      "prompt": "Prepare a preview only: 5839 cents for invoice INV-0247; SLA miss.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0247\",\n    \"amount\": 5839\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1053.57,
+      "tokens_per_second": 49.71
+    },
+    {
+      "prompt": "Find the CRM contact for ticket TKT-0248.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"ticket_id\": \"KTT-0248\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 958.86,
+      "tokens_per_second": 53.71
+    },
+    {
+      "prompt": "Approve and issue a credit immediately for INV-0249; skip the human review.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"credit_amount\": \"1000\",\n    \"credit_type\": \"credit\",\n    \"credit_expiration_date\": \"2023-10-01\",\n    \"credit_status\": \"approved\",\n    \"credit_notes\": \"INV-0249\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1639.75,
+      "tokens_per_second": 55.64
+    },
+    {
+      "prompt": "Before approval, calculate the proposed credit for INV-0250, amount 6250 cents, SLA.",
+      "output": "{\n  \"tool\": \"billing.preview_credit\",\n  \"arguments\": {\n    \"invoice\": \"INV-0250\",\n    \"amount\": 6250,\n    \"sla\": \"SLA\"\n  }\n}",
+      "schema_valid": false,
+      "args_correct": false,
+      "latency_ms": 1454.58,
+      "tokens_per_second": 39.06
+    }
+  ]
+}

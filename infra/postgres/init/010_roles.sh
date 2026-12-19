@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-for role in billing sandbox revenue triage spatial; do
+for role in billing sandbox revenue triage spatial firewall replay; do
   upper=$(printf '%s' "$role" | tr '[:lower:]' '[:upper:]')
   secret=$(printenv "${upper}_PASSWORD")
   psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v role="$role" -v pw="$secret" <<'SQL'
@@ -20,4 +20,9 @@ GRANT SELECT ON triage_copilot.contacts TO triage;
 GRANT USAGE ON SCHEMA spatial_brain TO spatial;
 GRANT USAGE ON ALL SEQUENCES IN SCHEMA spatial_brain TO spatial;
 GRANT SELECT,INSERT ON spatial_brain.events TO spatial;
+GRANT USAGE ON SCHEMA tool_firewall TO firewall;
+GRANT SELECT,INSERT ON ALL TABLES IN SCHEMA tool_firewall TO firewall;
+GRANT USAGE ON SCHEMA workflow_replay TO replay;
+GRANT SELECT,INSERT ON ALL TABLES IN SCHEMA workflow_replay TO replay;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA workflow_replay TO replay;
 SQL

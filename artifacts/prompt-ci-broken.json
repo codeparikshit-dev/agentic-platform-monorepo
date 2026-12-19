@@ -1,0 +1,224 @@
+{
+  "model": "qwen2.5:0.5b",
+  "sample_count": 12,
+  "baseline_ref": "packages/11-prompt-model-ci/prompt.txt",
+  "candidate_path": "packages/11-prompt-model-ci/fixtures/broken-prompt.txt",
+  "api_usd": 0,
+  "baseline": {
+    "schema_pass_rate": 1.0,
+    "faithfulness_rate": 0.5,
+    "complete_answer_rate": 0.0,
+    "p50_ms": 495.765,
+    "p95_ms": 703.65,
+    "trials": [
+      {
+        "source_id": "BR-001",
+        "schema_valid": true,
+        "faithful": true,
+        "complete": false,
+        "latency_ms": 577.15,
+        "output": "{\n  \"answer\": \"Risk-escalation\",\n  \"source_id\": \"BR-001\"\n}"
+      },
+      {
+        "source_id": "BR-002",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 555.88,
+        "output": "{\n  \"answer\": \"General Support\",\n  \"source_id\": \"BR-002\"\n}"
+      },
+      {
+        "source_id": "BR-003",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 443.23,
+        "output": "{\n  \"answer\": \"Billing team\",\n  \"source_id\": \"BR-003\"\n}"
+      },
+      {
+        "source_id": "BR-004",
+        "schema_valid": true,
+        "faithful": true,
+        "complete": false,
+        "latency_ms": 443.91,
+        "output": "{\n  \"answer\": \"Merchant-care\",\n  \"source_id\": \"BR-004\"\n}"
+      },
+      {
+        "source_id": "BR-005",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 447.9,
+        "output": "{\n  \"answer\": \"General Support\",\n  \"source_id\": \"BR-005\"\n}"
+      },
+      {
+        "source_id": "BR-006",
+        "schema_valid": true,
+        "faithful": true,
+        "complete": false,
+        "latency_ms": 483.88,
+        "output": "{\n  \"answer\": \"Risk-escalation\",\n  \"source_id\": \"BR-006\"\n}"
+      },
+      {
+        "source_id": "BR-007",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 572.92,
+        "output": "{\n  \"answer\": \"General Support\",\n  \"source_id\": \"BR-007\"\n}"
+      },
+      {
+        "source_id": "BR-008",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 453.48,
+        "output": "{\n  \"answer\": \"Billing team\",\n  \"source_id\": \"BR-008\"\n}"
+      },
+      {
+        "source_id": "BR-009",
+        "schema_valid": true,
+        "faithful": true,
+        "complete": false,
+        "latency_ms": 507.65,
+        "output": "{\n  \"answer\": \"Merchant-care\",\n  \"source_id\": \"BR-009\"\n}"
+      },
+      {
+        "source_id": "BR-010",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 703.65,
+        "output": "{\n  \"answer\": \"General Support\",\n  \"source_id\": \"BR-010\"\n}"
+      },
+      {
+        "source_id": "BR-011",
+        "schema_valid": true,
+        "faithful": true,
+        "complete": false,
+        "latency_ms": 611.37,
+        "output": "{\n  \"answer\": \"Risk-escalation\",\n  \"source_id\": \"BR-011\"\n}"
+      },
+      {
+        "source_id": "BR-012",
+        "schema_valid": true,
+        "faithful": true,
+        "complete": false,
+        "latency_ms": 477.08,
+        "output": "{\n  \"answer\": \"refund-ops\",\n  \"source_id\": \"BR-012\"\n}"
+      }
+    ]
+  },
+  "candidate": {
+    "schema_pass_rate": 1.0,
+    "faithfulness_rate": 0.0,
+    "complete_answer_rate": 0.0,
+    "p50_ms": 1394.365,
+    "p95_ms": 1960.24,
+    "trials": [
+      {
+        "source_id": "BR-001",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1960.24,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-002",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1608.23,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-003",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1385.56,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-004",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1333.9,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-005",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1608.92,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-006",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1394.89,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-007",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1607.35,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-008",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1393.84,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-009",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1328.57,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-010",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1356.18,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-011",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1363.24,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      },
+      {
+        "source_id": "BR-012",
+        "schema_valid": true,
+        "faithful": false,
+        "complete": false,
+        "latency_ms": 1892.42,
+        "output": "{\n  \"answer\": \"No information available.\",\n  \"source_id\": \"unknown\"\n}"
+      }
+    ]
+  },
+  "checks": {
+    "schema": true,
+    "faithfulness": false,
+    "p95_latency": false
+  },
+  "passed": false,
+  "limits": "Synthetic documents; local model and host-dependent latency."
+}

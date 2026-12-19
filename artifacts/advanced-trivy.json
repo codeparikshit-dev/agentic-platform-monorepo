@@ -1,0 +1,17 @@
+{
+  "scanner": "Trivy 0.77",
+  "date": "2026-12-19",
+  "images": {
+    "firewall": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
+    },
+    "replay": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
+    }
+  },
+  "scope": "Custom advanced images only; third-party Ollama/Qdrant images excluded."
+}

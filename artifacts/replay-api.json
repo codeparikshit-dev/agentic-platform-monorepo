@@ -1,0 +1,12 @@
+{
+  "cross_tenant_denied": true,
+  "failure_step": 4,
+  "forked_after": 3,
+  "reused_steps": [
+    1,
+    2,
+    3
+  ],
+  "final_state": "done",
+  "same_credit_receipt": true
+}
