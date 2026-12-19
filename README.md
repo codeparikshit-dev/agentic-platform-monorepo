@@ -165,6 +165,8 @@ Bootstrap creates GATEWAY_JWT_SECRET. Use bench/mint_token.py with the exported 
 
 ## Security verification
 
+See the [ARM image maintenance runbook](ops/README.md#arm-candidate-checks) for the running-image scan and PostgreSQL compatibility checks. The original artifacts below predate the production image changes.
+
 | Control | Evidence |
 | --- | --- |
 | Billing JWT and reviewer binding | Passed [auth checks](bench/auth_checks.py) |
@@ -174,4 +176,4 @@ Bootstrap creates GATEWAY_JWT_SECRET. Use bench/mint_token.py with the exported 
 | Dependency audit | pip-audit and npm audit reported no known vulnerabilities after updating PyJWT |
 | Container vulnerability scan | [Trivy results](artifacts/trivy-summary.json) contain HIGH findings. Rebuilt application images have zero reported CRITICAL findings. |
 
-The scan covers the seven custom application images plus whisper.cpp and the QA runner. Third-party infrastructure images require separate scanning. Remaining Debian HIGH findings in the Python service images have no fixed version in the current Trivy database. Review the summary as new fixes appear. The production override isolates the HS256 key in identity. Limits remain per process. Production multi-tenant use needs an independent issuer, key rotation, resource-level authorization and a shared rate limiter.
+The historical scan covers the seven custom application images plus whisper.cpp and the QA runner. Third-party infrastructure images require separate scanning. Remaining Debian HIGH findings in the Python service images have no fixed version in the current Trivy database. Review the summary as new fixes appear. The production override isolates the HS256 key in identity. Limits remain per process. Production multi-tenant use needs an independent issuer, key rotation, resource-level authorization and a shared rate limiter.

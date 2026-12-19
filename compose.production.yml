@@ -1,15 +1,18 @@
 services:
   postgres:
-    image: agentic-private-postgres:16
+    image: agentic-pg:verified
     build: {context: ., dockerfile: ops/postgres.Dockerfile}
     pull_policy: never
     restart: unless-stopped
   ollama:
-    image: agentic-ollama:patched
+    image: agentic-ollama:verified
     build: {context: ., dockerfile: ops/ollama.Dockerfile}
     pull_policy: never
     restart: unless-stopped
   litellm:
+    image: agentic-litellm:verified
+    build: {context: ., dockerfile: ops/litellm.Dockerfile}
+    pull_policy: never
     restart: unless-stopped
   qdrant:
     image: agentic-qdrant:api
