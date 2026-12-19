@@ -11,7 +11,7 @@ a{color:#155e58}small{color:#3e5653}nav{display:flex;gap:1rem;flex-wrap:wrap}
 </style>
 <main>
 <nav><a href="./">Core six projects</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo">GitHub monorepo</a></nav>
-<h1>Eleven deeper platform systems</h1>
+<h1>Fourteen deeper platform systems</h1>
 <p>These projects extend the live billing, inference and data platform. Each card links to source code and measured evidence. The customer outcome analysis uses only fictional leads; it makes no client impact claim.</p>
 <div class="grid">
 <article><h2>Hybrid RAG + citations</h2><p>Ollama embeddings in Qdrant, BM25, fusion, reranking and exact source spans.</p><small>50 synthetic questions · recall@3 18% → 100%</small><nav><a href="rag-bench.json">Benchmark</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/07-hybrid-rag">Source</a></nav></article>
@@ -25,6 +25,9 @@ a{color:#155e58}small{color:#3e5653}nav{display:flex;gap:1rem;flex-wrap:wrap}
 <article><h2>Deployment &amp; SRE canary</h2><p>Private billing and inference candidates with release gates, automatic candidate stop and stable-path checks.</p><small>Faulted candidates blocked · healthy candidates passed · ARM Compose drill</small><nav><a href="sre-canary.json">Canary trace</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/15-sre-control-plane">Source</a></nav></article>
 <article><h2>Agent trace data platform</h2><p>Tenant-scoped trace ingest and trends with late review labels, conflict checks, retention and audited deletion.</p><small>ARM API smoke · real billing/inference probes · synthetic labels</small><nav><a href="trace-platform-smoke.json">API proof</a><a href="sre-canary.json">Probe trends</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/16-agent-trace-platform">Source</a></nav></article>
 <article><h2>Customer outcomes methodology</h2><p>Consent-filtered cohorts, channel-standardized booking rates and bootstrap uncertainty.</p><small>Fictional leads only · +3.73 pp synthetic estimate · interval crosses zero</small><nav><a href="customer-outcomes-synthetic.json">Synthetic report</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/17-customer-outcomes">Source</a></nav></article>
+<article><h2>Kubernetes agent operator</h2><p>Go controller reconciles tenant-scoped custom resources into Deployments with an image allowlist and replica quota.</p><small>ARM kind lab · deleted workload restored in 1.34 s · 12 reconciles p95 1.02 s</small><nav><a href="k8s-operator-smoke.json">Cluster drill</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/18-k8s-agent-operator">Source</a></nav></article>
+<article><h2>GPU inference capacity</h2><p>Same-model free T4 comparison of Transformers and vLLM across three offline batch sizes.</p><small>Batch 8: Transformers 77.67 vs vLLM 53.82 output tok/s · no HTTP concurrency claim</small><nav><a href="gpu-capacity-summary.json">Observed summary</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/19-gpu-inference-capacity">Source</a></nav></article>
+<article><h2>Evaluation correctness at scale</h2><p>Million-row partitioned PostgreSQL drill with late labels, metric revisions, exact rollups and tenant deletion.</p><small>1M synthetic events · 10k late labels · 0 mismatches · 1/4 partitions scanned</small><nav><a href="eval-scale.json">ARM drill</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/20-eval-correctness-scale">Source</a></nav></article>
 </div>
 </main>
 </html>

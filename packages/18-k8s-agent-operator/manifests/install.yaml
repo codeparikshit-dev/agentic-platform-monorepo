@@ -1,0 +1,128 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agentlab
+  labels:
+    platform.parikshit.dev/tenant: tenant-demo
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: agentworkloads.platform.parikshit.dev
+spec:
+  group: platform.parikshit.dev
+  scope: Namespaced
+  names:
+    plural: agentworkloads
+    singular: agentworkload
+    kind: AgentWorkload
+    shortNames: [aw]
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources: {status: {}}
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [tenant, image, replicas]
+              properties:
+                tenant: {type: string, minLength: 1, maxLength: 63}
+                image:
+                  type: string
+                  enum: ["docker.io/library/busybox:1.36.1"]
+                replicas: {type: integer, minimum: 1, maximum: 3}
+            status:
+              type: object
+              properties:
+                phase: {type: string}
+                readyReplicas: {type: integer}
+                observedGeneration: {type: integer}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: agent-operator, namespace: agentlab}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: agent-operator, namespace: agentlab}
+rules:
+  - apiGroups: [platform.parikshit.dev]
+    resources: [agentworkloads]
+    verbs: [get, list, watch]
+  - apiGroups: [platform.parikshit.dev]
+    resources: [agentworkloads/status]
+    verbs: [get, update, patch]
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, create, update, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: agent-operator, namespace: agentlab}
+subjects:
+  - kind: ServiceAccount
+    name: agent-operator
+    namespace: agentlab
+roleRef:
+  kind: Role
+  name: agent-operator
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: agent-operator-namespace-read}
+rules:
+  - apiGroups: [""]
+    resources: [namespaces]
+    resourceNames: [agentlab]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: agent-operator-namespace-read}
+subjects:
+  - kind: ServiceAccount
+    name: agent-operator
+    namespace: agentlab
+roleRef:
+  kind: ClusterRole
+  name: agent-operator-namespace-read
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: agent-operator, namespace: agentlab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: agent-operator}}
+  template:
+    metadata: {labels: {app: agent-operator}}
+    spec:
+      serviceAccountName: agent-operator
+      securityContext: {runAsNonRoot: true, runAsUser: 65532}
+      containers:
+        - name: controller
+          image: agent-operator:lab
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: WATCH_NAMESPACE
+              valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+          resources:
+            requests: {cpu: 20m, memory: 48Mi}
+            limits: {cpu: 200m, memory: 192Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: platform.parikshit.dev/v1alpha1
+kind: AgentWorkload
+metadata: {name: agent-demo, namespace: agentlab}
+spec:
+  tenant: tenant-demo
+  image: docker.io/library/busybox:1.36.1
+  replicas: 1
