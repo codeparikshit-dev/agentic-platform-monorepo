@@ -1,0 +1,10 @@
+{
+  "transcript": "I need a refund for an invoice.",
+  "route": "human_review",
+  "crm_id": "crm-demo",
+  "input_audio_bytes": 65878,
+  "reply_audio_bytes": 100048,
+  "source": "synthetic Kokoro voice",
+  "stt": "whisper.cpp tiny.en",
+  "tts": "Kokoro"
+}

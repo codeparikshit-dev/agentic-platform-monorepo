@@ -1,51 +1,57 @@
 {
-  "billing": {
-    "severity": {
-      "HIGH": 56
+  "scan_date": "2026-12-19",
+  "scanner": "Trivy 0.77",
+  "scope": "built portfolio images on Oracle ARM; upstream infrastructure images not included",
+  "images": {
+    "billing": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
     },
-    "fixable": 5,
-    "image_id": "sha256:98ee4462e42ed1ddaaae2816541e8eee17dad41cde696b99c7e0328503702571"
+    "revenue": {
+      "critical": 0,
+      "high": 3,
+      "fixable": 3
+    },
+    "proxy": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
+    },
+    "triage": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
+    },
+    "qa": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
+    },
+    "spatial": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
+    },
+    "sandbox": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
+    },
+    "whisper": {
+      "critical": 0,
+      "high": 0,
+      "fixable": 0
+    },
+    "qa-runner": {
+      "critical": 0,
+      "high": 51,
+      "fixable": 0
+    }
   },
-  "proxy": {
-    "severity": {
-      "HIGH": 56
-    },
-    "fixable": 5,
-    "image_id": "sha256:8854405d589188d6e8b1d748506ee027af2a260f23a02781eefa315220238d42"
-  },
-  "qa": {
-    "severity": {
-      "HIGH": 56
-    },
-    "fixable": 5,
-    "image_id": "sha256:38bab234a5ad2961f006a942aa8f669966c1bf48cbe4652489e29b4f5ee1b090"
-  },
-  "revenue": {
-    "severity": {
-      "HIGH": 3
-    },
-    "fixable": 3,
-    "image_id": "sha256:0fb4158b860edc78b2bdf4b09406b26812d8d3ec7a966f279c5111fab9b66024"
-  },
-  "sandbox": {
-    "severity": {
-      "HIGH": 56
-    },
-    "fixable": 5,
-    "image_id": "sha256:6e1be7739f41ac9629a87e91442294bea85c2dfd47cfee572c05fb6544abeb4c"
-  },
-  "spatial": {
-    "severity": {
-      "HIGH": 56
-    },
-    "fixable": 5,
-    "image_id": "sha256:50fcc2d1e97bd718ea5a0fac059f1af983f770aa9b80fed59219875404d81168"
-  },
-  "triage": {
-    "severity": {
-      "HIGH": 56
-    },
-    "fixable": 5,
-    "image_id": "sha256:590dfcae18f683f936b365b4efe94b4336dc0128a376432e201bdbfc4134c1a5"
-  }
+  "notes": [
+    "Python runtime images report Debian HIGH findings with no fixed version in this Trivy database.",
+    "Revenue Alpine busybox 1.38.0-r9 has 3 HIGH findings. Trivy lists r12 as fixed; current Alpine 3.25 repository still offers r9.",
+    "Third-party images and model weights were not part of this scan."
+  ]
 }

@@ -51,6 +51,22 @@ http.createServer(async(req,res)=>{
         if(w.tenant!==c.tenant_id){res.writeHead(403).end();return;}
       }
       switch(req.url){
+        case '/draft': {
+          if(!c.roles.includes('inference:use')){res.writeHead(403).end();return;}
+          const w=await engine.status(p.id);
+          if(w.state!=='awaiting_review'){res.writeHead(409).end();return;}
+          const prompt='Draft a concise reviewer note for invoice '+w.invoice+', '+w.cents+' cents, reason '+w.reason+'. State that human approval is required.';
+          const model=await fetch(process.env.PROXY_URL+'/v1/chat/completions',{
+            method:'POST',headers:{'content-type':'application/json',authorization:req.headers.authorization},
+            signal:AbortSignal.timeout(120000),body:JSON.stringify({model:'local',max_tokens:96,
+              messages:[{role:'user',content:prompt}]})});
+          if(!model.ok){res.writeHead(502).end();return;}
+          const response=await model.json();
+          const text=response.choices?.[0]?.message?.content;
+          if(typeof text!=='string' || !text.trim() || text.length>2000){res.writeHead(502).end();return;}
+          await db.query("UPDATE ops_workflow SET draft_text=$2 WHERE id=$1 AND state='awaiting_review'",[p.id,text]);
+          result={draft:text,model:response.model,approval_required:true};break;
+        }
         case '/start': result={id:await engine.start(c.tenant_id,p.invoice,p.cents,p.reason)};break;
         case '/tick': result=await engine.tick(p.id,c.roles.includes('billing:approve')?req.headers.authorization.slice(7):undefined);break;
         case '/review':

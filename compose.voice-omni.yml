@@ -1,0 +1,15 @@
+services:
+  postgres:
+    networks:
+      default:
+        aliases: [portfolio-db]
+  triage:
+    environment:
+      DATABASE_URL: postgresql://triage:${TRIAGE_PASSWORD:?Run python bootstrap.py}@portfolio-db:5432/platform
+    networks:
+      - default
+      - omni_tts
+networks:
+  omni_tts:
+    external: true
+    name: omni-stack_default

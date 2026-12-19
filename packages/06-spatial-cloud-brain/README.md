@@ -8,4 +8,6 @@ POST /devices/{device}/events stores an event UUID, text and three spatial coord
 
 Run `python bench/run_all.py` from the root. The suite checks repeat delivery, changed payload rejection and incremental reads against native PostgreSQL. [Results](../../artifacts/portfolio-bench.json)
 
-**Phase 2:** Unreal transport integration, live push, semantic retrieval and authenticated device registration.
+The [headless client test](../../artifacts/spatial-client-sync.json) ran two concurrent device sessions on Oracle ARM. It wrote 40 events, replayed them with the same IDs, checked ordered cursors, and rejected a conflicting payload.
+
+**Phase 2:** Unreal transport integration, live push, semantic retrieval and device registration beyond the current signed tenant scope.

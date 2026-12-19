@@ -61,6 +61,11 @@ services:
     image: livekit/livekit-server:latest
     command: [--dev, --bind, "0.0.0.0"]
     ports: ["127.0.0.1:7880:7880","127.0.0.1:7881:7881","127.0.0.1:7882:7882/udp"]
+  whisper:
+    profiles: [voice]
+    build:
+      context: .
+      dockerfile: packages/04-voice-triage-copilot/whisper.Dockerfile
   sandbox:
     <<: *api
     build: {context: ., args: {PACKAGE: 01-mcp-billing-gateway}}
@@ -90,6 +95,7 @@ services:
       DATABASE_URL: postgresql://revenue:${REVENUE_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
       GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       GATEWAY_URL: http://billing:8000/mcp
+      PROXY_URL: http://proxy:8000
   proxy:
     <<: *api
     build: {context: ., args: {PACKAGE: 03-llm-eval-proxy}}
@@ -108,6 +114,8 @@ services:
     environment:
       GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run python bootstrap.py}
       OPS_URL: http://revenue:8000
+      WHISPER_URL: http://whisper:8080/inference
+      KOKORO_URL: http://kokoro-tts:8880/v1/audio/speech
       DATABASE_URL: postgresql://triage:${TRIAGE_PASSWORD:?Run python bootstrap.py}@postgres:5432/platform
   qa:
     <<: *api

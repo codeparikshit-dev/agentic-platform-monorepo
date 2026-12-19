@@ -32,11 +32,14 @@ def denied(code,fn):
     except urllib.error.HTTPError as exc:
         assert exc.code==code,(exc.code,code)
     else: raise AssertionError("Expected denial")
-service=token("operator",tenant,["revenue:operate","billing:read","billing:issue"])
+service=token("operator",tenant,["revenue:operate","billing:read","billing:issue","inference:use"])
 human=token("reviewer",tenant,["billing:approve"])
 job=post(8002,"/start",dict(tenant=tenant,invoice="smoke",cents=2500,reason="SLA"),service)
 preview=post(8002,"/tick",job,service)
 assert preview["state"]=="awaiting_review"
+draft=post(8002,"/draft",job,service)
+assert draft["approval_required"] and isinstance(draft["draft"],str) and draft["draft"].strip()
+print("PASS local model drafted reviewer note")
 denied(403,lambda:post(8002,"/review",{**job,"digest":preview["digest"],"accept":True},service))
 other=token("other",str(uuid4()),["revenue:operate"])
 denied(403,lambda:post(8002,"/status",job,other))

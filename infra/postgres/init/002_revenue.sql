@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS ops_workflow (
   reason text NOT NULL CHECK (length(reason)>0),
   state text NOT NULL DEFAULT 'preview' CHECK (state IN
     ('preview','awaiting_review','bind','issue','done','manual_review','rejected')),
-  digest text, reviewer text, idem_key text, credit_id text,
+  digest text, reviewer text, idem_key text, credit_id text, draft_text text,
   attempt integer NOT NULL DEFAULT 0 CHECK (attempt BETWEEN 0 AND 3),
   generation integer NOT NULL DEFAULT 0,
   due_at timestamptz NOT NULL DEFAULT now()

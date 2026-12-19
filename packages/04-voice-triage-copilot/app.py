@@ -2,6 +2,7 @@ from auth_shared import authenticate, limit
 from fastapi import Request, Depends, HTTPException
 from uuid import UUID
 import os
+import base64
 import psycopg
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, Field
@@ -40,6 +41,40 @@ async def stream(ws:WebSocket):
         while True:
             msg=Message.model_validate(await ws.receive_json())
             await ws.send_json(await asyncio.to_thread(triage,msg))
+    except WebSocketDisconnect:
+        return
+
+@app.websocket("/audio")
+async def audio_stream(ws:WebSocket):
+    import httpx
+    try:
+        principal=authenticate(ws,"triage:read")
+        limit(principal,"/audio")
+    except HTTPException:
+        await ws.close(code=1008)
+        return
+    contact=ws.query_params.get("contact","")
+    if not contact or len(contact)>100:
+        await ws.close(code=1008)
+        return
+    await ws.accept()
+    try:
+        while True:
+            wav=await ws.receive_bytes()
+            if not 44<=len(wav)<=2_000_000 or wav[:4]!=b"RIFF" or wav[8:12]!=b"WAVE":
+                await ws.send_json({"error":"Expected WAV audio under 2 MB"})
+                continue
+            async with httpx.AsyncClient(timeout=90) as client:
+                stt=await client.post(os.environ["WHISPER_URL"],files={"file":("speech.wav",wav,"audio/wav")})
+                stt.raise_for_status()
+                transcript=stt.json()["text"].strip()
+                triaged=triage(Message(contact=contact,transcript=transcript))
+                reply="A human will review your request." if triaged["route"]=="human_review" else "Your request is in the support queue."
+                tts=await client.post(os.environ["KOKORO_URL"],json={"model":"kokoro","input":reply,
+                    "voice":"af_heart","response_format":"wav"})
+                tts.raise_for_status()
+                await ws.send_json({"transcript":transcript,"route":triaged["route"],
+                    "crm_id":triaged["crm_id"],"audio_wav_base64":base64.b64encode(tts.content).decode()})
     except WebSocketDisconnect:
         return
 

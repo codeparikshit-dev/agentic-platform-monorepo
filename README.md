@@ -20,6 +20,7 @@ flowchart LR
     L --> O[Local Ollama]
     L -. explicit opt-in .-> C[Cloud providers]
     Q[QA service] --> X[Fixed regression suite]
+    QR[Operator QA runner] --> XC[Disposable container]
 ```
 
 [90-second billing trace](packages/01-mcp-billing-gateway/artifacts/walkthrough.mp4) · [Original recording's measurements](packages/01-mcp-billing-gateway/artifacts/recorded-walkthrough-bench.json) · [Latest six-suite results](artifacts/portfolio-bench.json)
@@ -28,14 +29,14 @@ flowchart LR
 
 | Project | Local suite | Trials | p50 | p95 | LLM cost | Boundary exercised |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| [Billing Action Gateway](packages/01-mcp-billing-gateway/README.md) | Passed | 100 | 9.8 ms | 1053.8 ms | $0 | Lease fencing and provider-key replay |
-| [Revenue & Ops Engine](packages/02-revenue-ops-engine/README.md) | Passed | 30 | 11.0 ms | 28.4 ms | $0 | Reviewed digest and bounded attempts |
-| [LLM Eval Proxy](packages/03-llm-eval-proxy/README.md) | Passed | 12 | 13.1 ms | 16.1 ms | $0 | Local routing and redaction fixture |
-| [Voice & Messaging Triage](packages/04-voice-triage-copilot/README.md) | Passed | 12 | 65.9 ms | 73.3 ms | $0 | CRM lookup and WebSocket handoff |
-| [Sandboxed QA Agent](packages/05-sandbox-qa-agent/README.md) | Passed | 12 | 245.4 ms | 251.7 ms | $0 | Fixed suite and denied diff |
-| [Spatial Cloud Brain](packages/06-spatial-cloud-brain/README.md) | Passed | 12 | 482.6 ms | 683.8 ms | $0 | Per-device deduplication and cursor sync |
+| [Billing Action Gateway](packages/01-mcp-billing-gateway/README.md) | Passed | 100 | 10.2 ms | 1038.5 ms | $0 | Lease fencing and provider-key replay |
+| [Revenue & Ops Engine](packages/02-revenue-ops-engine/README.md) | Passed | 30 | 21.9 ms | 35.3 ms | $0 | Reviewed digest and bounded attempts |
+| [LLM Eval Proxy](packages/03-llm-eval-proxy/README.md) | Passed | 12 | 22.1 ms | 27.8 ms | $0 | Local routing and redaction fixture |
+| [Voice & Messaging Triage](packages/04-voice-triage-copilot/README.md) | Passed | 12 | 97.8 ms | 226.8 ms | $0 | CRM lookup and WebSocket handoff |
+| [Sandboxed QA Agent](packages/05-sandbox-qa-agent/README.md) | Passed | 12 | 378.5 ms | 403.2 ms | $0 | Fixed suite and denied diff |
+| [Spatial Cloud Brain](packages/06-spatial-cloud-brain/README.md) | Passed | 12 | 502.6 ms | 603.5 ms | $0 | Per-device deduplication and cursor sync |
 
-All six suites made zero paid API calls. The proxy row uses a fixture response. The cost of hosting these services is unpriced.
+All six suites made zero paid API calls. This table describes the original local suites: the proxy row uses a fixture response. The ARM results below exercise live local inference, audio, repository execution and concurrent client sync. Hosting cost is unpriced.
 
 ## Verified on Oracle ARM and Phase 2 scope
 
@@ -43,7 +44,9 @@ The test database uses the native binary pinned in the billing package. Compose 
 
 The six-project Compose smoke test passed on Oracle ARM with PostgreSQL 16.16. The authenticated deployment also passed a synthetic credit, replay, tenant denial, service approval denial, inference denial, triage and spatial replay checks. [VM smoke results](artifacts/oracle-arm-smoke.txt) · [Replay script](bench/arm-smoke.sh)
 
-Provider failover, model latency, Qdrant retrieval, microphone audio/STT/TTS, arbitrary-repository execution, signed PR posting and Unreal device integration need separate verification. The QA endpoint only executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. Checkout execution and a Docker daemon socket are deliberately absent. No VM provisioning, cloud deployment or paid calls are part of the test runner.
+New ARM checks: [10 live local-model prompts](artifacts/live-inference-eval.json) (10 schema-valid, 7 exact matches, 2,279.8 ms p95); [authenticated model draft into a reviewed billing workflow](bench/secure_smoke.py); [synthetic speech through local STT, CRM routing and TTS](artifacts/voice-demo.json); [disposable QA container](artifacts/qa-run.json); and [two-client spatial cursor sync](artifacts/spatial-client-sync.json) (40 events). [Audio demo](artifacts/voice-demo.mp4). These are separate from the original six-suite latency table.
+
+Cloud-provider failover, Qdrant retrieval, real microphone/telephony, arbitrary project dependency installation, signed PR posting and Unreal device integration remain unverified. The QA HTTP endpoint still executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. The separate operator CLI runner accepts a local checkout or public GitHub URL and executes pytest in a network-isolated container using the host Docker daemon.
 
 
 ## Local Compose startup
@@ -80,25 +83,25 @@ The billing benchmark waits through an actual 30-second lease. The runner then t
 | --- | --- | --- |
 | Billing | PostgreSQL, FastAPI | Approval-bound SQL state machine, HTTP tool adapter, sandbox and contention harness |
 | Revenue ops | Node, PostgreSQL, PGlite | Durable steps, human decision, lease fencing and bounded recovery |
-| Eval proxy | LiteLLM, Ollama | OpenAI-style text request validation, redaction, output cap and local/public routing policy |
-| Triage | FastAPI WebSockets, PostgreSQL | Transcript routing, contact lookup and credit-review handoff |
-| QA | Python, Docker | Fixed-suite execution, diff screening and digest-linked evidence |
+| Eval proxy | LiteLLM, Ollama | OpenAI-style text request validation, redaction, output cap, local-model eval and routing policy |
+| Triage | FastAPI WebSockets, PostgreSQL, whisper.cpp, Kokoro | Audio and transcript routing, contact lookup and credit-review handoff |
+| QA | Python, Docker | Fixed-suite API, diff screening, digest-linked evidence and operator container runner |
 | Spatial | FastAPI, PostgreSQL | Per-device event ordering, same-ID conflict detection and cursor sync |
 
-LiteLLM handles provider fallback. The public profile has not been exercised with provider credentials. Optional Compose profiles expose n8n (`workflow-ui`), LiveKit Server (`voice`) and an OpenTelemetry collector (`observability`). These are integration points. The revenue workflow runs in Node, the WebSocket service receives text transcripts, and the APIs have no automatic OTLP instrumentation. Upstream images retain their own licenses. In particular, n8n's community distribution uses its Sustainable Use License. [LiteLLM fallback configuration](https://docs.litellm.ai/docs/proxy/reliability) · [LiveKit Server](https://github.com/livekit/livekit) · [n8n license](https://docs.n8n.io/sustainable-use-license/)
+LiteLLM handles provider fallback. The public profile has not been exercised with provider credentials. The voice profile runs whisper.cpp; the ARM audio demo connects to an existing Kokoro service on the private Omni network using `compose.voice-omni.yml`. Optional profiles also expose n8n (`workflow-ui`), LiveKit Server (`voice`) and an OpenTelemetry collector (`observability`). These are integration points; no live LiveKit media session or automatic OTLP instrumentation is claimed. Upstream images retain their own licenses. In particular, n8n's community distribution uses its Sustainable Use License. [LiteLLM fallback configuration](https://docs.litellm.ai/docs/proxy/reliability) · [LiveKit Server](https://github.com/livekit/livekit) · [n8n license](https://docs.n8n.io/sustainable-use-license/)
 
 ## Live deployment
 
 [Open the public portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) for all six project pages and timestamped health reports. The public route serves static files through Caddy. The six service APIs stay on the VM's private interfaces.
 
-The Oracle deployment uses docker-compose.yml together with compose.production.yml, which enables the unless-stopped restart policy. The public-portfolio directory holds the static site. On this VM the ubuntu crontab runs bench/portfolio-status.py once per minute from its deployed copy, writing the six Docker health states to the static site's status.json.
+The Oracle deployment uses docker-compose.yml, compose.production.yml and compose.voice-omni.yml. The last file attaches triage to the existing private Kokoro network. The public-portfolio directory holds the static site. On this VM the ubuntu crontab runs bench/portfolio-status.py once per minute from its deployed copy, writing the six Docker health states to the static site's status.json.
 
 
-## Local authentication changes
+## Authentication boundary
 
 The billing tool adapter and revenue HTTP server now require HS256 bearer tokens. The billing boundary checks issuer, audience, expiry, tenant and tool scope. Approval identity comes from the signed subject. Revenue review forwards the human's token for the approval step. Other billing calls use short-lived service tokens minted with billing:read and billing:issue. Rate limits are per principal and route within each process.
 
-These changes are verified by `python bench/auth_checks.py` for billing authorization. The deployed Oracle stack still runs the previous version. Full authenticated cross-service integration, token rotation and image scanning remain pending. The service token must match the workflow tenant and have billing:read and billing:issue. A service token cannot approve. If a worker loses its approval token before binding, a reviewer must authenticate again. Shared HS256 signing keys permit any holder to mint tokens. Use an independent issuer and asymmetric verification for production.
+These checks passed in `python bench/auth_checks.py` and an authenticated ARM cross-service workflow. The service token must match the workflow tenant and have billing:read and billing:issue. A service token cannot approve. If a worker loses its approval token before binding, a reviewer must authenticate again. Shared HS256 signing keys permit any holder to mint tokens. Use an independent issuer and asymmetric verification for production.
 
 Bootstrap creates GATEWAY_JWT_SECRET. Use bench/mint_token.py with the exported secret to issue local test tokens for a tenant and the required scopes. The revenue engine mints short-lived, scoped service tokens for billing calls. The triage, spatial, inference and QA APIs use the same verification module. Spatial device IDs must match the token tenant_id. The shared signing key grants token-minting authority to its holders. Use an independent issuer and asymmetric verification for production.
 
@@ -114,4 +117,4 @@ Bootstrap creates GATEWAY_JWT_SECRET. Use bench/mint_token.py with the exported 
 | Dependency audit | pip-audit and npm audit reported no known vulnerabilities after updating PyJWT |
 | Container vulnerability scan | [Trivy results](artifacts/trivy-summary.json) contain HIGH findings. Rebuilt application images have zero reported CRITICAL findings. |
 
-The scan covers the seven custom application images. Third-party infrastructure images require separate scanning. Some HIGH findings have fixes available. Review the summary and rebuild when patched base images or dependencies become available. The shared HS256 secret and per-process limits suit this local deployment. Production multi-tenant use needs an independent issuer, key rotation, resource-level authorization and a shared rate limiter.
+The scan covers the seven custom application images plus whisper.cpp and the QA runner. Third-party infrastructure images require separate scanning. Remaining Debian HIGH findings in the Python service images have no fixed version in the current Trivy database. Review the summary as new fixes appear. The shared HS256 secret and per-process limits suit this local deployment. Production multi-tenant use needs an independent issuer, key rotation, resource-level authorization and a shared rate limiter.

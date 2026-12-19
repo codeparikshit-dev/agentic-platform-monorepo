@@ -1,4 +1,4 @@
-# Sandboxed QA scaffold
+# Sandboxed QA agent
 
 ## Can a proposed diff choose what runs on the host?
 
@@ -8,4 +8,6 @@ POST /review accepts a diff string as data, checks paths and private-key markers
 
 Run `python bench/run_all.py` from the root. The local suite checks evidence and a denied .env change. [Results](../../artifacts/portfolio-bench.json)
 
-**Phase 2:** separate ephemeral per-job containers, verified checkout artifacts and permission-scoped PR reporting. Container isolation settings have not been tested on this host.
+The [repository runner](run_repo.py) accepts a local checkout or a public GitHub URL, then launches a disposable pytest container with no network, a read-only checkout, dropped capabilities, and CPU, memory and process limits. A [local fixture run](../../artifacts/qa-run.json) passed on Oracle ARM.
+
+**Phase 2:** a protected remote job API, repository-specific dependency installation and permission-scoped PR reporting. The container uses the host's Docker daemon through the CLI and is intended for an operator running trusted portfolio checks.

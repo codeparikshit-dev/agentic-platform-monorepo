@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-19T11:17:17Z",
+  "trials": [
+    {
+      "expected": "READY",
+      "output": "READY.",
+      "schema_valid": true,
+      "exact_match": false,
+      "latency_ms": 2279.8,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 36,
+        "total_tokens": 39
+      },
+      "route": "local"
+    },
+    {
+      "expected": "ACCEPT",
+      "output": "ACCEPT",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 125.03,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 36,
+        "total_tokens": 38
+      },
+      "route": "local"
+    },
+    {
+      "expected": "DENY",
+      "output": "DENY",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 157.04,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 37,
+        "total_tokens": 40
+      },
+      "route": "local"
+    },
+    {
+      "expected": "REVIEW",
+      "output": "REVIEW",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 139.74,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 36,
+        "total_tokens": 39
+      },
+      "route": "local"
+    },
+    {
+      "expected": "RETRY",
+      "output": "RETRY",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 145.38,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 37,
+        "total_tokens": 40
+      },
+      "route": "local"
+    },
+    {
+      "expected": "STOP",
+      "output": "STOP",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 126.87,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 36,
+        "total_tokens": 38
+      },
+      "route": "local"
+    },
+    {
+      "expected": "START",
+      "output": "START\nStart answering questions about me.",
+      "schema_valid": true,
+      "exact_match": false,
+      "latency_ms": 246.9,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 36,
+        "total_tokens": 45
+      },
+      "route": "local"
+    },
+    {
+      "expected": "APPROVED",
+      "output": "_APPROVED.",
+      "schema_valid": true,
+      "exact_match": false,
+      "latency_ms": 166.87,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 37,
+        "total_tokens": 41
+      },
+      "route": "local"
+    },
+    {
+      "expected": "PENDING",
+      "output": "PENDING",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 151.75,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 37,
+        "total_tokens": 40
+      },
+      "route": "local"
+    },
+    {
+      "expected": "DONE",
+      "output": "DONE",
+      "schema_valid": true,
+      "exact_match": true,
+      "latency_ms": 125.78,
+      "model": "local",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 36,
+        "total_tokens": 38
+      },
+      "route": "local"
+    }
+  ],
+  "valid": 10,
+  "exact_matches": 7,
+  "p95_ms": 2279.8,
+  "paid_api_calls": 0
+}

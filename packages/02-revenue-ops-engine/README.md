@@ -35,11 +35,13 @@ Set DATABASE_URL to a PostgreSQL database for this engine and GATEWAY_URL to the
 
 Replace the sample tenant and invoice with a matching pair in the gateway database. Each tick performs at most one tool call. The status command shows the current state, due time and receipt. Supply reject in the review command to close the workflow without a mutation.
 
+The HTTP service also exposes an authenticated `/draft` step. It sends the workflow context through the private inference proxy to the local model, stores a short reviewer note, and leaves the workflow awaiting a separate human approval. The [ARM smoke test](../../bench/secure_smoke.py) exercised drafting, approval, credit issuance, replay and tenant denial end to end.
+
 ## Verified and Phase 2
 
 The monorepo adds server.mjs and a separate [loopback HTTP test](../../bench/http_workflow.py) for the Node service, Python SQL adapter and durable sandbox. The original scaffold test and benchmark below still use PGlite.
 
-The test uses PGlite and an in-process gateway fixture. A reconstructed worker uses the original workflow state and receives the fixture's original credit receipt. The deterministic path has a zero-token budget and makes no model calls. Infrastructure cost is unpriced.
+The package regression test uses PGlite and an in-process gateway fixture. A reconstructed worker uses the original workflow state and receives the fixture's original credit receipt. The deterministic path has a zero-token budget; the separate `/draft` step makes a capped local model call. Infrastructure cost is unpriced.
 
-The scaffold contains a PostgreSQL CLI and HTTP tool adapter for the supplied Python gateway contract. Live integration with that service, authenticated approval, separate planner and executor agents, nonzero token reservations for model calls, automated scheduling, and multi-session testing remain Phase 2. This scaffold is intended for trusted local development.
+The PostgreSQL HTTP service is deployed on Oracle ARM and calls the authenticated Python billing gateway. Automated scheduling, a multi-agent planner/executor split, model-token budget accounting across workflows, and multi-session revenue contention testing remain Phase 2. The model draft is advisory and cannot approve a billing action.
 

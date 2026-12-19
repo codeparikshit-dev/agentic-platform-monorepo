@@ -13,7 +13,7 @@ class Message(BaseModel):
     content:str=Field(max_length=8000)
 class Request(BaseModel):
     messages:list[Message]=Field(min_length=1,max_length=8)
-    model:Literal["local","public-free"]="local"
+    model:Literal["local","fallback-demo","public-free"]="local"
     max_tokens:int=Field(default=128,ge=1,le=512)
 
 def redact(text):
