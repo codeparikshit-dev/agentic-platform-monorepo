@@ -1,0 +1,7 @@
+# Enterprise Identity Plane for Agent Tools
+
+This private lab issuer signs short-lived, audience-bound Ed25519 JWTs and publishes an EdDSA JWKS. It stores signing keys, revocations, and issue/rotation/revocation audit events in a dedicated PostgreSQL schema. Admin issuance and rotation require a separately generated secret. The `billing-identity` Compose replica verifies the signature, issuer, audience, expiry, scope, tenant, and live revocation state before invoking the existing billing SQL contract. The original billing service is unchanged and remains bound to its private port.
+
+Run `python bench/install_depth.py --project <project>`, then `docker compose --profile identity-lab up -d --build --wait identity billing-identity`, then `python bench/depth_smoke.py`. The smoke tests an approved credit and replay, cross-tenant denial, service approval denial, rotation overlap, revoked-token denial and expired-token denial. It writes no JWTs or admin secret to the artifact.
+
+This is an issuer and verifier lab, **not** a full OAuth 2.1 or OIDC authorization server. It has no user login, consent, client registration, refresh tokens, discovery document, or standard token endpoint. The admin secret is a powerful minting credential. Private seeds currently live in a restricted database schema, not a KMS/HSM. The billing verifier checks revocation online on every request and fails closed if the issuer is unreachable; multi-replica caching and issuer availability need further work. Keep all ports bound to loopback.

@@ -50,6 +50,16 @@ All six suites made zero paid API calls. This table describes the original local
 
 The optional `advanced` Compose profile starts the firewall and replay APIs on loopback ports 8008 and 8010. For an existing PostgreSQL volume, run `python bench/install_advanced.py --project <compose-project>` to install their dedicated roles and schemas. The RAG and CI benchmarks reuse private Ollama and Qdrant; they make no paid API calls. The five new projects do not change the original six-suite latency table.
 
+## Three depth projects (in progress)
+
+| Project | Executable proof | Verification boundary |
+| --- | --- | --- |
+| [Reliability incident lab](packages/12-reliability-lab/README.md) | [Deterministic provider and database drill](artifacts/reliability-drill.json) | Isolated simulator; no live alert or restore claim |
+| [Human-reviewed evaluation platform](packages/13-feedback-eval/README.md) | [Compose API smoke](artifacts/depth-smoke.json) | Synthetic fixture identities; human review pending |
+| [Agent-tool identity plane](packages/14-identity-plane/README.md) | [Compose API smoke](artifacts/depth-smoke.json) | Private Ed25519 issuer lab; not full OAuth/OIDC |
+
+For an existing Compose volume, run `python bench/install_depth.py --project <compose-project>` and enable the `identity-lab` and `evaluation` profiles. Then run `python bench/depth_smoke.py` from the VM checkout. The new APIs use loopback ports 8013–8015. Identity signing keys are stored in PostgreSQL and a separate admin secret stays in `.env`. The existing billing endpoint keeps its previous authentication mode; `billing-identity` is an isolated verifier replica.
+
 ## Verified on Oracle ARM and Phase 2 scope
 
 The test database uses the native binary pinned in the billing package. Compose targets PostgreSQL 16 with distinct service logins and per-schema grants. The loopback HTTP workflow runs with separate billing, revenue and sandbox credentials and checks that the revenue role cannot read the billing ledger. The other route fixtures use disposable database-owner credentials. The APIs bind to private interfaces. JWT scopes protect the six APIs, with CRM lookup bound to the triage token's tenant and device IDs bound to the spatial token's tenant_id. The shared signing secret grants minting authority to every holder. The billing adapter implements the supplied tools/call contract. Full MCP negotiation and OAuth are pending.
