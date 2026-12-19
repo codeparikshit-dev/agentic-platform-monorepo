@@ -46,3 +46,5 @@ python3 ops/scan-images.py --trivy /path/to/trivy --gate --output ~/release-imag
 ```
 
 Run the last two commands after the rollout. The scanner exits unsuccessfully for missing evidence, critical findings or high findings with a published fix. High findings with no published fix remain in the report. When a tag has moved, --reuse-unavailable permits only a previously scanned matching image ID less than 24 hours old. Review the cached flag and scan time. Reports belong outside the public site.
+
+The production profile expects the configured Ollama model to exist in the persistent volume. For a new volume, start Ollama alone and pull the configured model before bringing up the full production stack. Compose waits for the model to be present and for LiteLLM to respond. The proxy health check also requires LiteLLM. These checks do not generate text. Use the authenticated workflow to test generation.
