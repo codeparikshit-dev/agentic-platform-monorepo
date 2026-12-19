@@ -26,10 +26,13 @@ fi
 
 compose=(docker compose -p "$project" -f docker-compose.yml -f compose.production.yml -f compose.voice-omni.yml)
 services=(postgres ollama litellm qdrant sandbox billing revenue proxy triage qa spatial whisper firewall replay identity billing-identity evaluation)
+rollout_started=false
 rollback() {
   echo "Deployment failed; restoring $previous" >&2
   git reset --hard "$previous" >/dev/null
-  "${compose[@]}" up -d --build --wait "${services[@]}" || true
+  if [[ "$rollout_started" == true ]]; then
+    "${compose[@]}" up -d --build --wait "${services[@]}" || true
+  fi
 }
 trap rollback ERR
 
@@ -41,6 +44,8 @@ if [[ "$target" != "$previous" ]]; then
   git merge --ff-only --quiet FETCH_HEAD
   "${compose[@]}" config --quiet
   if [[ -n "$runtime_changes" ]]; then
+    bash "$root/ops/backup-db.sh"
+    rollout_started=true
     "${compose[@]}" up -d --build --wait "${services[@]}"
   else
     echo "No Compose runtime changes; keeping healthy containers"
