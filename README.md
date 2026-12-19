@@ -46,7 +46,7 @@ All six suites made zero paid API calls. This table describes the original local
 | [Prompt-injection & tool firewall](packages/08-tool-firewall/README.md) | [50/50 template attacks blocked, 0/30 benign blocked](artifacts/firewall-redteam.json); [authenticated billing replay](artifacts/firewall-e2e.json) | Hand-authored rules; private API and dedicated DB role |
 | [QLoRA tool-calling SLM](packages/09-qlora-tool-slm/README.md) | 200/50 synthetic split, strict validator and [CPU base-model diagnostic](artifacts/qlora-base-cpu.json); [Colab notebook](packages/09-qlora-tool-slm/colab.ipynb) prepared | Same-GPU adapter training and before/after result pending |
 | [Workflow time-travel debugger](packages/10-time-travel-replay/README.md) | [Step-4 fault and fork](artifacts/replay-bench.json): 1 call each to steps 1–3, same credit receipt; [API test](artifacts/replay-api.json) | Append-only Postgres ledger; private API |
-| [Prompt/model CI gate](packages/11-prompt-model-ci/README.md) | [Local main/candidate report](artifacts/prompt-ci-report.json) and [broken-prompt failure](artifacts/prompt-ci-broken.json) | GitHub Actions PR run and required-check setting pending |
+| [Prompt/model CI gate](packages/11-prompt-model-ci/README.md) | [Local comparison](artifacts/prompt-ci-report.json), [broken-prompt report](artifacts/prompt-ci-broken.json), and [failed GitHub PR check](https://github.com/codeparikshit-dev/agentic-platform-monorepo/pull/1) | `regression` is required on `main`; 12 synthetic cases |
 
 The optional `advanced` Compose profile starts the firewall and replay APIs on loopback ports 8008 and 8010. For an existing PostgreSQL volume, run `python bench/install_advanced.py --project <compose-project>` to install their dedicated roles and schemas. The RAG and CI benchmarks reuse private Ollama and Qdrant; they make no paid API calls. The five new projects do not change the original six-suite latency table.
 
@@ -60,7 +60,7 @@ New ARM checks: [10 exact-word prompts](artifacts/live-inference-eval.json) (7 e
 
 The [one-command ARM replay](bench/arm_live_all.py) passed all six live checks and wrote a [timestamped summary](artifacts/arm-live-summary.json). From the private VM checkout, run `../voice-env/bin/python bench/arm_live_all.py`. It needs the local Ollama model, Docker, ffmpeg and the existing private Kokoro service. The command makes no paid API calls; infrastructure cost is unpriced.
 
-Cloud-provider failover, Qdrant retrieval, real microphone/telephony, arbitrary project dependency installation, signed PR posting and Unreal device integration remain unverified. The QA HTTP endpoint still executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. The separate operator CLI runner accepts a local checkout or public GitHub URL and executes pytest in a network-isolated container using the host Docker daemon.
+Cloud-provider failover, retrieval inside the original inference proxy, real microphone/telephony, arbitrary project dependency installation, signed PR posting and Unreal device integration remain unverified. The separate hybrid RAG project does exercise Qdrant retrieval on synthetic documents. The QA HTTP endpoint still executes its shipped fixture. Its Compose service has a read-only filesystem, dropped capabilities and an internal network. The separate operator CLI runner accepts a local checkout or public GitHub URL and executes pytest in a network-isolated container using the host Docker daemon.
 
 
 ## Local Compose startup
