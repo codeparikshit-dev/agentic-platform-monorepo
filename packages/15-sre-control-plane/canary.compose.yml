@@ -1,0 +1,21 @@
+services:
+  billing-canary:
+    build: {context: ., args: {PACKAGE: 01-mcp-billing-gateway}}
+    command: [uvicorn,app:app,--host,"0.0.0.0",--port,"8000"]
+    user: "65532:65532"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    ports: ["127.0.0.1:8016:8000"]
+    depends_on: {postgres: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://billing:${BILLING_PASSWORD:?Run bootstrap.py}@postgres:5432/platform
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:?Run bootstrap.py}
+      SANDBOX_URL: http://sandbox:8000
+      SRE_FAULT_MODE: ${SRE_FAULT_MODE:-preview-503}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

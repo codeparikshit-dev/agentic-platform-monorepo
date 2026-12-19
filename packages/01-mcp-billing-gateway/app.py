@@ -1,5 +1,6 @@
 """Local JSON-RPC tool adapter for the verified SQL contract."""
 import os
+import time
 from uuid import UUID
 import httpx
 import psycopg
@@ -27,6 +28,12 @@ def tool(body: dict, request: Request):
         raise HTTPException(400, "Unknown tool")
     principal = authenticate(request, roles[name])
     limit(principal, name)
+    if name == "billing.preview_credit":
+        # Canary-only fault switch. Stable deployments leave this unset.
+        if os.getenv("SRE_FAULT_MODE") == "preview-503":
+            raise HTTPException(503, "Canary preview fault")
+        if os.getenv("SRE_FAULT_MODE") == "preview-slow":
+            time.sleep(.25)
     try:
         if body.get("method") != "tools/call":
             raise ValueError("expected tools/call")
