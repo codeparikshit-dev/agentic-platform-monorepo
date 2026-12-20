@@ -1,5 +1,5 @@
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {route} from './ride.js'
+import {steering} from './steering.js'
 import {dressWorld} from './dress-world.js';
 import * as T from 'three';
 export function createWorld(host, onNearby) {
@@ -94,40 +94,26 @@ export function createWorld(host, onNearby) {
  const blocked=(x,z)=>Math.abs(x)>90||z< -70||z>65||
  (z> -36&&z< -12&&![-55,0,55].some(a=>Math.abs(a-x)<4.85))||
  solids.some(o=>Math.abs(x-o.x)<o.w&&Math.abs(z-o.z)<o.d)
- let intro=true,path=[],destination=-1,lastTime=performance.now(),angle=0
+ const tilt=steering()
+ let intro=true,lastTime=performance.now(),angle=0
  const look=new T.Vector3(),help=document.getElementById('help')
  function drive(){
  intro=false
  document.body.classList.add('playing')
  help.textContent='WASD / ARROWS TO DRIVE · DRAG TO LOOK · SPACE TO BRAKE'
  }
- function ride(i){
- drive()
- path=route([bike.position.x,bike.position.z],points[i],blocked)
- destination=i
- if(!path.length){help.textContent='Move into the street to start a ride';return}
- help.textContent='GUIDED RIDE　 /　 STEER TO TAKE CONTROL'
- }
  function frame(now){
  requestAnimationFrame(frame)
  const dt=Math.min((now-lastTime)/1000,.08)
  lastTime=now
  if(document.hidden)return
- if(keys.size&&!paused&&(intro||path.length)){path=[];drive()}
- let turn=0,arrived=false
+ if(keys.size&&!paused&&intro)drive()
+ let turn=0
  const pos=bike.position
- if(!paused&&path.length){
- const dx=path[0][0]-pos.x,dz=path[0][1]-pos.z,d=Math.hypot(dx,dz)
- const delta=Math.atan2(Math.sin(Math.atan2(dz,dx)-heading),Math.cos(Math.atan2(dz,dx)-heading))
- turn=T.MathUtils.clamp(delta*3,-1,1)
- heading+=T.MathUtils.clamp(delta,-dt*3,dt*3)
- speed=T.MathUtils.damp(speed,Math.abs(delta)>.24?0:Math.min(10,d*2),5,dt)
- if(Math.abs(delta)<.24&&d>0){const step=Math.min(d,speed*dt);pos.x+=dx*step/d;pos.z+=dz*step/d}
- if(d<.13){path.shift();if(!path.length){arrived=true;speed=0}}
- }else if(!paused){
+ if(!paused){
  const gas=Number(keys.has('w'))-Number(keys.has('s'))
  speed=T.MathUtils.damp(speed,keys.has('brake')?0:gas*13,keys.has('brake')?12:4,dt)
- turn=Number(keys.has('d'))-Number(keys.has('a'))
+ turn=Number(keys.has('d'))-Number(keys.has('a')) || (Math.abs(speed)>.1 ? tilt.read() : 0)
  heading+=turn*dt*1.8*(speed<-.1?-1:1)
  const nx=pos.x+Math.cos(heading)*speed*dt,nz=pos.z+Math.sin(heading)*speed*dt
  if(!blocked(nx,nz))pos.set(nx,0,nz)
@@ -160,10 +146,10 @@ export function createWorld(host, onNearby) {
  look.lerp(intro?new T.Vector3(-62,mobile?4.7:3.2,mobile?-2:-7):new T.Vector3(pos.x+Math.cos(angle)*3,1.8,pos.z+Math.sin(angle)*3),blend)
  camera.lookAt(look)
  let n=points.findIndex(([x,z])=>Math.hypot(pos.x-x,pos.z-z)<6)
- if(n!==near||arrived){
+ if(n!==near){
  near=n
  if(n>=0)visited.add(n)
- onNearby(n,arrived)
+ onNearby(n)
  document.getElementById('discoveries').textContent=visited.size+' / 6 found'
  }
  airship.position.set(Math.sin(now*.000025)*60,36,-57)
@@ -175,7 +161,6 @@ export function createWorld(host, onNearby) {
  ctx.fillStyle='#62586c'
  for(const z of [-44,0,36])ctx.fillRect(0,z+67,180,6)
  for(const x of [-55,0,55])ctx.fillRect(x+87,23,6,90)
- if(path.length){ctx.beginPath();ctx.moveTo(pos.x+90,pos.z+70);path.forEach(([x,z])=>ctx.lineTo(x+90,z+70));ctx.strokeStyle='#fff';ctx.stroke()}
  points.forEach(([x,z],i)=>{
  ctx.fillStyle=visited.has(i)?'#94e6ce':'#ffc58a';ctx.beginPath();ctx.arc(x+90,z+70,7,0,7);ctx.fill()
  ctx.fillStyle='#271931';ctx.textAlign='center';ctx.font='bold 10px Arial';ctx.fillText(i+1,x+90,z+73)
@@ -187,7 +172,7 @@ export function createWorld(host, onNearby) {
  camera.position.set(innerWidth<700?-76:-74,4,innerWidth<700?5:4);look.set(-62,innerWidth<700?4.7:3.2,innerWidth<700?-2:-7)
  requestAnimationFrame(frame)
  addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()})
- return {drive,ride,pick(x,z,open){const i=points.findIndex(([a,b])=>Math.hypot(a+90-x,b+70-z)<10);if(i>=0)open(i)},
+ return {drive,enableTilt:tilt.enable,pick(x,z,open){const i=points.findIndex(([a,b])=>Math.hypot(a+90-x,b+70-z)<10);if(i>=0)open(i)},
  pause(v){paused=v;clear();speed=0},
- reset(){path=[];intro=true;document.body.classList.remove('playing');help.textContent='RIVERSIDE　 /　 INTERACTIVE PORTFOLIO';bike.position.set(-65,0,0);heading=orbit=speed=0;clear()}}
+ reset(){tilt.stop();intro=true;document.body.classList.remove('playing');help.textContent='RIVERSIDE　 /　 INTERACTIVE PORTFOLIO';bike.position.set(-65,0,0);heading=orbit=speed=0;clear()}}
 }

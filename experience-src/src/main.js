@@ -19,9 +19,8 @@ function display(html){
 }
 function project(i){
  const p=projects[i]
- display('<small>'+p.kind+'</small><h2>'+p.name+'</h2><p>'+p.description+'</p><strong>'+p.metric+'</strong><nav><a id="case-link" href="../'+p.case+'">Case study ↗</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/'+p.source+'">Source ↗</a><button id="all">All projects</button></nav>'+(world?'<button class="primary" id="go">'+(near===i?'Continue ride →':'Ride here →')+'</button>':''))
+ display('<small>'+p.kind+'</small><h2>'+p.name+'</h2><p>'+p.description+'</p><strong>'+p.metric+'</strong><nav><a id="case-link" href="../'+p.case+'">Case study ↗</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/'+p.source+'">Source ↗</a><button id="all">All projects</button></nav>')
  $('all').onclick=index
- if(world)$('go').onclick=()=>{panel.close();world.ride(near===i?(i+1)%6:i)}
 }
 function index(){
  display('<small>PARIKSHIT BANJARE</small><h2>Selected work</h2>'+(world?'<canvas id="atlas" width="180" height="140" aria-label="Choose a numbered destination"></canvas>':'')+projects.map((p,i)=>'<button class="row" data-i="'+i+'">0'+(i+1)+'　'+p.name+'<span>→</span></button>').join('')+'<nav><a href="../advanced.html">14 labs ↗</a><a href="https://parikshit-omni.duckdns.org/products/">Product studio ↗</a><a href="../">Full portfolio ↗</a></nav>')
@@ -40,13 +39,12 @@ panel.onclose=()=>world?.pause(false)
 $('interact').onclick=()=>project(near)
 document.addEventListener('keydown',e=>{if(!panel.open&&near>=0&&e.key.toLowerCase()==='e')project(near)})
 try{
- world=createWorld($('scene'),(i,arrived)=>{
+ world=createWorld($('scene'),i=>{
  near=i
  $('interact').hidden=i<0
  if(i>=0)$('interact').textContent='Explore '+projects[i].name+' ↗'
- if(arrived)project(i)
  })
- $('tour').onclick=()=>world.ride(0)
+ $('tilt').onclick=()=>{world.drive();world.enableTilt()}
  $('free').onclick=()=>world.drive()
  $('reset').onclick=()=>world.reset()
-}catch(e){console.error(e);$('tour').onclick=$('free').onclick=index;$('help').textContent='3D unavailable · Browse projects above'}
+}catch(e){console.error(e);$('tilt').onclick=$('free').onclick=index;$('help').textContent='3D unavailable · Browse projects above'}
