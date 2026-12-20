@@ -1,0 +1,8 @@
+local.sqlite3
+staticfiles/
+.env
+.migration.env
+.release.lock
+__pycache__/
+*.pyc
+artifacts/private-*

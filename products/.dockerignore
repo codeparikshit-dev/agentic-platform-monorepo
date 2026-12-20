@@ -1,0 +1,6 @@
+local.sqlite3
+.env
+.migration.env
+__pycache__
+staticfiles
+artifacts
