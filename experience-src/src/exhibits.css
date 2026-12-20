@@ -1,0 +1,74 @@
+[data-sound] {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-size:12px; padding:9px 12px; border:1px solid #fff4;
+  border-radius:30px; background:#2118318a; color:#fff6e8;
+}
+[data-sound] svg{width:17px;height:17px}
+[data-sound][aria-pressed=true]{color:#ffda9e;border-color:#ffda9e88}
+[data-sound][aria-pressed=true] .slash{display:none}
+dialog [data-sound]{position:absolute;top:14px;right:57px}
+dialog{padding:64px 30px 24px;scrollbar-width:thin;scrollbar-color:#786b82 transparent}
+dialog.showcase {
+  margin:auto 4vw auto auto; width:min(470px,44vw);
+  max-height:94dvh; padding-top:22px;
+  box-shadow:0 20px 80px #16092166;background:#1e182bea;
+  backdrop-filter:blur(26px);border:1px solid #fff3;
+}
+.showcase::backdrop{background:linear-gradient(90deg,#130e2014,#130e2044 50%,#130e20a3);backdrop-filter:none}
+body:has(.showcase[open]) :is(header,footer,.map,.welcome,#guide,#interact,.drive,#sensor,.shade){visibility:hidden}
+#all{font-size:13px;color:#eee4d8;display:block;margin:0 0 30px;min-height:23px}
+#close{font-size:26px;padding:0 6px}
+#panel-title{font-size:clamp(26px,3vw,38px);margin:12px 0 22px;letter-spacing:-.035em}
+#content:has(#demo)>small{color:var(--accent);font-size:10px}
+#demo{padding:18px;background:#130f21aa;border-radius:15px;border:1px solid #fff2}
+.demo-top,.trace{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.demo-top small{color:var(--accent);font-size:9px}
+#again{font-size:12px;color:#ddd4e9}
+.trace{margin:23px 0 16px;position:relative;gap:12px}
+.trace:before{content:'';position:absolute;inset:50% 0 auto;height:1px;background:var(--accent)}
+.trace div{position:relative;flex:1;min-width:0;border:1px solid #fff2;border-radius:10px;background:#30283e;display:grid;text-align:center;gap:7px;padding:13px 1px}
+.trace span{font-size:10px;color:#d6ccde}
+.trace b{font-size:clamp(10px,1vw,13px);color:var(--accent);overflow-wrap:anywhere}
+[data-stage=fault] .trace b{color:#ff9881}
+[data-stage=success] .trace b{color:#88f5cc}
+#outcome{font-size:14px;line-height:1.45;min-height:3em;margin:12px 0}
+#run,#pin {font-size:13px;padding:13px 18px;margin-top:4px}
+#run{background:var(--accent)}
+#run:hover{background:#fff}
+#pin{background:none;color:#fff8ec;border:1px solid #fff6}
+#evidence{margin-top:20px}
+#evidence small{font-size:9px;color:#cac2d3}
+#evidence strong{display:block;margin-top:6px;font-size:15px;color:#fff}
+#evidence nav{justify-content:start;gap:13px;margin:15px 0;font-size:12px;color:var(--accent)}
+#evidence a:hover{text-decoration:underline}
+@media(max-width:760px) and (min-height:541px){
+  dialog.showcase{margin:auto auto 0;width:100%;max-width:100%;max-height:63dvh;border-radius:24px 24px 0 0;padding:18px 20px max(20px,env(safe-area-inset-bottom))}
+  #all{margin-bottom:19px}
+  .showcase::backdrop{background:linear-gradient(transparent 18%,#1b102276 40%)}
+  #panel-title{margin:8px 0 14px}
+  #demo{padding:13px}
+  .trace{margin:13px 0;gap:8px}
+  .trace div{padding:10px 1px}
+  #outcome{font-size:13px}
+  #evidence{margin-top:12px}
+}
+@media(max-width:640px){
+  header [data-sound] span,dialog [data-sound] span{display:none}
+  [data-sound]{padding:9px}
+  header nav{gap:10px}
+  #work{padding:10px 13px}
+}
+@media(max-height:540px){dialog.showcase{width:52vw;margin-right:1vw;padding:20px 14px}dialog [data-sound] span{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .showcase[open]{animation:enter .25s ease-out}
+  .trace b{animation:enter .3s ease-out both}
+  .trace div:nth-child(2) b{animation-delay:.08s}
+  .trace div:nth-child(3) b{animation-delay:.16s}
+  @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+
+.choices{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px}
+#alt{font-size:12px;color:#fff1d9;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+#demo[data-stage=fault] #run{background:#ffb293}
+#demo[data-stage=success] #run{background:#88f5cc}
+@media(max-width:450px){#run{padding:11px 14px}.choices{gap:5px 10px}}

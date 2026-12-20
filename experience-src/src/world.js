@@ -1,9 +1,10 @@
+import {gallery} from './gallery.js'
 import {route} from './directions.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {steering} from './steering.js'
 import {dressWorld} from './dress-world.js';
 import * as T from 'three';
-export function createWorld(host, onNearby) {
+export function createWorld(host, onNearby, open, audio) {
  const scene=new T.Scene();scene.background=new T.Color('#d9a69a');scene.fog=new T.Fog('#d9a69a',28,128);
  const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=0.94;host.appendChild(renderer.domElement);
  const camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,.1,350);
@@ -14,8 +15,6 @@ export function createWorld(host, onNearby) {
  const box=(w,h,d,c,x,y,z,p)=>mesh(new T.BoxGeometry(w,h,d),c,x,y,z,p);
  const cyl=(r,h,c,x,y,z,p)=>mesh(new T.CylinderGeometry(r,r,h,12),c,x,y,z,p);
  const ball=(r,c,x,y,z,p)=>mesh(new T.SphereGeometry(r,12,10),c,x,y,z,p);
- const markers=[]
- function label(text,x,y,z,size=5){const c=document.createElement('canvas');c.width=1024;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#fff1dc';ctx.font='600 48px Arial';ctx.textAlign='center';ctx.fillText(text,512,80);const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthWrite:false}));sp.position.set(x,y,z);sp.scale.set(size,size/8,1);scene.add(sp);markers.push(sp);return sp;}
  box(190,.3,160,'#b78389',0,-.2,0);
  // Two banks, a river and three traversable bridges.
  const water=mesh(new T.PlaneGeometry(190,18),'#729eaa',0,.02,-24);water.rotation.x=-Math.PI/2;water.material= new T.MeshStandardMaterial({color:'#729eaa',metalness:.45,roughness:.25});
@@ -30,7 +29,7 @@ export function createWorld(host, onNearby) {
  box(1.2,2,.1,'#655f61',x,1,z+d/2+.1);const awning=box(w*.65,.14,1.3,i%2?'#886c6e':'#536f70',x,2.6,z+d/2+.5);awning.rotation.x=.12;}
  let bi=0;for(const z of [-58,14,51])for(let x=-80;x<=80;x+=13){if(Math.abs(x)<10||Math.abs(x-55)<10||Math.abs(x+55)<10)continue;building(x,z,9,8+(bi%4)*2.2,8,bi++);}
  function tree(x,z){cyl(.22,2.8,'#75665b',x,1.4,z);for(const [dx,dy,dz,r]of [[0,3.5,0,1.7],[-.8,3,.3,1],[.8,3.2,-.3,1.1]])ball(r,'#943f54',x+dx,dy,z+dz);}
- for(let x=-85;x<90;x+=9){if(x>-41 && Math.abs(x-55)>5 && Math.abs(x)>5)tree(x,-9);tree(x,30);}
+ for(let x=-85;x<90;x+=9){if(x>-41 && Math.abs(x-55)>5 && Math.abs(x)>5)tree(x,-9);if(Math.abs(x+24)>7 && Math.abs(x-26)>7)tree(x,30);}
  for(let x=-85;x<90;x+=12){cyl(.08,4,'#615c60',x,2,6);box(.7,.12,.7,'#615c60',x,4.5,6);box(.45,.6,.45,'#ffe2ac',x,4.1,6).material=new T.MeshBasicMaterial({color:0xffdfa1});box(2,.18,.65,'#8e7567',x, .7,8);for(const dx of [-.8,.8])box(.15,.65,.4,'#625c5c',x+dx,.35,8);}
  // Landmark clock tower, fountain and slow-moving airship.
  cyl(3,2,'#bda890',24,1,23);cyl(2.5,.2,'#8cb5b4',24,2.05,23);cyl(.45,2.5,'#d8c6ab',24,2.7,23);ball(.6,'#c5d6cc',24,4.2,23);
@@ -38,7 +37,6 @@ export function createWorld(host, onNearby) {
  const clock=mesh(new T.CircleGeometry(1.8,32),'#f6dfb8',-24,17,-56.95);box(.12,1.2,.1,'#5b5960',-24,17.4,-56.8);box(1,.1,.1,'#5b5960',-23.6,17,-56.8);
  const airship=new T.Group();scene.add(airship);const hull=ball(3,'#ead9b8',0,0,0,airship);hull.scale.set(3,1,1);box(3,.7,1,'#8a6f61',0,-3,0,airship);
  const points=[[-55,0],[-24,29],[26,29],[55,-44],[0,-44],[68,36]];
- points.forEach(([x,z],i)=>{cyl(1.1,.12,'#e5cc97',x,.15,z);label(['01  BILLING','02  AGENTS','03  INFERENCE','04  VOICE','05  QA LAB','06  SPATIAL'][i],x,6,z,9);});
  // Batch stationary geometry by material to keep the street affordable to draw.
  const batches=new Map()
  for(const m of [...scene.children]){
@@ -56,7 +54,21 @@ export function createWorld(host, onNearby) {
    scene.add(batch)
  }
  airship.visible=false
- const animateWorld=dressWorld(scene,points);
+ const animateWorld=dressWorld(scene)
+ const updateGallery=gallery(scene,points,renderer.domElement,camera,open)
+ let focus=-1,stage='start'
+ const savedCamera=new T.Vector3()
+ function exhibit(i){
+   if(i>=0 && focus<0)savedCamera.copy(camera.position)
+   if(i<0 && focus>=0){
+     camera.clearViewOffset()
+     camera.position.copy(savedCamera)
+     camera.lookAt(look)
+   }
+   focus=i
+   bike.visible=i<0
+   stage='start'
+ }
  const visited=new Set();
  const bike=new T.Group();bike.position.set(-65,0,0);scene.add(bike);const wheels=[];
  for(const x of [-.85,.85]){const w=mesh(new T.TorusGeometry(.4,.12,10,24),'#383c43',x,.5,0,bike);wheels.push(w);cyl(.18,.16,'#c9c3b6',x,.5,0,bike).rotation.x=Math.PI/2;}
@@ -101,7 +113,7 @@ export function createWorld(host, onNearby) {
  function drive(){
  intro=false
  document.body.classList.add('playing')
- help.textContent='WASD / ARROWS TO DRIVE · DRAG TO LOOK · SPACE TO BRAKE'
+ help.textContent='WASD / ARROWS TO DRIVE · TAP A LANDMARK · SPACE TO BRAKE'
  }
  // Navigation only reads the rider position. Steering always comes from the player.
  const guide=document.getElementById('guide')
@@ -170,7 +182,16 @@ export function createWorld(host, onNearby) {
  wheels.forEach(w=>w.rotation.z-=speed*dt/.4)
  if(!drag)orbit=T.MathUtils.damp(orbit,0,2,dt)
  const mobile=innerWidth<700
- markers.forEach(m=>m.visible=!intro)
+ if(focus>=0){
+   const [x,z]=points[focus]
+   const stacked=innerWidth<=760 && innerHeight>540
+   const range=stacked?14:innerWidth<960?10:8
+   const spin=reduced?0:Math.sin(now*.0004)*.09
+   const view=[2.58,3.14,-.1,-.35,2.96,-.24][focus]+spin
+   camera.position.set(x+range*Math.cos(view),4.6,z+range*Math.sin(view))
+   camera.lookAt(x,3.22,z)
+   camera.setViewOffset(innerWidth,innerHeight,stacked?0:Math.min(265,innerWidth*.245),stacked?innerHeight*.314:0,innerWidth,innerHeight)
+ }else{
  const targetAngle=intro?-.74:heading+orbit
  angle+=Math.atan2(Math.sin(targetAngle-angle),Math.cos(targetAngle-angle))*(reduced?1:1-Math.exp(-6*dt))
  const distance=intro?10:7.4
@@ -189,10 +210,11 @@ export function createWorld(host, onNearby) {
  camera.position.lerp(target,blend)
  look.lerp(intro?new T.Vector3(-62,mobile?4.7:3.2,mobile?-2:-7):new T.Vector3(pos.x+Math.cos(angle)*3,1.8,pos.z+Math.sin(angle)*3),blend)
  camera.lookAt(look)
+ }
  let n=points.findIndex(([x,z])=>Math.hypot(pos.x-x,pos.z-z)<6)
  if(n!==near){
  near=n
- if(n>=0)visited.add(n)
+ if(n>=0&&!visited.has(n)){visited.add(n);audio.cue('found',n)}
  onNearby(n)
  document.getElementById('discoveries').textContent=visited.size+' / 6 found'
  }
@@ -211,13 +233,15 @@ export function createWorld(host, onNearby) {
  ctx.fillStyle='#271931';ctx.textAlign='center';ctx.font='bold 10px Arial';ctx.fillText(i+1,x+90,z+73)
  })
  ctx.save();ctx.translate(pos.x+90,pos.z+70);ctx.rotate(heading);ctx.fillStyle='white';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-4,4);ctx.lineTo(-4,-4);ctx.fill();ctx.restore()
+ audio.update(Math.abs(speed),pos.z,keys.has('brake'),paused||intro)
+ updateGallery(now,camera,pos,focus,stage,intro,reduced)
  animateWorld(now,reduced)
  renderer.render(scene,camera)
  }
  camera.position.set(innerWidth<700?-76:-74,4,innerWidth<700?5:4);look.set(-62,innerWidth<700?4.7:3.2,innerWidth<700?-2:-7)
  requestAnimationFrame(frame)
  addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()})
- return {drive,pin,enableTilt:tilt.enable,pick(x,z,open){const i=points.findIndex(([a,b])=>Math.hypot(a+90-x,b+70-z)<10);if(i>=0)open(i)},
+ return {drive,pin,exhibit,stage(kind){stage=kind},enableTilt:tilt.enable,pick(x,z,open){const i=points.findIndex(([a,b])=>Math.hypot(a+90-x,b+70-z)<10);if(i>=0)open(i)},
  pause(v){steer=0;paused=v;clear();speed=0},
  reset(){pin(-1);steer=0;tilt.stop();intro=true;document.body.classList.remove('playing');help.textContent='RIVERSIDE　 /　 INTERACTIVE PORTFOLIO';bike.position.set(-65,0,0);heading=orbit=speed=0;clear()}}
 }
