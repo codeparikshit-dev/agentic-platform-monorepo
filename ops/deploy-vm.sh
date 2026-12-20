@@ -39,9 +39,10 @@ trap rollback ERR
 
 if [[ "$target" != "$previous" ]]; then
   runtime_changes="$(git diff --name-only "$previous" "$target" -- . \
-    ':!README.md' ':!ops/*.md' ':!artifacts' ':!public-portfolio' \
+    ':!README.md' ':!ops/*.md' ':!artifacts' ':!public-portfolio' ':!products' ':!.github' \
     ':!packages/18-k8s-agent-operator' ':!packages/19-gpu-inference-capacity' \
     ':!packages/20-eval-correctness-scale')"
+  product_changes="$(git diff --name-only "$previous" "$target" -- products)"
   git merge --ff-only --quiet FETCH_HEAD
   "${compose[@]}" config --quiet
   python3 ops/check-boundary.py
@@ -51,6 +52,9 @@ if [[ "$target" != "$previous" ]]; then
     "${compose[@]}" up -d --build --wait "${services[@]}"
   else
     echo "No Compose runtime changes; keeping healthy containers"
+  fi
+  if [[ -n "$product_changes" && -f "$root/products/.env" ]]; then
+    bash "$root/products/ops/release.sh"
   fi
 fi
 for name in billing revenue proxy triage qa spatial; do

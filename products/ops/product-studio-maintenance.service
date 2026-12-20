@@ -1,0 +1,9 @@
+[Unit]
+Description=Expire Product Studio sessions and rate-limit buckets
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec product-studio-studio-1 python manage.py maintenance
+TimeoutStartSec=60

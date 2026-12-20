@@ -1,0 +1,32 @@
+services:
+  studio:
+    build: .
+    image: agentic-product-studio:local
+    env_file: .env
+    ports:
+      - "127.0.0.1:8020:8020"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    mem_limit: 384m
+    cpus: 1
+    pids_limit: 100
+    networks:
+      platform:
+      edge:
+        aliases: [product-studio]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8020/products/health/', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  platform:
+    external: true
+    name: portfolio-smoke-y2jmzv_default
+  edge:
+    external: true
+    name: omni-stack_default

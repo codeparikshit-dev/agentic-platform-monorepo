@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-12-20T07:01:09.96796639Z",
+  "release_scope": "Initial account-gated product showcase, not unrestricted customer production",
+  "postgres_tests": {
+    "passed": 24,
+    "seconds": 15.122,
+    "workers_per_race": 12,
+    "last_item_confirmations": 1,
+    "slot_confirmations": 1,
+    "isolated_database": true
+  },
+  "https_smoke": {
+    "checks": [
+      "HTTPS login, secure session and CSRF",
+      "Sandbox checkout and receipt replay",
+      "Workspace task creation and transition",
+      "Appointment reservation",
+      "Application tracker",
+      "Personal ledger",
+      "Runtime database role boundary"
+    ],
+    "http_requests": 14,
+    "roundtrip_ms": [
+      14.73,
+      291.68,
+      48.96,
+      47.56,
+      45.37,
+      20.08,
+      47.82,
+      45.13,
+      22.35,
+      47.47,
+      19.53,
+      45.21,
+      20.37,
+      44.9
+    ],
+    "scope": "synthetic HTTPS workflows; no real payments or external messages"
+  },
+  "image_scan": {
+    "image_id": "sha256:97b3376b001063ec2d72194c74b82b092fb188d3e7e75cae7b2dbe2fac0ddda6",
+    "critical": 0,
+    "high": 51,
+    "fixable_high": 0,
+    "unfixed_high_cves": [
+      "CVE-2025-69720",
+      "CVE-2026-119373",
+      "CVE-2026-119374",
+      "CVE-2026-119379",
+      "CVE-2026-119586",
+      "CVE-2026-154739",
+      "CVE-2026-154740",
+      "CVE-2026-16742",
+      "CVE-2026-54369",
+      "CVE-2026-76642",
+      "CVE-2026-78408",
+      "CVE-2026-78409",
+      "CVE-2026-78410",
+      "CVE-2026-91094",
+      "CVE-2026-9538"
+    ]
+  },
+  "recovery": {
+    "platform_database_restore": "passed; 48 tables restored into a disposable database",
+    "offhost_archive": "DPAPI encryption roundtrip passed on Windows; archive includes studio schema",
+    "full_host_restore": "not verified"
+  },
+  "browser_acceptance": {
+    "observed": [
+      "landing",
+      "login",
+      "commerce",
+      "cart update"
+    ],
+    "pending": [
+      "full mobile visual pass",
+      "two-browser acceptance",
+      "keyboard and screen-reader workflow review"
+    ]
+  },
+  "limits": [
+    "sandbox payments only",
+    "no subscriptions or seller settlement",
+    "messages use manual refresh",
+    "text-only documents; no external share links",
+    "no calendar/email integrations",
+    "illustrative jobs; no AI assessment",
+    "no bank connectors or recurring jobs",
+    "unfixed high image findings",
+    "no blanket production certification"
+  ]
+}

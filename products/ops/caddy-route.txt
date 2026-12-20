@@ -1,0 +1,17 @@
+# Insert before the catch-all n8n handler in the existing HTTPS site.
+redir /products /products/ 308
+handle /products/admin* {
+    respond "Not found" 404
+}
+handle /products/health* {
+    respond "Not found" 404
+}
+handle /products/* {
+    request_body {
+        max_size 1MB
+    }
+    reverse_proxy product-studio:8020 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto https
+    }
+}
