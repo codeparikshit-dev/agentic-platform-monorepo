@@ -2,8 +2,18 @@ import http from 'node:http';
 import pg from 'pg';
 import {createHmac,timingSafeEqual} from 'node:crypto';
 import {Workflow,gateway} from './engine.mjs';
+import {AgentTeam} from './agents.mjs';
 const db=new pg.Pool({connectionString:process.env.DATABASE_URL,options:'-c search_path=revenue_ops'});
 const engine=new Workflow(db,gateway(process.env.GATEWAY_URL));
+const team=new AgentTeam(db,async(role,prompt,max_tokens,authorization)=>{
+  const response=await fetch(process.env.PROXY_URL+'/v1/chat/completions',{
+    method:'POST',headers:{'content-type':'application/json',authorization},redirect:'error',
+    signal:AbortSignal.timeout(30000),body:JSON.stringify({model:'local',max_tokens,
+      response_format:{type:'json_object'},messages:[{role:'user',content:prompt}]})});
+  if(!response.ok) throw Error('Model unavailable');
+  const data=await response.json();
+  return data.choices?.[0]?.message?.content;
+});
 async function principal(req, role) {
   const secret=process.env.GATEWAY_JWT_SECRET??'';
   if(!process.env.VERIFY_URL && secret.length<32) throw Error('Auth not configured');
@@ -59,6 +69,10 @@ http.createServer(async(req,res)=>{
         if(w.tenant!==c.tenant_id){res.writeHead(403).end();return;}
       }
       switch(req.url){
+        case '/agents/run': {
+          if(!c.roles.includes('inference:use')){res.writeHead(403).end();return;}
+          result=await team.run(p.id,c.tenant_id,req.headers.authorization);break;
+        }
         case '/draft': {
           if(!c.roles.includes('inference:use')){res.writeHead(403).end();return;}
           const w=await engine.status(p.id);
