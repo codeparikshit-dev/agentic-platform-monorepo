@@ -7,7 +7,11 @@ flock -n 8 || { echo 'Another product release is running'; exit 1; }
 compose=(docker compose -p product-studio -f compose.yml)
 "${compose[@]}" config --quiet
 previous="$(docker inspect --format '{{.Image}}' product-studio-studio-1 2>/dev/null || true)"
-if [[ -n "$previous" ]]; then docker tag "$previous" agentic-product-studio:rollback; fi
+if [[ -n "$previous" ]] && docker image inspect "$previous" >/dev/null 2>&1; then
+  docker tag "$previous" agentic-product-studio:rollback
+else
+  previous=""
+fi
 "${compose[@]}" build
 python3 ops/scan.py
 # Runtime code rollback never reverses a schema migration. Only additive migrations

@@ -39,7 +39,7 @@ trap rollback ERR
 
 if [[ "$target" != "$previous" ]]; then
   runtime_changes="$(git diff --name-only "$previous" "$target" -- . \
-    ':!README.md' ':!ops/*.md' ':!artifacts' ':!public-portfolio' ':!products' ':!.github' \
+    ':!README.md' ':!ops/*.md' ':!ops/deploy-vm.sh' ':!artifacts' ':!public-portfolio' ':!products' ':!.github' \
     ':!packages/18-k8s-agent-operator' ':!packages/19-gpu-inference-capacity' \
     ':!packages/20-eval-correctness-scale')"
   product_changes="$(git diff --name-only "$previous" "$target" -- products)"
