@@ -1,0 +1,10 @@
+{
+  "workflow_id": "c4eeb775-d113-4542-a6fe-ef0e96755d49",
+  "role_count": 3,
+  "first_model_calls": 3,
+  "replay_model_calls": 0,
+  "agent_side_effects": 0,
+  "approval_required": true,
+  "receipt_replayed": true,
+  "scope": "synthetic private ARM workflow; local model"
+}
