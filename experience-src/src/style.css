@@ -15,3 +15,10 @@ body:not(.touch) #free{background:#ffcf97;color:#291831;font-weight:bold}
 .touch .drive button:nth-child(3){margin-left:auto}
 .touch.playing footer{bottom:16%}.touch.playing #help{display:none}
 @media(max-height:540px){.touch.playing #sensor{top:21%}.touch.playing footer{bottom:24%}}
+
+#guide:not([hidden]){position:fixed;display:flex;align-items:center;gap:14px;left:50%;transform:translateX(-50%);top:13%;background:#211b30eb;padding:10px 15px;border:1px solid #fff3;border-radius:18px;max-width:92vw}
+#bearing{font-size:27px;color:#ffcf97}#remaining{display:block;font-size:12px;color:#ffcf97;margin-top:3px}
+#cancel{font-size:24px;padding:4px 8px}#goal{font-size:13px}
+.touch #guide:not([hidden]){top:21%;width:max-content}
+.touch .drive button[data-k=brake]{font-size:13px;color:#ffcf97}
+@media(max-height:540px){.touch #guide:not([hidden]){top:21%;left:auto;right:2%;transform:none;max-width:48%}}

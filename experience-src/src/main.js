@@ -21,6 +21,14 @@ function project(i){
  const p=projects[i]
  display('<small>'+p.kind+'</small><h2>'+p.name+'</h2><p>'+p.description+'</p><strong>'+p.metric+'</strong><nav><a id="case-link" href="../'+p.case+'">Case study ↗</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/'+p.source+'">Source ↗</a><button id="all">All projects</button></nav>')
  $('all').onclick=index
+ if(world && near!==i){
+   const button=document.createElement('button')
+   button.className='primary'
+   button.id='pin'
+   button.textContent='Show directions on map'
+   button.onclick=()=>{panel.close();world.pin(i,p.name)}
+   content.append(button)
+ }
 }
 function index(){
  display('<small>PARIKSHIT BANJARE</small><h2>Selected work</h2>'+(world?'<canvas id="atlas" width="180" height="140" aria-label="Choose a numbered destination"></canvas>':'')+projects.map((p,i)=>'<button class="row" data-i="'+i+'">0'+(i+1)+'　'+p.name+'<span>→</span></button>').join('')+'<nav><a href="../advanced.html">14 labs ↗</a><a href="https://parikshit-omni.duckdns.org/products/">Product studio ↗</a><a href="../">Full portfolio ↗</a></nav>')
