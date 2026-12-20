@@ -147,6 +147,15 @@ class ProductTests(TestCase):
     def test_audit_records_actor(self):
         self.post('task',{'title':'Plan'})
         audit=Audit.objects.get(); self.assertEqual(audit.actor,self.user); self.assertEqual(audit.space,self.space)
+    def test_password_change_requires_current_password_and_invalidates_other_sessions(self):
+        other_session=Client(); other_session.force_login(self.user)
+        data={'old_password':'wrong','new_password1':'updated-private-test-password','new_password2':'updated-private-test-password'}
+        self.assertEqual(self.client.post('/products/account/password/',data).status_code,200)
+        self.user.refresh_from_db();self.assertTrue(self.user.check_password('a-private-test-password'))
+        data['old_password']='a-private-test-password'
+        self.assertEqual(self.client.post('/products/account/password/',data).status_code,302)
+        self.assertEqual(other_session.get('/products/commerce/').status_code,302)
+        self.assertEqual(self.client.get('/products/commerce/').status_code,200)
 
 @skipUnless(connection.vendor=='postgresql','Requires separate PostgreSQL sessions')
 class ContentionTests(TransactionTestCase):

@@ -11,7 +11,7 @@ class Guard:
             # The trusted proxy overwrites X-Real-IP; it must not append client input.
             identity = str(request.user.pk) if request.user.is_authenticated else request.META.get('HTTP_X_REAL_IP', request.META.get('REMOTE_ADDR','unknown'))
             key = hashlib.sha256((identity + ':' + request.path).encode()).hexdigest()
-            limit = 10 if request.path.endswith('/login/') else 60
+            limit = 10 if request.path.endswith(('/login/','/account/password/')) else 60
             with transaction.atomic():
                 RateBucket.objects.get_or_create(key=key, defaults={'window': int(time.time())//60})
                 bucket = RateBucket.objects.select_for_update().get(pk=key)
