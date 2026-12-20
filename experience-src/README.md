@@ -1,19 +1,9 @@
-# Systems City
+# Riverside portfolio
 
-A code-only interactive portfolio scene inspired by the supplied reference video's scroll journey. All city, road, foliage, signs and vehicle geometry are generated in Three.js at runtime. No Blender, Unreal, downloaded 3D models or paid assets are used.
+A procedural Three.js town with freely controlled scooter driving, steering, braking, drag camera, building and river collision boundaries, three bridges, a minimap and six discoverable project markers. Press E or the interaction button near a marker to open its case study. No Blender, Unreal or external 3D assets are used.
 
-The scene contains six stations for the core platform services. Each stop has a measured claim, a case-study link and a source-code link. Arrow keys, controls, wheel and swipe move between stops. The project cards remain available if WebGL fails; reduced-motion preference removes camera travel. The standard HTML portfolio remains at the parent URL.
+Build: `npm ci` then `npm run build` in this directory. Serve `public-portfolio` over HTTP. Opening source HTML from disk redirects to the local preview on port 8765.
 
-## Build
+Run `npm run smoke` with that preview running. The test drives and steers, opens and closes a project, and resets at desktop and mobile widths. Set `EXPERIENCE_URL` for another server and `CHROME_PATH` for another Chrome installation.
 
-```sh
-cd experience-src
-npm ci
-npm run build
-```
-
-Vite writes a self-contained static bundle to `public-portfolio/experience/`, which the existing static-site release copies to the Oracle host. The checked-in bundle is deliberate so this page can deploy with the current static release without a Node build on ARM. Do not edit generated files directly.
-
-For a browser smoke check, serve `public-portfolio/` on loopback port 8765 (for example, `python -m http.server 8765 --bind 127.0.0.1` from that directory), then run `npm run smoke` here. Set `CHROME_PATH` if Chrome is installed somewhere else. The smoke checks WebGL startup, station navigation, case-study links and horizontal overflow at 1440px and 390px.
-
-The new scene is a portfolio interface, not a new API or product. Its numbers link to the same case studies and verification artifacts as the standard portfolio. WebGL support, performance and visual quality still require checks on actual mobile devices before replacing the standard landing page.
+This is a bounded, stylized exploration environment. It is not a photorealistic city, an unlimited game world or a full character animation system. Generated static assets are committed for the existing Oracle release workflow.
