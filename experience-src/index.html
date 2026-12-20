@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parikshit — Riverside</title><script>if(location.protocol==='file:')location.replace('http://127.0.0.1:8765/experience/');</script><link rel="stylesheet" href="/src/style.css"></head><body>
-<div id="scene"></div><header><a href="../">PARIKSHIT <span>/ RIVERSIDE</span></a><a href="../">Standard portfolio ↗</a></header>
-<section class="welcome"><span>AN EXPLORABLE PORTFOLIO</span><h1>Parikshit’s world.</h1><p>AI systems. Human decisions. Real engineering.<br>Explore the city behind the work.</p></section>
-<aside class="map"><canvas id="map" width="180" height="140" aria-label="City map with project markers"></canvas><div><span id="discoveries">0 / 6 places discovered</span><b id="speed">0 km/h</b></div></aside>
-<button id="interact" hidden></button>
-<footer><p id="help">WASD / arrows · Space to brake · Drag to look · E to explore</p><button id="reset">Return to start</button></footer>
-<nav class="drive" aria-label="Driving controls"><button data-k="a" aria-label="Steer left">←</button><button data-k="w" aria-label="Accelerate">↑</button><button data-k="s" aria-label="Reverse">↓</button><button data-k="d" aria-label="Steer right">→</button></nav>
-<dialog id="project-dialog"><button id="close" aria-label="Close project">×</button><small>DISCOVERED IN RIVERSIDE</small><h2 id="project-title"></h2><p id="description"></p><strong id="metric"></strong><nav><a id="case-link">Read the case study ↗</a><a id="code-link">Source code ↗</a></nav></dialog>
-<script type="module" src="/src/main.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parikshit Banjare — Riverside</title><script>if(location.protocol==='file:')location.replace('https://parikshit-omni.duckdns.org/media/portfolio/experience/')</script><link rel="stylesheet" href="./src/style.css"></head>
+<body><div id="scene"></div><div class="shade"></div>
+<header><a class="brand" href="../">PB<span>✳</span></a><nav><button id="work">Projects</button><a href="../cv.html">CV ↗</a><a href="https://github.com/codeparikshit-dev">GitHub ↗</a></nav></header>
+<section class="welcome"><small>AI PLATFORM & FULL-STACK ENGINEER</small><h1>Parikshit<br><i>Banjare</i></h1><p>Explore six systems I built, from AI agents that wait for human approval to billing that recovers after a timeout.</p><div><button class="primary" id="tour">Start guided ride　→</button><button id="free">Drive freely</button></div></section>
+<aside class="map"><button id="expand" aria-label="Open city map"><canvas id="map" width="180" height="140"></canvas></button><div><span id="discoveries">0 / 6 found</span><b id="speed"></b></div></aside>
+<button id="interact" hidden></button><footer><span id="help">RIVERSIDE　 /　 INTERACTIVE PORTFOLIO</span><button id="reset">↺　Home</button></footer>
+<nav class="drive"><button data-k="a" aria-label="Left">←</button><button data-k="d" aria-label="Right">→</button><button data-k="s" aria-label="Reverse">↓</button><button data-k="w" aria-label="Drive">↑</button></nav>
+<dialog id="panel"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<script type="module" src="./src/main.js"></script></body></html>
