@@ -2,7 +2,7 @@
 
 [Product Studio](https://parikshit-omni.duckdns.org/products/) adds five account-gated initial applications: Nexora commerce, Orbit workspace, BookFlow appointments, HirePilot applications and LedgerMind personal finance. See the [implemented workflows and remaining features](products/README.md), [video-inspired design](products/DESIGN.md) and [release evidence](products/artifacts/verification.json). These products are separate from the twenty platform packages below. Checkout is sandbox-only; no real payment or blanket production-readiness claim is made.
 
-[Live portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) · [Advanced project index](https://parikshit-omni.duckdns.org/media/portfolio/advanced.html) · [Current service health](https://parikshit-omni.duckdns.org/media/portfolio/status.json) · [Oracle ARM smoke checklist](ARM-SMOKE.md)
+[Live portfolio](https://parikshit-omni.duckdns.org/media/portfolio/) · [Code-built 3D city](https://parikshit-omni.duckdns.org/media/portfolio/experience/) · [Advanced project index](https://parikshit-omni.duckdns.org/media/portfolio/advanced.html) · [Current service health](https://parikshit-omni.duckdns.org/media/portfolio/status.json) · [Oracle ARM smoke checklist](ARM-SMOKE.md)
 
 The [Git-backed Oracle release path](ops/README.md) pulls approved `main` commits into a private VM checkout and checks the six core containers before refreshing the static site. The additional labs below are published as runnable code and measured artifacts; they are not all continuous production services.
 
