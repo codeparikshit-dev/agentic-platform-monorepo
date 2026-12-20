@@ -1,9 +1,10 @@
+import {dressWorld} from './dress-world.js';
 import * as T from 'three';
 export function createWorld(host, onNearby) {
  const scene=new T.Scene();scene.background=new T.Color('#d9a69a');scene.fog=new T.Fog('#d9a69a',65,180);
  const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
  const camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,.1,350);
- scene.add(new T.HemisphereLight('#ffe0bf','#726e88',2));const sun=new T.DirectionalLight('#ffd0a0',3);sun.position.set(-30,55,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,far:180});sun.shadow.bias=-.0005;scene.add(sun);
+ scene.add(new T.HemisphereLight('#ffe0bf','#726e88',2));const sun=new T.DirectionalLight('#ffd0a0',3);sun.position.set(-30,55,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,far:180});sun.shadow.normalBias=.06;sun.shadow.bias=-.0005;scene.add(sun);
  const mats=new Map();function mat(c){if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({color:c,roughness:.85}));return mats.get(c);}
  const solids=[];
  function mesh(g,c,x,y,z,parent=scene){const m=new T.Mesh(g,mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
@@ -33,7 +34,9 @@ export function createWorld(host, onNearby) {
  const clock=mesh(new T.CircleGeometry(1.8,32),'#f6dfb8',-24,17,-56.95);box(.12,1.2,.1,'#5b5960',-24,17.4,-56.8);box(1,.1,.1,'#5b5960',-23.6,17,-56.8);
  const airship=new T.Group();scene.add(airship);const hull=ball(3,'#ead9b8',0,0,0,airship);hull.scale.set(3,1,1);box(3,.7,1,'#8a6f61',0,-3,0,airship);
  const points=[[-55,0],[-24,29],[24,23],[55,-44],[0,-44],[68,36]];
- points.forEach(([x,z],i)=>{cyl(1.1,.12,'#e5cc97',x,.15,z);const ring=mesh(new T.TorusGeometry(1,.1,8,32),'#ffe0a2',x,2.3,z);label(['01  BILLING','02  AGENTS','03  INFERENCE','04  VOICE','05  QA LAB','06  SPATIAL'][i],x,4,z,8);});
+ points.forEach(([x,z],i)=>{cyl(1.1,.12,'#e5cc97',x,.15,z);label(['01  BILLING','02  AGENTS','03  INFERENCE','04  VOICE','05  QA LAB','06  SPATIAL'][i],x,4,z,8);});
+ const animateWorld=dressWorld(scene,points);
+ const visited=new Set();
  const bike=new T.Group();bike.position.set(-65,0,0);scene.add(bike);const wheels=[];
  for(const x of [-.85,.85]){const w=mesh(new T.TorusGeometry(.4,.12,10,24),'#383c43',x,.5,0,bike);wheels.push(w);cyl(.18,.16,'#c9c3b6',x,.5,0,bike).rotation.x=Math.PI/2;}
  const body=box(1.6,.4,.55,'#e2bb6e',0,1,0,bike);ball(.42,'#e2bb6e',-.6,.85,0,bike);box(.75,.18,.58,'#6c5b55',-.4,1.3,0,bike);box(.15,1,.18,'#d3ba8b',.75,1.45,0,bike);box(.15,.1,.9,'#504f52',.8,1.95,0,bike);ball(.15,'#fff0c6',.88,1.7,0,bike);
@@ -53,12 +56,12 @@ export function createWorld(host, onNearby) {
  const river=nz>-34&&nz<-14&&![-55,0,55].some(x=>Math.abs(nx-x)<5);
  if(Math.abs(nx)<90&&nz>-70&&nz<65&&!river&&!solids.some(o=>Math.abs(nx-o.x)<o.w&&Math.abs(nz-o.z)<o.d))bike.position.set(nx,0,nz);else speed=0;
  bike.rotation.y=-heading;body.rotation.x=T.MathUtils.damp(body.rotation.x,turn*speed*.012,6,dt);rider.rotation.x=body.rotation.x;wheels.forEach(w=>w.rotation.z-=speed*dt/.4);
- if(!drag)orbit=T.MathUtils.damp(orbit,0,1,dt);const angle=heading+orbit;const target=new T.Vector3(bike.position.x-Math.cos(angle)*8,4.7,bike.position.z-Math.sin(angle)*8);camera.position.lerp(target,reduced?1:1-Math.exp(-6*dt));look.set(bike.position.x+Math.cos(heading)*3,1.5,bike.position.z+Math.sin(heading)*3);camera.lookAt(look);
- let n=-1;points.forEach(([x,z],i)=>{if(Math.hypot(nx-x,nz-z)<6)n=i;});if(n!==near){near=n;onNearby(n);}
+ if(!drag)orbit=T.MathUtils.damp(orbit,0,1,dt);document.querySelector('.welcome').classList.toggle('away',Math.hypot(bike.position.x+65,bike.position.z)>4);const angle=heading+orbit;const target=new T.Vector3(bike.position.x-Math.cos(angle)*8,4.7,bike.position.z-Math.sin(angle)*8);camera.position.lerp(target,reduced?1:1-Math.exp(-6*dt));look.set(bike.position.x+Math.cos(heading)*3,1.5,bike.position.z+Math.sin(heading)*3);camera.lookAt(look);
+ let n=-1;points.forEach(([x,z],i)=>{if(Math.hypot(nx-x,nz-z)<6)n=i;});if(n!==near){near=n;onNearby(n);if(n>=0)visited.add(n);document.getElementById('discoveries').textContent=visited.size+' / 6 places discovered';}
  airship.position.set(Math.sin(now*.000025)*60,36,-57);water.material.color.setHSL(.53,.2,.52+Math.sin(now*.0003)*.025);
  host.dataset.position=JSON.stringify({x:bike.position.x,z:bike.position.z});document.getElementById('speed').textContent=Math.round(Math.abs(speed)*3.6)+' km/h';
  const map=document.getElementById('map');const ctx=map.getContext('2d');ctx.fillStyle='#203039';ctx.fillRect(0,0,180,140);ctx.fillStyle='#6897a1';ctx.fillRect(0,36,180,18);ctx.strokeStyle='#b49d84';for(const z of [-44,0,36]){ctx.beginPath();ctx.moveTo(0,z+70);ctx.lineTo(180,z+70);ctx.stroke();}points.forEach(([x,z],i)=>{ctx.fillStyle=i===near?'#fff':'#e5bc76';ctx.beginPath();ctx.arc(x+90,z+70,3,0,7);ctx.fill();});ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(bike.position.x+90,bike.position.z+70,3,0,7);ctx.fill();
- renderer.render(scene,camera);}
+ animateWorld(now,reduced);renderer.render(scene,camera);}
  camera.position.set(-73,5,0);requestAnimationFrame(frame);
  addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();});
  return {pause(v){paused=v;clear();speed=0;},reset(){bike.position.set(-65,0,0);heading=0;speed=0;}};
