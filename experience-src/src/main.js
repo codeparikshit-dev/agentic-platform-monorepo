@@ -10,12 +10,43 @@ const projects = [
 ];
 
 import {createWorld} from './world.js';
-const $=id=>document.getElementById(id);
-let nearby=-1,world;
-const dialog=$('project-dialog');
-function openProject(){if(nearby<0)return;const p=projects[nearby];$('project-title').textContent=p.name;$('description').textContent=p.description;$('metric').textContent=p.metric;$('case-link').href='../'+p.case;$('code-link').href='https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/'+p.source;world.pause(true);dialog.showModal();}
-$('interact').onclick=openProject;
-document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!dialog.open)openProject();});
-$('close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>world.pause(false));
-$('reset').onclick=()=>world.reset();
-try{world=createWorld($('scene'),i=>{nearby=i;$('interact').hidden=i<0;if(i>=0)$('interact').textContent='E / Explore '+projects[i].name;});}catch(e){$('help').textContent='3D could not start. Open the standard portfolio using the link above.';console.error(e);}
+const $=id=>document.getElementById(id), panel=$('panel'), content=$('content')
+let world,near=-1
+function display(html){
+ content.innerHTML=html
+ world?.pause(true)
+ if(!panel.open)panel.showModal()
+}
+function project(i){
+ const p=projects[i]
+ display('<small>'+p.kind+'</small><h2>'+p.name+'</h2><p>'+p.description+'</p><strong>'+p.metric+'</strong><nav><a id="case-link" href="../'+p.case+'">Case study ↗</a><a href="https://github.com/codeparikshit-dev/agentic-platform-monorepo/tree/main/packages/'+p.source+'">Source ↗</a><button id="all">All projects</button></nav>'+(world?'<button class="primary" id="go">'+(near===i?'Continue ride →':'Ride here →')+'</button>':''))
+ $('all').onclick=index
+ if(world)$('go').onclick=()=>{panel.close();world.ride(near===i?(i+1)%6:i)}
+}
+function index(){
+ display('<small>PARIKSHIT BANJARE</small><h2>Selected work</h2>'+(world?'<canvas id="atlas" width="180" height="140" aria-label="Choose a numbered destination"></canvas>':'')+projects.map((p,i)=>'<button class="row" data-i="'+i+'">0'+(i+1)+'　'+p.name+'<span>→</span></button>').join('')+'<nav><a href="../advanced.html">14 labs ↗</a><a href="https://parikshit-omni.duckdns.org/products/">Product studio ↗</a><a href="../">Full portfolio ↗</a></nav>')
+ content.querySelectorAll('.row').forEach(b=>b.onclick=()=>project(+b.dataset.i))
+ if(world){
+ const c=$('atlas')
+ c.style.width='min(100%,232px)'
+ c.style.height='auto'
+ c.getContext('2d').drawImage($('map'),0,0)
+ c.onclick=e=>{const r=c.getBoundingClientRect();world.pick((e.clientX-r.left)*180/r.width,(e.clientY-r.top)*140/r.height,project)}
+ }
+}
+$('work').onclick=$('expand').onclick=index
+$('close').onclick=()=>panel.close()
+panel.onclose=()=>world?.pause(false)
+$('interact').onclick=()=>project(near)
+document.addEventListener('keydown',e=>{if(!panel.open&&near>=0&&e.key.toLowerCase()==='e')project(near)})
+try{
+ world=createWorld($('scene'),(i,arrived)=>{
+ near=i
+ $('interact').hidden=i<0
+ if(i>=0)$('interact').textContent='Explore '+projects[i].name+' ↗'
+ if(arrived)project(i)
+ })
+ $('tour').onclick=()=>world.ride(0)
+ $('free').onclick=()=>world.drive()
+ $('reset').onclick=()=>world.reset()
+}catch(e){console.error(e);$('tour').onclick=$('free').onclick=index;$('help').textContent='3D unavailable · Browse projects above'}
