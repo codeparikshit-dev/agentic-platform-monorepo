@@ -1,3 +1,4 @@
+import {route} from './directions.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {steering} from './steering.js'
 import {dressWorld} from './dress-world.js';
@@ -102,6 +103,46 @@ export function createWorld(host, onNearby) {
  document.body.classList.add('playing')
  help.textContent='WASD / ARROWS TO DRIVE · DRAG TO LOOK · SPACE TO BRAKE'
  }
+ // Navigation only reads the rider position. Steering always comes from the player.
+ const guide=document.getElementById('guide')
+ const arrow=document.getElementById('bearing')
+ const remaining=document.getElementById('remaining')
+ let destination=-1, path=[], origin=null, steer=0
+ function pin(i,name){
+   destination=i
+   origin=null
+   path=[]
+   guide.hidden=i<0
+   if(i>=0){
+     document.getElementById('goal').textContent=name
+     drive()
+   }
+ }
+ document.getElementById('cancel').onclick=()=>pin(-1)
+ function directions(pos,ctx){
+   if(destination<0)return
+   if(near===destination){pin(-1);return}
+   if(!origin || Math.hypot(origin.x-pos.x,origin.z-pos.z)>1){
+     origin={x:pos.x,z:pos.z}
+     path=route([pos.x,pos.z],points[destination],blocked)
+   }
+   if(!path.length){remaining.textContent='Move toward a street';arrow.hidden=true;return}
+   arrow.hidden=false
+   const [x,z]=path[0]
+   arrow.style.transform='rotate('+(Math.atan2(z-pos.z,x-pos.x)-heading)+'rad)'
+   let a=pos.x,b=pos.z,total=0
+   ctx.beginPath()
+   ctx.moveTo(a+90,b+70)
+   for(const [u,v] of path){
+     total+=Math.hypot(u-a,v-b)
+     ctx.lineTo(u+90,v+70)
+     a=u;b=v
+   }
+   ctx.strokeStyle='#fff2c7'
+   ctx.lineWidth=2
+   ctx.stroke()
+   remaining.textContent=Math.round(total)+' m'
+ }
  function frame(now){
  requestAnimationFrame(frame)
  const dt=Math.min((now-lastTime)/1000,.08)
@@ -114,6 +155,9 @@ export function createWorld(host, onNearby) {
  const gas=Number(keys.has('w'))-Number(keys.has('s'))
  speed=T.MathUtils.damp(speed,keys.has('brake')?0:gas*13,keys.has('brake')?12:4,dt)
  turn=Number(keys.has('d'))-Number(keys.has('a')) || (Math.abs(speed)>.1 ? tilt.read() : 0)
+ steer=T.MathUtils.damp(steer,turn,turn?12:20,dt)
+ turn=steer
+ if(Math.abs(speed)<.05&&!gas)speed=0
  heading+=turn*dt*1.8*(speed<-.1?-1:1)
  const nx=pos.x+Math.cos(heading)*speed*dt,nz=pos.z+Math.sin(heading)*speed*dt
  if(!blocked(nx,nz))pos.set(nx,0,nz)
@@ -161,6 +205,7 @@ export function createWorld(host, onNearby) {
  ctx.fillStyle='#62586c'
  for(const z of [-44,0,36])ctx.fillRect(0,z+67,180,6)
  for(const x of [-55,0,55])ctx.fillRect(x+87,23,6,90)
+ directions(pos,ctx)
  points.forEach(([x,z],i)=>{
  ctx.fillStyle=visited.has(i)?'#94e6ce':'#ffc58a';ctx.beginPath();ctx.arc(x+90,z+70,7,0,7);ctx.fill()
  ctx.fillStyle='#271931';ctx.textAlign='center';ctx.font='bold 10px Arial';ctx.fillText(i+1,x+90,z+73)
@@ -172,7 +217,7 @@ export function createWorld(host, onNearby) {
  camera.position.set(innerWidth<700?-76:-74,4,innerWidth<700?5:4);look.set(-62,innerWidth<700?4.7:3.2,innerWidth<700?-2:-7)
  requestAnimationFrame(frame)
  addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()})
- return {drive,enableTilt:tilt.enable,pick(x,z,open){const i=points.findIndex(([a,b])=>Math.hypot(a+90-x,b+70-z)<10);if(i>=0)open(i)},
- pause(v){paused=v;clear();speed=0},
- reset(){tilt.stop();intro=true;document.body.classList.remove('playing');help.textContent='RIVERSIDE　 /　 INTERACTIVE PORTFOLIO';bike.position.set(-65,0,0);heading=orbit=speed=0;clear()}}
+ return {drive,pin,enableTilt:tilt.enable,pick(x,z,open){const i=points.findIndex(([a,b])=>Math.hypot(a+90-x,b+70-z)<10);if(i>=0)open(i)},
+ pause(v){steer=0;paused=v;clear();speed=0},
+ reset(){pin(-1);steer=0;tilt.stop();intro=true;document.body.classList.remove('playing');help.textContent='RIVERSIDE　 /　 INTERACTIVE PORTFOLIO';bike.position.set(-65,0,0);heading=orbit=speed=0;clear()}}
 }

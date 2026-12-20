@@ -7,3 +7,5 @@ Build: `npm ci` then `npm run build` in this directory. Serve `public-portfolio`
 Run `npm run smoke` with that preview running. The test checks manual movement, directory selection, simulated tilt and reset at desktop and mobile widths using keyboard and emulated touch input. Set `EXPERIENCE_URL` for another server and `CHROME_PATH` for another Chrome installation.
 
 This is a bounded, stylized exploration environment. It is not a photorealistic city, an unlimited game world or a full character animation system. Generated static assets are committed for the existing Oracle release workflow.
+
+Choose **Show directions on map** to pin a project. The arrow points relative to the scooter and the map redraws the route as you move. Clear it with × or approach the destination. Directions never apply throttle or steering. The touch Stop button brakes while held.
