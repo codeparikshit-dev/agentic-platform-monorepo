@@ -64,17 +64,18 @@ function build(i,scene,x,z){
   art.userData.id=i
   let motion=()=>{}
   if(i===0){
-    const coin=add(new T.CylinderGeometry(1.27,1.27,.28,64),tint)
-    coin.rotation.x=Math.PI/2
-    ring(1.28,.065,light)
-    for(const side of [-1,1]){
-      const face=add(new T.CircleGeometry(1.07,64),ink,0,0,.15*side)
-      if(side<0)face.rotation.y=Math.PI
-      line([[-.59*side,0,.18*side],[-.25*side,-.37,.18*side],[.6*side,.44,.18*side]],.098,white)
-    }
-    const orbit=ring(1.67,.027,light)
-    orbit.rotation.x=1.2
-    motion=t=>{orbit.rotation.y=.42*Math.sin(t);art.rotation.y+=Math.sin(t*.85)*.47}
+    // A transaction chamber shows the missing receipt and the replayed receipt.
+    const frame=box(2.65,2.7,.28,0,0,0,tint)
+    frame.material.side=T.DoubleSide
+    box(2.3,2.35,.34,0,0,.03,ink)
+    const receipt=box(1.48,1.92,.06,0,-.1,.26,white)
+    const lines=[]
+    for(let j=0;j<4;j++)lines.push(box(j===3?.68:1.04,.065,.02,-.15,.46-j*.31,.31,tint))
+    const seal=ring(.34,.045,light);seal.position.set(.41,-.66,.36)
+    const check=line([[-.53,-.72,.34],[-.31,-.93,.34],[.09,-.45,.34]],.07,tint)
+    const shutters=[]
+    for(const side of [-1,1])shutters.push(box(.1,2.5,.22,side*1.09,0,.18,light))
+    motion=t=>{receipt.position.y=-.1+Math.sin(t*2)*.06;seal.rotation.z=t*.7;check.visible=last==='success';shutters.forEach((s,j)=>s.position.x=(j?1:-1)*(1.09+Math.sin(t*1.2)*.07))}
   }else if(i===1){
     add(new T.IcosahedronGeometry(.48),white)
     for(let j=0;j<3;j++){
@@ -84,7 +85,7 @@ function build(i,scene,x,z){
       dot(x,y,0,.38,tint)
       dot(x,y,.32,.14,white)
     }
-    motion=t=>art.rotation.z=t*.27
+    motion=t=>{art.rotation.z=Math.sin(t*.7)*.12;art.children.forEach((o,j)=>{if(o.geometry?.type==='SphereGeometry')o.scale.setScalar(1+Math.sin(t*2+j)*.09)})}
   }else if(i===2){
     const chip=add(new T.OctahedronGeometry(.71),white)
     for(let j=0;j<3;j++){
@@ -94,7 +95,7 @@ function build(i,scene,x,z){
       orbit.rotation.x=1.08
       add(new T.SphereGeometry(.16),white,1.45,0,0,orbit)
     }
-    motion=t=>{art.rotation.z=t*.45;chip.rotation.y=t*1.3}
+    motion=t=>{art.rotation.z=Math.sin(t*.7)*.1;chip.rotation.y=t*1.3}
   }else if(i===3){
     const bars=[]
     for(let j=-6;j<=6;j++)bars.push(add(new T.CapsuleGeometry(.078,.85,5,10),j%3?light:white,.228*j))
@@ -118,7 +119,7 @@ function build(i,scene,x,z){
     orbit.rotation.x=1.33
     orbit.rotation.y=.49
     add(new T.SphereGeometry(.18),light,-1.67,0,0,orbit)
-    motion=t=>art.rotation.y+=t*.5
+    motion=t=>{orbit.rotation.z=t*.35;art.rotation.z=Math.sin(t*.5)*.08}
   }
   const pulse=add(new T.RingGeometry(1.76,1.81,64),new T.MeshBasicMaterial({transparent:true,depthWrite:false,color:spec.color}),0,.095,0,base)
   pulse.rotation.x=-Math.PI/2

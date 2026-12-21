@@ -97,6 +97,45 @@ export function createWorld(host, onNearby, open, audio) {
  cyl(.026,.37,leather,.79,2.11,side*.53,bike)
  ball(.12,'#aec4d5',.79,2.31,side*.53,bike).scale.x=.4
  }
+ // Discovering exhibits unlocks new silhouettes. All rides share the same rider and controls.
+ const scooterParts=bike.children.filter(child=>child!==rider)
+ const rides=[null,new T.Group(),new T.Group()]
+ const rideWheels=[[],[]]
+ bike.add(rides[1],rides[2])
+ for(const x of [-1.22,1.22])for(const side of [-1,1]){
+   const wheel=mesh(new T.TorusGeometry(.39,.12,10,28),'#202335',x,.49,side*.59,rides[1]);rideWheels[0].push(wheel)
+   cyl(.2,.12,'#d4bf9f',x,.49,side*.59,rides[1]).rotation.x=Math.PI/2
+ }
+ box(2.8,.36,1.25,'#173b51',0,.94,0,rides[1]);box(1.55,.4,1.1,'#36b7c9',-.22,1.18,0,rides[1])
+ box(.9,.17,1.1,'#0c2439',-.12,1.45,0,rides[1]);box(.4,.24,1.05,'#b6f9eb',1.03,1.12,0,rides[1])
+ for(const side of [-1,1]){box(.08,.16,.25,'#ff765f',-1.4,1.05,side*.37,rides[1]);ball(.13,'#eaffdd',1.43,.98,side*.4,rides[1])}
+ const hover=rides[2]
+ const deck=mesh(new T.CylinderGeometry(1.5,1.2,.26,6),'#314568',0,.82,0,hover);deck.rotation.y=Math.PI/6
+ box(1.9,.18,.9,'#d88475',0,1.07,0,hover);box(.7,.18,.76,'#12203c',-.2,1.25,0,hover)
+ const hoverGlow=[]
+ for(const side of [-1,1]){const jet=ball(.35,'#87f8ed',-.7,.58,side*.72,hover);jet.material=new T.MeshBasicMaterial({color:'#87f8ed'});hoverGlow.push(jet);box(.6,.1,.2,'#dceeff',1.15,.87,side*.34,hover)}
+ let ride=0
+ const rideName=document.getElementById('ride-name'),rideSwitch=document.getElementById('ride-switch')
+ function discover(i){
+   if(i<0||visited.has(i))return
+   visited.add(i)
+   document.getElementById('discoveries').textContent=visited.size+' / 6 found'
+   audio.cue('found',i)
+   setRide(ride)
+ }
+ function setRide(next){
+   ride=next
+   scooterParts.forEach(part=>part.visible=ride===0)
+   rides[1].visible=ride===1;rides[2].visible=ride===2
+   rider.position.x=ride===0?0:ride===1?-.28:-.12
+   rideName.textContent=['SCOOTER · STARTER RIDE','ROADSTER · 2 PROJECTS','SKIMMER · 4 PROJECTS'][ride]
+   const unlocked=visited.size>=4?3:visited.size>=2?2:1
+   rideSwitch.disabled=unlocked===1
+   rideSwitch.textContent=unlocked===1?`${2-visited.size} more project${visited.size===1?'':'s'} to unlock Roadster`:`Switch ride  ↗  ${['Scooter','Roadster','Skimmer'][(ride+1)%unlocked]}`
+   audio.cue('ride',ride)
+ }
+ rideSwitch.onclick=()=>setRide((ride+1)%(visited.size>=4?3:2))
+ setRide(0)
  const keys=new Set();let heading=0,speed=0,near=-1,paused=false,orbit=0;
  const aliases={ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d',' ':'brake'};
  const clear=()=>keys.clear();window.addEventListener('blur',clear);
@@ -165,7 +204,7 @@ export function createWorld(host, onNearby, open, audio) {
  const pos=bike.position
  if(!paused){
  const gas=Number(keys.has('w'))-Number(keys.has('s'))
- speed=T.MathUtils.damp(speed,keys.has('brake')?0:gas*13,keys.has('brake')?12:4,dt)
+ speed=T.MathUtils.damp(speed,keys.has('brake')?0:gas*[13,16,19][ride],keys.has('brake')?12:4,dt)
  turn=Number(keys.has('d'))-Number(keys.has('a')) || (Math.abs(speed)>.1 ? tilt.read() : 0)
  steer=T.MathUtils.damp(steer,turn,turn?12:20,dt)
  turn=steer
@@ -180,6 +219,9 @@ export function createWorld(host, onNearby, open, audio) {
  rider.rotation.x=T.MathUtils.damp(rider.rotation.x,turn*speed*.016,7,dt)
  rider.position.y=reduced?0:Math.sin(now*.009)*Math.abs(speed)*.0016
  wheels.forEach(w=>w.rotation.z-=speed*dt/.4)
+ rideWheels[0].forEach(w=>w.rotation.z-=speed*dt/.39)
+ hover.position.y=reduced?0:Math.sin(now*.006)*.12
+ hoverGlow.forEach((j,k)=>j.scale.setScalar(1+Math.sin(now*.014+k)*.12))
  if(!drag)orbit=T.MathUtils.damp(orbit,0,2,dt)
  const mobile=innerWidth<700
  if(focus>=0){
@@ -214,7 +256,7 @@ export function createWorld(host, onNearby, open, audio) {
  let n=points.findIndex(([x,z])=>Math.hypot(pos.x-x,pos.z-z)<6)
  if(n!==near){
  near=n
- if(n>=0&&!visited.has(n)){visited.add(n);audio.cue('found',n)}
+ if(n>=0)discover(n)
  onNearby(n)
  document.getElementById('discoveries').textContent=visited.size+' / 6 found'
  }
@@ -241,7 +283,7 @@ export function createWorld(host, onNearby, open, audio) {
  camera.position.set(innerWidth<700?-76:-74,4,innerWidth<700?5:4);look.set(-62,innerWidth<700?4.7:3.2,innerWidth<700?-2:-7)
  requestAnimationFrame(frame)
  addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()})
- return {drive,pin,exhibit,stage(kind){stage=kind},enableTilt:tilt.enable,pick(x,z,open){const i=points.findIndex(([a,b])=>Math.hypot(a+90-x,b+70-z)<10);if(i>=0)open(i)},
+ return {drive,pin,exhibit,discover,stage(kind){stage=kind},enableTilt:tilt.enable,pick(x,z,open){const i=points.findIndex(([a,b])=>Math.hypot(a+90-x,b+70-z)<10);if(i>=0)open(i)},
  pause(v){steer=0;paused=v;clear();speed=0},
  reset(){pin(-1);steer=0;tilt.stop();intro=true;document.body.classList.remove('playing');help.textContent='RIVERSIDE　 /　 INTERACTIVE PORTFOLIO';bike.position.set(-65,0,0);heading=orbit=speed=0;clear()}}
 }
