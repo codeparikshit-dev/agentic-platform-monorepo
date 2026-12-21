@@ -25,6 +25,7 @@ function display(html,i=-1){
 }
 function project(i){
  const p=projects[i]
+ world?.discover(i)
  panel.style.setProperty('--accent',exhibits[i].color)
  display(`<button id="all">← All projects</button>
    <small>0${i+1}　/　${p.district}</small>

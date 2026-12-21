@@ -73,7 +73,7 @@ export function soundscape() {
     // Each exhibit has a characteristic interval or rhythm.
     const motifs = [[1,1.5],[1,1.25,1.5],[1.5,1,2],[1,1.335,1],[1,2],[1,1.5,2,2.5]]
     const pattern = {
-      found: [1, 1.5, 2], open: motifs[i], ready: [1, 1.5],
+      found: [1, 1.5, 2], open: motifs[i], ready: [1, 1.5], ride: [1, 1.25, 1.5, 2],
       step: [1.5], success: [1, 1.25, 1.5, 2]
     }[type]
     if(type==='step' && i===3){

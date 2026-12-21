@@ -17,3 +17,5 @@ Click a sculpture or its sign, press E nearby, or choose a project from the dire
 Sound starts off. The sound control in either view enables synthesized Web Audio effects for the scooter, river, navigation, project discoveries and demo outcomes. No audio downloads or microphone access are required.
 
 Run `node gallery-check.mjs` with the built portfolio served at `http://127.0.0.1:8765/experience/` or set `EXPERIENCE_URL`. The check exercises both branches at each stop on desktop and emulated mobile, checks rider position and meters the audio bus before and after mute. This measures browser output independently of physical speakers.
+
+Discover two projects to unlock the Roadster and four to unlock the Skimmer. The garage control switches between unlocked rides without moving the visitor. Opening a project or reaching its landmark counts as a discovery. Each ride has a different code-built silhouette and speed; the browser checks cover the unlocks and switching.
